@@ -45,6 +45,9 @@ k('kon-falls', 'kon', 'falls / sofern …', 'NS', 'in case, provided that', 'eğ
 k('kon-zumal', 'kon', 'zumal …', 'NS', 'especially since', 'üstelik … olduğundan', 'Ek ve güçlü bir neden. C1 metinlerinde ve Sprachbausteine’de sevilen bir bağlaç.', 'Der Umzug fiel ihr leicht, zumal sie in der Stadt keine Freunde hatte.', 'The move was easy for her, especially since she had no friends in the city.', 'Taşınmak ona kolay geldi, üstelik şehirde hiç arkadaşı yoktu.')
 k('kon-statt', 'kon', '(an)statt … zu / ohne … zu', 'Inf', 'instead of / without (doing)', '-mek yerine / -meden', 'Mastar yapısı: özne aynıysa. „statt“ + Genitiv edat olarak da kullanılır.', 'Viele kaufen ein neues Gerät, statt das alte zu reparieren.', 'Many buy a new device instead of repairing the old one.', 'Pek çok kişi eskisini tamir etmek yerine yeni cihaz alıyor.')
 
+k('kon-ohnedass', 'kon', 'ohne dass …', 'NS', 'without (sth. happening)', '…-meden, … olmadan', 'Bir şey oluyor, beklenen öteki şey olmuyor: Er ging, ohne dass es jemand merkte. Yan cümle, fiil sonda. Tuzak: sodass (sonuç) ve damit (amaç). Özne aynıysa „ohne … zu“ da olur.', 'Viele suchen während der Prüfung nach Lösungen, ohne dass die Aufsicht es bemerkt.', 'Many search for solutions during the exam without the invigilators noticing.', 'Birçoğu sınav sırasında gözetmenler fark etmeden çözüm arıyor.')
+k('kon-danach', 'kon', 'danach / dann / anschließend', 'Adv', 'after that, then', 'ardından, sonra', 'Zaman sırası bildiren zarf: hemen arkasından çekimli fiil (Danach besserte sich …). Önünde çoğu zaman „zuerst / zunächst“ vardır. Tuzak: darum / deshalb (= bu yüzden, neden-sonuç).', 'Zunächst wurde die Prüfung wiederholt. Danach überarbeitete ein Team die Regeln.', 'First the exam was repeated. After that, a team revised the rules.', 'Önce sınav tekrarlandı. Ardından bir ekip kuralları yeniden düzenledi.')
+
 # ---- Verbformen
 k('vf-passiv-praet', 'vf', 'wurde + Partizip II (Passiv Präteritum)', '', 'was (done)', '-ıldı, -ildi', 'Boşluktan önce Partizip II varsa (gegründet, gebaut …) eksik olan çoğu zaman „wurde/wurden“. Tuzak: worden (yalnızca Perfekt’te, ist … worden).', 'Der Verein wurde vor über hundert Jahren gegründet.', 'The association was founded more than a hundred years ago.', 'Dernek yüz yıldan uzun süre önce kuruldu.')
 k('vf-passiv-perf', 'vf', 'ist … worden (Passiv Perfekt)', '', 'has been (done)', '-ılmıştır', 'Passiv Perfekt’te „geworden“ değil „worden“. „geworden“ = olmuş (Aus der Idee ist eine Bewegung geworden).', 'Das Haus ist im letzten Jahr saniert worden.', 'The building was renovated last year.', 'Bina geçen yıl yenilendi.')
@@ -68,6 +71,7 @@ VP = [
     ('vp-verzichten', 'verzichten auf', 'A', 'to do without', '-den vazgeçmek', 'Worauf? – Darauf.', 'Wer auf ein Auto verzichtet, spart viel Geld.', 'Anyone who does without a car saves a lot of money.', 'Arabadan vazgeçen çok para biriktirir.', ''),
     ('vp-abhaengen', 'abhängen von', 'D', 'to depend on', '-e bağlı olmak', 'Wovon? – Davon.', 'Ob das Konzept funktioniert, hängt von der Stadt ab.', 'Whether the concept works depends on the city.', 'Konseptin işleyip işlemediği şehre bağlı.', 'Ayrılabilen fiil: hängt … ab.'),
     ('vp-auswirken', 'sich auswirken auf', 'A', 'to affect', '-i etkilemek', 'Worauf? – Darauf.', 'Der Schlafmangel wirkt sich auf die Konzentration aus.', 'Lack of sleep affects concentration.', 'Uykusuzluk konsantrasyonu etkiler.', ''),
+    ('vp-auseinandersetzen', 'sich auseinandersetzen mit', 'D', 'to engage with (critically)', '…i derinlemesine ele almak', 'Womit? – Damit.', 'In der Hausarbeit setzen Sie sich kritisch mit zwei Studien auseinander.', 'In the term paper you engage critically with two studies.', 'Dönem ödevinde iki çalışmayı eleştirel biçimde ele alıyorsun.', 'C1 Hochschule metinlerinde ve Schreiben’de çok sık. Tuzak: „über“ (sprechen über) – burada mit.'),
     ('vp-kuemmern', 'sich kümmern um', 'A', 'to take care of', '-le ilgilenmek', 'Worum? – Darum.', 'Die Genossenschaft kümmert sich um die Reparaturen.', 'The cooperative takes care of the repairs.', 'Kooperatif tamirlerle ilgileniyor.', ''),
     ('vp-bemuehen', 'sich bemühen um / sich bewerben um', 'A', 'to strive for / to apply for', '… için çabalamak / -e başvurmak', 'Worum? – Darum.', 'Sie bewirbt sich um eine Wohnung bei einer Genossenschaft.', 'She is applying for a flat with a cooperative.', 'Bir kooperatife daire için başvuruyor.', 'bewerben um (bir şey için) + bei (bir yere/kişiye).'),
     ('vp-beschaeftigen', 'sich beschäftigen mit', 'D', 'to deal with', '-le uğraşmak', 'Womit? – Damit.', 'Die Studie beschäftigt sich mit dem Wohnungsmarkt.', 'The study deals with the housing market.', 'Çalışma konut piyasasıyla ilgileniyor.', ''),
@@ -98,6 +102,7 @@ k('pa-person', 'pa', 'Personen: an ihn, über sie, auf ihn (kein da-)', '', 'for
 
 # ---- Endungen
 k('end-dat-ein', 'end', 'Dativ nach ein-/kein-/mein-: -en', 'D', 'adjective ending after ein- (dative)', 'ein- + Dativ → -en', 'mit, bei, nach, von, zu … Dativ ister. ein-/kein-/Possessiv + Dativ → sıfat her cinste -en: mit einer vollständigen Mappe, mit einem neuen Vertrag.', 'Mit einer vollständigen Bewerbungsmappe hat man bessere Chancen.', 'With a complete application folder you have better chances.', 'Eksiksiz bir başvuru dosyasıyla şansın daha yüksek.')
+k('end-akk-ein', 'end', 'einen / keinen + Adjektiv-en (Akkusativ maskulin)', 'A', 'adjective ending after einen (accusative)', 'einen + sıfat -en', 'Eril isim Akkusativ’te: einen / keinen / meinen + sıfat-en: einen ausführlichen Fragebogen, keinen ruhigen Platz. Kısa yol: „einen“ gördüysen sıfat da -en.', 'Wer keinen ruhigen Arbeitsplatz hat, kann einen Raum in der Bibliothek buchen.', 'Anyone who has no quiet workplace can book a room in the library.', 'Sessiz bir çalışma yeri olmayan kütüphanede oda ayırtabilir.')
 k('end-best', 'end', 'nach der/die/das: -e oder -en', '', 'after the definite article', 'der/die/das sonrası', 'Nominativ tekil (ve die/das Akkusativ tekil) → -e; geri kalan her şey → -en: die steigende Miete, mit der steigenden Miete, die steigenden Mieten.', 'Jedes gerettete Smartphone bedeutet weniger Müll.', 'Every smartphone saved means less waste.', 'Kurtarılan her akıllı telefon daha az çöp demek.')
 k('end-ohne', 'end', 'ohne Artikel: starke Endung (mit großem Aufwand)', '', 'no article: strong ending', 'artikelsiz: güçlü ek', 'Artikel yoksa sıfat artikelin ekini alır: mit großem Aufwand (dem → -em), bei schlechtem Wetter, trotz hoher Preise.', 'Viele Geräte lassen sich mit geringem Aufwand reparieren.', 'Many devices can be repaired with little effort.', 'Pek çok cihaz az bir çabayla tamir edilebilir.')
 k('end-partizip', 'end', 'Partizip als Adjektiv: die steigenden Mieten, das gerettete Gerät', '', 'participle used as adjective', 'sıfat olarak ortaç', 'Partizip I (-end) = devam eden: die steigenden Mieten. Partizip II = tamamlanmış/edilgen: das gerettete Gerät. Ekleri normal sıfat gibi.', 'Die steigenden Mieten verdrängen viele alte Mieter.', 'Rising rents are pushing out many long-standing tenants.', 'Artan kiralar pek çok eski kiracıyı yerinden ediyor.')
@@ -152,6 +157,7 @@ NAP = [
     ('nap-suche', 'die Suche nach + D', 'search for', '-i arama', 'Die Suche nach einer Wohnung dauerte vierzehn Monate.', 'The search for a flat took fourteen months.', 'Daire arayışı on dört ay sürdü.'),
     ('nap-zufrieden', 'zufrieden mit + D / überzeugt von + D', 'satisfied with / convinced of', '-den memnun / -e ikna olmuş', 'Mit der neuen Wohnung ist sie sehr zufrieden.', 'She is very satisfied with the new flat.', 'Yeni daireden çok memnun.'),
     ('nap-verantwortlich', 'verantwortlich für + A / bekannt für + A', 'responsible for / known for', '-den sorumlu / ile tanınan', 'Die Stadt ist für den Bau neuer Schulen verantwortlich.', 'The city is responsible for building new schools.', 'Şehir yeni okulların yapımından sorumlu.'),
+    ('nap-kontrolle', 'die Kontrolle über + A', 'control over', '… üzerinde kontrol', 'Die Studierenden wollen die Kontrolle über ihre Daten behalten.', 'The students want to keep control over their data.', 'Öğrenciler verilerinin kontrolünü ellerinde tutmak istiyor.'),
 ]
 for id, de, en, tr, ex, exEn, exTr in NAP:
     k(id, 'nap', de.split(' + ')[0] if ' + ' in de and '/' not in de else de, de.split('+')[-1].strip() if '+' in de and '/' not in de else '', en, tr, 'İsimle/sıfatla edatı birlikte öğren; fiildekiyle aynı olmayabilir.', ex, exEn, exTr)
@@ -169,13 +175,13 @@ KU = {
  'kon-indem': 'Nasıl? → indem (…-arak). Yan cümle.', 'kon-waehrend': '-ken / oysa · yan cümle. Edat olarak + Genitiv.', 'kon-sowohl': 'sowohl … als auch = hem … hem de.',
  'kon-weder': 'weder … noch = ne … ne. „nicht“ eklenmez.', 'kon-entweder': 'entweder … oder = ya … ya da.', 'kon-zwar': 'zwar …, aber … = gerçi …, ama.',
  'kon-je': 'je + karşılaştırma …, desto + karşılaştırma.', 'kon-nichtnur': 'nicht nur …, sondern auch …', 'kon-falls': 'Koşul · falls / sofern → fiil sonda.',
- 'kon-zumal': 'zumal = üstelik … olduğundan (ek neden).', 'kon-statt': '(an)statt / ohne … zu + mastar.',
+ 'kon-zumal': 'zumal = üstelik … olduğundan (ek neden).', 'kon-ohnedass': '…-meden: ohne dass + fiil sonda (sodass = sonuç).', 'kon-danach': 'Zaman sırası: danach + hemen arkasından fiil (darum = bu yüzden).', 'kon-statt': '(an)statt / ohne … zu + mastar.',
  'vf-passiv-praet': 'Geçmiş edilgen: wurde + Partizip II.', 'vf-passiv-perf': 'Perfekt edilgen: ist … worden (geworden değil!).', 'vf-passiv-modal': 'Modal fiil + Partizip II + werden (sonda).',
  'vf-lassen': 'sich lassen + mastar = -ılabilir.', 'vf-seinzu': 'sein + zu + mastar = -ılmalı / -ılabilir.', 'vf-k2': 'Varsayım, öneri: wäre · hätte · würde + mastar.',
  'vf-k1': 'Başkasının sözü: er habe · sie sei.', 'vf-trennbar': 'Ön ek sona: Kommst du mit? · Partizip: auf-ge-schraubt.', 'vf-werden': 'geworden = oldu · worden = edilgen · wird = olur/edilir.',
  'pa-dar': 'Sesli harfle başlayan edat → dar-: darüber, darauf, daran.', 'pa-dass': 'da-kelimesi arkadan gelen dass-cümlesini haber verir.',
  'pa-wo': 'Şey için soru: wo(r) + edat · kişi için: edat + wen/wem.', 'pa-person': 'Kişiler için da- yok: an ihn, auf sie.',
- 'end-dat-ein': 'ein-/kein-/mein- + Dativ → sıfat -en.', 'end-best': 'der/die/das + Nominativ tekil → -e · geri kalanı → -en.',
+ 'end-dat-ein': 'ein-/kein-/mein- + Dativ → sıfat -en.', 'end-best': 'der/die/das + Nominativ tekil → -e · geri kalanı → -en.', 'end-akk-ein': 'einen / keinen + sıfat → -en (eril, Akkusativ).',
  'end-ohne': 'Artikel yoksa sıfat artikelin ekini alır: mit großem Aufwand.', 'end-partizip': '-end = devam eden · ge-…-t = bitmiş; ekleri sıfat gibi.', 'end-n': 'Zayıf erkek isim: der Kunde → den / dem / des Kunden.',
  'prep-gen': 'aufgrund/wegen = neden · trotz = zıtlık · anstelle = yerine (+ Gen).', 'prep-gen2': 'innerhalb · außerhalb · während · infolge + Genitiv.',
  'prep-dat': 'mit, nach, bei, seit, von, zu, aus + Dativ · zufolge sonra gelir.', 'prep-akk': 'durch, für, gegen, ohne, um → hep Akkusativ.', 'prep-wechsel': 'Nereye? → Akk · Nerede? → Dat.',
@@ -189,6 +195,11 @@ KU = {
  'ws-v2': 'Zarf başta → fiil 2. sırada, sonra özne.', 'ws-ns': 'dass, weil, ob … → çekimli fiil en sonda.', 'ws-ns-erst': 'Yan cümle başta → ana cümle fiille başlar.',
 }
 DR = {
+ 'kon-ohnedass': ('Er verließ den Raum, ___ es jemand merkte.', 'ohne dass', ['sodass', 'damit', 'indem']),
+ 'kon-danach': ('Erst lesen Sie die Aufgaben. ___ hören Sie den Text.', 'Danach', ['Darum', 'Deshalb', 'Trotzdem']),
+ 'end-akk-ein': ('Sie schrieb einen ___ Bericht über die Studie.', 'ausführlichen', ['ausführliche', 'ausführlicher', 'ausführliches']),
+ 'vp-auseinandersetzen': ('In der Hausarbeit setzt sie sich ___ zwei Studien auseinander.', 'mit', ['über', 'an', 'auf']),
+ 'nap-kontrolle': ('Viele wollen die Kontrolle ___ ihre Daten nicht verlieren.', 'über', ['für', 'auf', 'an']),
  'kon-obwohl': ('Er kam pünktlich, ___ der Zug Verspätung hatte.', 'obwohl', ['weil', 'trotzdem', 'deshalb']),
  'kon-trotzdem': ('Es regnete stark. ___ gingen wir spazieren.', 'Trotzdem', ['Obwohl', 'Deshalb', 'Weil']),
  'kon-deshalb': ('Die Miete war zu hoch. ___ sind wir umgezogen.', 'Deshalb', ['Trotzdem', 'Obwohl', 'Weil']),
@@ -328,10 +339,20 @@ LINKS = {
         'comeback_cb_9': 'rel-denen', 'comeback_cb_10': 'rel-nom-akk',
         'wtest_w05': 'vp-auswirken', 'wtest_w06': 'nvv-hand', 'wtest_w07': 'nvv-gewicht',
         'sprachbausteine_sb_2': 'vp-nachdenken', 'sprachbausteine_sb_4': 'vp-auswirken', 'sprachbausteine_sb_5': 'vf-passiv-praet',
-        'sprachbausteine_sb_6': 'nvv-kauf', 'sprachbausteine_sb_9': 'vp-kommen-zu', 'sprachbausteine_sb_10': 'kon-obwohl', 'sprachbausteine_sb_11': 'kon-deshalb',
+        'sprachbausteine_sb_6': 'nvv-kauf', 'sprachbausteine_sb_9': 'vp-kommen-zu', 'sprachbausteine_sb_10': 'kon-obwohl', 'sprachbausteine_sb_11': 'kon-danach',
         'sprachbausteine_sb_12': 'vf-k2', 'sprachbausteine_sb_13': 'vf-werden', 'sprachbausteine_sb_14': 'kon-weil', 'sprachbausteine_sb_15': 'vp-verlassen',
         'sprachbausteine_sb_16': 'kon-dass', 'sprachbausteine_sb_17': 'rel-nom-akk', 'sprachbausteine_sb_19': 'kon-je', 'sprachbausteine_sb_20': 'nvv-rolle',
         'sprachbausteine_sb_21': 'prep-dat',
+        'sprachbausteine_sb_1': 'kon-ohnedass', 'sprachbausteine_sb_7': 'end-akk-ein', 'sprachbausteine_sb_22': 'nap-kontrolle',
+    },
+    'day7': {
+        'comeback_cb_1': 'kon-ohnedass', 'comeback_cb_2': 'vp-kommen-zu', 'comeback_cb_3': 'vp-verlassen', 'comeback_cb_4': 'vp-auswirken',
+        'comeback_cb_5': 'kon-obwohl', 'comeback_cb_6': 'kon-danach', 'comeback_cb_7': 'kon-weil', 'comeback_cb_8': 'nap-kontrolle',
+        'comeback_cb_9': 'prep-dat', 'comeback_cb_10': 'vf-werden', 'comeback_cb_11': 'end-akk-ein', 'comeback_cb_12': 'nvv-verfuegung',
+        'comeback_cb_13': 'rel-denen',
+        'langsam_l1b': 'kon-obwohl', 'langsam_l2b': 'kon-deshalb', 'langsam_l3b': 'vp-kommen-zu', 'langsam_l4b': 'vp-verlassen',
+        'langsam_l5b': 'vf-werden', 'langsam_l6b': 'end-akk-ein',
+        'wtest_w04': 'vp-auseinandersetzen',
     },
 }
 for d, m in LINKS.items():

@@ -1,7 +1,7 @@
 window.MANIFEST = {
- "current": "day6",
+ "current": "day7",
  "planV": "s6",
- "updated": "2026-11-25",
+ "updated": "2026-11-28",
  "days": [
   {
    "id": "day1",
@@ -1589,7 +1589,261 @@ window.MANIFEST = {
      "exTr": "Yeni çalışma şimdiye kadarki sonuçları sorguluyor."
     }
    ]
+  },
+  {
+   "id": "day7",
+   "no": 7,
+   "week": 2,
+   "date": "01.12.2026",
+   "title": "Hörverstehen 1 + 2: Studieren im digitalen Zeitalter",
+   "short": "Hören 1 + 2",
+   "focus": "Hörverstehen 1 · Hörverstehen 2 · Langsam-Training · Fehler-Comeback",
+   "file": "data/day7.js",
+   "v": "1",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Präsenzlehre",
+     "info": "Nomen · die, kein Plural · ↔ die Online-Lehre",
+     "en": "in-person teaching",
+     "tr": "yüz yüze eğitim",
+     "ex": "Nach der Pandemie kehrten die meisten Hochschulen zur Präsenzlehre zurück.",
+     "exEn": "After the pandemic most universities returned to in-person teaching.",
+     "exTr": "Pandemiden sonra üniversitelerin çoğu yüz yüze eğitime döndü."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. nachholen",
+     "info": "Verb · holte nach, hat nachgeholt",
+     "en": "to catch up on, to make up for",
+     "tr": "(kaçırdığını) telafi etmek, sonradan yapmak",
+     "ex": "Wer krank war, kann die Vorlesung über die Aufzeichnung nachholen.",
+     "exEn": "Anyone who was ill can catch up on the lecture via the recording.",
+     "exTr": "Hasta olan kişi dersi kayıttan telafi edebilir.",
+     "q": [
+      "wtest_w01"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "sich (D) etw. aneignen",
+     "info": "Verb · eignete sich an, hat sich angeeignet",
+     "en": "to acquire (knowledge, skills)",
+     "tr": "(bilgi, beceri) edinmek",
+     "ex": "Im ersten Semester eignen sich die Studierenden die Grundlagen des wissenschaftlichen Arbeitens an.",
+     "exEn": "In the first semester students acquire the basics of academic work.",
+     "exTr": "İlk dönemde öğrenciler bilimsel çalışmanın temellerini ediniyor."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Ablenkung",
+     "info": "Nomen · die, -en · sich ablenken lassen",
+     "en": "distraction",
+     "tr": "dikkat dağıtan şey, dikkat dağınıklığı",
+     "ex": "Benachrichtigungen auf dem Handy sind beim Lernen die größte Ablenkung.",
+     "exEn": "Phone notifications are the biggest distraction when studying.",
+     "exTr": "Telefondaki bildirimler ders çalışırken en büyük dikkat dağıtıcı."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Befund",
+     "info": "Nomen · der, -e · Wissenschaftssprache ≈ das Ergebnis",
+     "en": "finding",
+     "tr": "bulgu",
+     "ex": "Der Befund überraschte die Forschenden: Am Bildschirm verstanden die Probanden weniger.",
+     "exEn": "The finding surprised the researchers: on screen the participants understood less.",
+     "exTr": "Bulgu araştırmacıları şaşırttı: Ekranda denekler daha az anladı."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Proband, die Probandin",
+     "info": "Nomen · der Proband, -en (den Probanden) · Wissenschaftssprache",
+     "en": "test subject, participant",
+     "tr": "denek, deneye katılan kişi",
+     "ex": "Die Probanden lasen denselben Text entweder auf Papier oder auf einem Tablet.",
+     "exEn": "The participants read the same text either on paper or on a tablet.",
+     "exTr": "Denekler aynı metni ya kâğıtta ya da tablette okudu."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. widerlegen",
+     "info": "Verb · widerlegte, hat widerlegt · ↔ etw. belegen",
+     "en": "to refute, to disprove",
+     "tr": "çürütmek, yanlış olduğunu kanıtlamak",
+     "ex": "Die neue Studie widerlegt die Annahme, dass junge Menschen am Bildschirm besser lesen.",
+     "exEn": "The new study refutes the assumption that young people read better on screen.",
+     "exTr": "Yeni çalışma, gençlerin ekranda daha iyi okuduğu varsayımını çürütüyor.",
+     "q": [
+      "wtest_w02"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "repräsentativ",
+     "info": "Adjektiv · Wissenschaftssprache",
+     "en": "representative",
+     "tr": "temsil edici (araştırmada)",
+     "ex": "Mit nur 40 Befragten ist die Umfrage nicht repräsentativ.",
+     "exEn": "With only 40 respondents, the survey is not representative.",
+     "exTr": "Yalnızca 40 katılımcıyla anket temsil edici değil."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Annahme",
+     "info": "Nomen · die, -n · von der Annahme ausgehen, dass …",
+     "en": "assumption",
+     "tr": "varsayım",
+     "ex": "Viele gehen von der Annahme aus, dass digitale Medien das Lernen automatisch verbessern.",
+     "exEn": "Many start from the assumption that digital media automatically improve learning.",
+     "exTr": "Birçok kişi dijital medyanın öğrenmeyi kendiliğinden iyileştirdiği varsayımından yola çıkıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. überfliegen",
+     "info": "Verb · überflog, hat überflogen (nicht trennbar) · ↔ gründlich lesen",
+     "en": "to skim (a text)",
+     "tr": "(metne) göz gezdirmek, hızlıca okumak",
+     "ex": "Wer einen Fachtext nur überfliegt, versteht ihn oft nur oberflächlich.",
+     "exEn": "Anyone who only skims a specialist text often understands it only superficially.",
+     "exTr": "Bir uzmanlık metnine yalnızca göz gezdiren kişi onu çoğu zaman yüzeysel anlar.",
+     "q": [
+      "wtest_w03"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Mehrwert",
+     "info": "Nomen · der, kein Plural",
+     "en": "added value",
+     "tr": "ek fayda, katma değer",
+     "ex": "Eine Lern-App hat nur dann einen Mehrwert, wenn sie mehr bietet als ein Buch.",
+     "exEn": "A learning app only has added value if it offers more than a book.",
+     "exTr": "Bir öğrenme uygulaması ancak bir kitaptan fazlasını sunarsa ek fayda sağlar."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "sich mit etw. auseinandersetzen",
+     "info": "Verb · setzte sich auseinander, hat sich auseinandergesetzt · + Dat.",
+     "en": "to engage with (critically)",
+     "tr": "…i derinlemesine ele almak, …le uğraşmak",
+     "ex": "In der Hausarbeit sollen Sie sich kritisch mit zwei Studien auseinandersetzen.",
+     "exEn": "In the term paper you are to engage critically with two studies.",
+     "exTr": "Dönem ödevinde iki çalışmayı eleştirel biçimde ele almanız gerekiyor.",
+     "q": [
+      "wtest_w04"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. vernachlässigen",
+     "info": "Verb · vernachlässigte, hat vernachlässigt",
+     "en": "to neglect",
+     "tr": "ihmal etmek",
+     "ex": "Wer nur noch online lernt, vernachlässigt leicht den Kontakt zu Kommilitonen.",
+     "exEn": "Anyone who only studies online easily neglects contact with fellow students.",
+     "exTr": "Yalnızca çevrimiçi çalışan kişi diğer öğrencilerle teması kolayca ihmal eder."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. bemängeln",
+     "info": "Verb · bemängelte, hat bemängelt · ≈ kritisieren, beanstanden",
+     "en": "to criticise, to find fault with",
+     "tr": "eksik bulmak, kusur bulmak",
+     "ex": "Viele Studierende bemängeln, dass die Lernplattform unübersichtlich ist.",
+     "exEn": "Many students complain that the learning platform is confusing.",
+     "exTr": "Birçok öğrenci öğrenme platformunun karışık olmasını eleştiriyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. begrüßen",
+     "info": "Verb · begrüßte, hat begrüßt · hier: gut finden",
+     "en": "to welcome (an idea, a decision)",
+     "tr": "(bir kararı, fikri) memnuniyetle karşılamak",
+     "ex": "Der Studierendenrat begrüßt die Entscheidung, alle Vorlesungen aufzuzeichnen.",
+     "exEn": "The student council welcomes the decision to record all lectures.",
+     "exTr": "Öğrenci konseyi bütün derslerin kaydedilmesi kararını memnuniyetle karşılıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "zwiespältig",
+     "info": "Adjektiv · ≈ gemischt, ambivalent",
+     "en": "mixed, ambivalent",
+     "tr": "karışık (duygu, deneyim), iki yönlü",
+     "ex": "Meine Erfahrungen mit Online-Prüfungen sind zwiespältig.",
+     "exEn": "My experiences with online exams are mixed.",
+     "exTr": "Çevrimiçi sınavlarla ilgili deneyimlerim karışık.",
+     "q": [
+      "wtest_w05"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "mit etw. überfordert sein",
+     "info": "Adjektiv · überfordert · ↔ unterfordert",
+     "en": "to be overwhelmed by sth.",
+     "tr": "(bir şeyin) altından kalkamamak, bunalmış olmak",
+     "ex": "Viele Erstsemester sind mit der Menge an Lernmaterial überfordert.",
+     "exEn": "Many first-year students are overwhelmed by the amount of study material.",
+     "exTr": "Birçok birinci sınıf öğrencisi ders malzemesinin miktarından bunalmış durumda."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "den Überblick verlieren / behalten",
+     "info": "Redewendung · über etw. (Akk.) den Überblick verlieren",
+     "en": "to lose / keep track",
+     "tr": "genel tabloyu kaybetmek / koruyabilmek",
+     "ex": "Bei fünf verschiedenen Plattformen verliert man schnell den Überblick.",
+     "exEn": "With five different platforms you quickly lose track.",
+     "exTr": "Beş farklı platformla insan genel tabloyu çabucak kaybediyor.",
+     "q": [
+      "wtest_w06"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. auf den Punkt bringen",
+     "info": "Redewendung · brachte auf den Punkt, hat auf den Punkt gebracht",
+     "en": "to sum sth. up precisely",
+     "tr": "(bir şeyi) tam isabetle özetlemek",
+     "ex": "Die Professorin brachte es auf den Punkt: „Technik ersetzt kein Nachdenken.“",
+     "exEn": "The professor summed it up: “Technology does not replace thinking.”",
+     "exTr": "Profesör meseleyi tam özetledi: „Teknik düşünmenin yerini tutmaz.“",
+     "q": [
+      "wtest_w07"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "sich (D) etw. zunutze machen",
+     "info": "Redewendung · machte sich zunutze, hat sich zunutze gemacht",
+     "en": "to take advantage of",
+     "tr": "bir şeyden yararlanmak, işine yarar hâle getirmek",
+     "ex": "Gute Lehrende machen sich die Neugier der Studierenden zunutze.",
+     "exEn": "Good teachers take advantage of students’ curiosity.",
+     "exTr": "İyi öğretim elemanları öğrencilerin merakından yararlanır."
+    }
+   ]
   }
  ],
- "kalipV": "k3"
+ "kalipV": "k4"
 };
