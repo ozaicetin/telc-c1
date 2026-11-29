@@ -1599,7 +1599,7 @@ window.MANIFEST = {
    "short": "Hören 1 + 2",
    "focus": "Hörverstehen 1 · Hörverstehen 2 · Langsam-Training · Fehler-Comeback",
    "file": "data/day7.js",
-   "v": "1",
+   "v": "2",
    "words": [
     {
      "dom": "G",

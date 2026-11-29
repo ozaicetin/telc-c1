@@ -222,6 +222,7 @@ select.gap.set{background:var(--hl)}
 .mockres .mk{font:800 16px var(--f-ui);color:var(--accent)}
 .mockover{background:var(--bad-soft);color:var(--red);border:2px solid var(--red)}
 .mockwarn{background:var(--hl-soft);border:2px solid var(--ink)}
+.btn.locked{opacity:.6;border-style:dashed;box-shadow:none;cursor:not-allowed;font-variant-numeric:tabular-nums}
 
 /* vocabulary cards: index cards */
 .fc{background:#fff;border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);background-image:linear-gradient(#fff 54px,#f3b0b0 54px,#f3b0b0 56px,#fff 56px)}
