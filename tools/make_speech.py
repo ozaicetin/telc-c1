@@ -4,6 +4,7 @@ glossary entries, Kalıp examples and (from Tag 8) the long texts (reading texts
 
     python3 tools/make_speech.py            # all days; only days whose texts changed are re-recorded
     python3 tools/make_speech.py day9       # only these days (plus the Kalıp file if it changed)
+    python3 tools/make_speech.py day8 --force   # re-record even if the texts did not change (engine improved)
 
 Writes audio/<day>/speech.mp3 (one file per day, the app plays a time range) and data/speech.js
 (window.SPEECH = {list: [src…], map: {key: [file index, start, end]}}); bumps `speechV` in the manifest.
@@ -72,7 +73,7 @@ def record(E, items, rel):
     print(f'\n{rel}: {len(items)} texts, {t / 60:.1f} min, {os.path.getsize(os.path.join(ROOT, rel)) // 1024} KB')
     return ver, cues
 
-def main(only):
+def main(only, force=False):
     man = jload(os.path.join(ROOT, 'data', 'manifest.js'))
     sp_path, idx_path = os.path.join(ROOT, 'data', 'speech.js'), os.path.join(ROOT, 'tools', 'speech-index.json')
     files = json.load(open(idx_path, encoding='utf-8')) if os.path.exists(idx_path) else {}  # name → {src, hash, cues}
@@ -81,7 +82,7 @@ def main(only):
     jobs.append(('kaliplar', kalip_texts(), 'audio/speech/kaliplar.mp3'))
     for name, items, rel in jobs:
         h = hashlib.md5(json.dumps(items, ensure_ascii=False).encode()).hexdigest()[:10]
-        if not items or (files.get(name, {}).get('hash') == h and os.path.exists(os.path.join(ROOT, rel))): continue
+        if not items or (not force and files.get(name, {}).get('hash') == h and os.path.exists(os.path.join(ROOT, rel))): continue
         no = next((d['no'] for d in man['days'] if d['id'] == name), 99)
         E.check, E.takes = no >= LONG_FROM, (2 if name == 'kaliplar' else 4)  # Tag 1–7: one take (only used in review)
         ver, cues = record(E, items, rel)
@@ -99,4 +100,4 @@ def main(only):
     if E.stats: print(f'speech check: {len(E.stats)} sentences, mean character error {sum(E.stats) / len(E.stats):.3f}, still unclear {sum(w > 0.10 for w in E.stats)}')
 
 if __name__ == '__main__':
-    main(set(sys.argv[1:]))
+    a = sys.argv[1:]; main({x for x in a if not x.startswith('-')}, force='--force' in a)

@@ -52,7 +52,7 @@ IPA = {'Seminar': 'zeːmiːnˈɑːɾ', 'Seminare': 'zeːmiːnˈɑːɾə', 'Semin
 ENGLISH = set('ɒʌæθðɹw') | {'eɪ', 'əʊ', 'oʊ', 'eə'}  # phonemes that mean espeak switched to English
 
 def norm(t):
-    t = str(t).replace('–', ',').replace('—', ',').replace('…', ',').replace('/', ', ')
+    t = str(t).replace(' ≠ ', ', nicht: ').replace(' = ', ', ').replace('–', ',').replace('—', ',').replace('…', ',').replace('/', ', ')
     for q in '„“”‚‘»«"': t = t.replace(q, '')
     t = re.sub(r'\(([^)]*)\)', r', \1,', t)
     for a, b in ABBR: t = re.sub(a, b, t)
@@ -61,12 +61,16 @@ def norm(t):
     return re.sub(r'\s+', ' ', t).strip()
 
 def sentences(t):
-    """[(sentence, end mark)] — end mark is . ? ! : or '' (no final punctuation)."""
-    parts = re.split(r'(?<!\d\.)(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])|(?<=:)\s+(?=[A-ZÄÖÜ])', norm(t))
+    """[(sentence, end mark)] — end mark is . ? ! : or '' (no final punctuation); '¶' = end of a paragraph or line
+    (texts with line breaks: lists a)…g), headings and paragraphs get a longer pause)."""
     out = []
-    for p in parts:
-        p = p.strip()
-        if p: out.append((p, p[-1] if p[-1] in '.?!:' else ''))
+    lines = [x for x in re.split(r'\n+', str(t)) if x.strip()]
+    for li, line in enumerate(lines):
+        parts = re.split(r'(?<!\d\.)(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])|(?<=:)\s+(?=[A-ZÄÖÜ])|(?<=[.!?])\s+(?=[a-j]\)\s)', norm(line))
+        parts = [p.strip() for p in parts if p.strip()]
+        for pi, p in enumerate(parts):
+            mark = p[-1] if p[-1] in '.?!:' else ''
+            out.append((p, '¶' if pi == len(parts) - 1 and li < len(lines) - 1 else mark))
     return out
 
 def key(t):
@@ -207,6 +211,7 @@ def level(a, target=0.10):
 
 def pause(mark, sent, rng):
     """Silence after a sentence inside one turn — what a speaker needs to breathe and think."""
+    if mark == '¶': return 0.85 + rng.uniform(0, 0.2)
     if mark == ':': p = 0.28 + rng.uniform(0, 0.12)
     elif mark == '?': p = 0.55 + rng.uniform(0, 0.22)
     else: p = 0.42 + rng.uniform(0, 0.26)
