@@ -1,7 +1,7 @@
 window.MANIFEST = {
- "current": "day7",
+ "current": "day8",
  "planV": "s6",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "days": [
   {
    "id": "day1",
@@ -1843,7 +1843,261 @@ window.MANIFEST = {
      "exTr": "İyi öğretim elemanları öğrencilerin merakından yararlanır."
     }
    ]
+  },
+  {
+   "id": "day8",
+   "no": 8,
+   "week": 2,
+   "date": "03.12.2026",
+   "title": "Schriftlicher Ausdruck: Smartphones und KI im Studium",
+   "short": "Schreiben",
+   "focus": "Schriftlicher Ausdruck · Hören 1 Training · Fehler-Comeback",
+   "file": "data/day8.js",
+   "v": "2",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Standpunkt",
+     "info": "Nomen · der, -e · seinen Standpunkt darlegen / vertreten",
+     "en": "standpoint, position",
+     "tr": "bakış açısı, görüş, tutum",
+     "ex": "In der Prüfung sollen Sie Ihren eigenen Standpunkt argumentativ darlegen.",
+     "exEn": "In the exam you are to set out your own position with arguments.",
+     "exTr": "Sınavda kendi görüşünü argümanlarla ortaya koyman gerekiyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. darlegen",
+     "info": "Verb · legte dar, hat dargelegt · ≈ ausführlich erklären",
+     "en": "to set out, to explain in detail",
+     "tr": "ayrıntılı açıklamak, ortaya koymak",
+     "ex": "Im Folgenden möchte ich darlegen, warum ich ein Verbot für falsch halte.",
+     "exEn": "In what follows I would like to explain why I consider a ban wrong.",
+     "exTr": "Aşağıda bir yasağı neden yanlış bulduğumu açıklamak istiyorum.",
+     "q": [
+      "wtest_w01"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. untermauern",
+     "info": "Verb · untermauerte, hat untermauert · mit Beispielen / Daten untermauern",
+     "en": "to back up, to support (with evidence)",
+     "tr": "(kanıtla) desteklemek, sağlamlaştırmak",
+     "ex": "Untermauern Sie jedes Argument mit einem Beispiel oder einer Studie.",
+     "exEn": "Back up every argument with an example or a study.",
+     "exTr": "Her argümanı bir örnekle ya da bir çalışmayla destekle.",
+     "q": [
+      "wtest_w02"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "stichhaltig",
+     "info": "Adjektiv · ein stichhaltiges Argument",
+     "en": "sound, valid (argument)",
+     "tr": "sağlam, ikna edici (argüman)",
+     "ex": "Das Argument klingt gut, ist aber nicht stichhaltig, weil es keine Belege gibt.",
+     "exEn": "The argument sounds good but is not sound, because there is no evidence.",
+     "exTr": "Argüman kulağa hoş geliyor ama sağlam değil, çünkü kanıt yok."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "einseitig",
+     "info": "Adjektiv · ↔ ausgewogen",
+     "en": "one-sided",
+     "tr": "tek taraflı",
+     "ex": "Ein Text, der nur Vorteile nennt, wirkt einseitig.",
+     "exEn": "A text that only names advantages seems one-sided.",
+     "exTr": "Yalnızca avantajları sayan bir metin tek taraflı görünür.",
+     "q": [
+      "wtest_w03"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Schlussfolgerung",
+     "info": "Nomen · die, -en · eine Schlussfolgerung ziehen",
+     "en": "conclusion",
+     "tr": "sonuç, çıkarım",
+     "ex": "Aus den Daten lässt sich keine eindeutige Schlussfolgerung ziehen.",
+     "exEn": "No clear conclusion can be drawn from the data.",
+     "exTr": "Verilerden kesin bir sonuç çıkarılamaz."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "empirisch",
+     "info": "Adjektiv · empirisch belegt · Wissenschaftssprache",
+     "en": "empirical(ly)",
+     "tr": "deneysel, gözleme dayalı",
+     "ex": "Dass Handys die Konzentration senken, ist empirisch gut belegt.",
+     "exEn": "That phones reduce concentration is empirically well documented.",
+     "exTr": "Telefonların konsantrasyonu düşürdüğü deneysel olarak iyi kanıtlanmış."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "unbestritten",
+     "info": "Adjektiv · Es ist unbestritten, dass …",
+     "en": "undisputed",
+     "tr": "tartışmasız",
+     "ex": "Unbestritten ist, dass digitale Medien das Studium verändert haben.",
+     "exEn": "It is undisputed that digital media have changed studying.",
+     "exTr": "Dijital medyanın öğrenimi değiştirdiği tartışmasız."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "zweischneidig",
+     "info": "Adjektiv · ein zweischneidiges Schwert",
+     "en": "double-edged",
+     "tr": "iki ucu keskin, hem iyi hem kötü",
+     "ex": "Künstliche Intelligenz ist im Studium ein zweischneidiges Schwert.",
+     "exEn": "Artificial intelligence is a double-edged sword in studying.",
+     "exTr": "Yapay zekâ öğrenimde iki ucu keskin bir kılıç."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Medienkompetenz",
+     "info": "Nomen · die, kein Plural",
+     "en": "media literacy",
+     "tr": "medya okuryazarlığı",
+     "ex": "Statt Verbote braucht es mehr Kurse zur Medienkompetenz.",
+     "exEn": "Instead of bans, more courses in media literacy are needed.",
+     "exTr": "Yasaklar yerine daha çok medya okuryazarlığı dersi gerekiyor."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Eigenverantwortung",
+     "info": "Nomen · die, kein Plural · eigenverantwortlich",
+     "en": "personal responsibility",
+     "tr": "kişisel sorumluluk",
+     "ex": "Ein Studium verlangt mehr Eigenverantwortung als die Schule.",
+     "exEn": "University studies demand more personal responsibility than school.",
+     "exTr": "Üniversite okumak okuldan daha fazla kişisel sorumluluk ister."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Bevormundung",
+     "info": "Nomen · die, -en · jdn. bevormunden",
+     "en": "paternalism, being patronised",
+     "tr": "vesayet, birinin yerine karar verme",
+     "ex": "Viele Studierende empfinden ein Handyverbot als Bevormundung.",
+     "exEn": "Many students feel a phone ban is paternalistic.",
+     "exTr": "Birçok öğrenci telefon yasağını vesayet olarak görüyor.",
+     "q": [
+      "wtest_w04"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "mündig",
+     "info": "Adjektiv · mündige Bürger / Studierende",
+     "en": "responsible, mature (able to decide for oneself)",
+     "tr": "kendi kararını verebilen, olgun",
+     "ex": "Hochschulen sollten Studierende als mündige Erwachsene behandeln.",
+     "exEn": "Universities should treat students as responsible adults.",
+     "exTr": "Üniversiteler öğrencilere kendi kararını verebilen yetişkinler olarak davranmalı."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. regulieren",
+     "info": "Verb · regulierte, hat reguliert · die Regulierung",
+     "en": "to regulate",
+     "tr": "düzenlemek (kurallarla)",
+     "ex": "Statt KI zu verbieten, sollte man ihre Nutzung regulieren.",
+     "exEn": "Instead of banning AI, its use should be regulated.",
+     "exTr": "Yapay zekâyı yasaklamak yerine kullanımı düzenlenmeli."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. außer Acht lassen",
+     "info": "Redewendung · ließ außer Acht, hat außer Acht gelassen",
+     "en": "to disregard, to leave out of account",
+     "tr": "göz ardı etmek, hesaba katmamak",
+     "ex": "Dieses Argument lässt außer Acht, dass ein Verbot kaum zu kontrollieren ist.",
+     "exEn": "This argument disregards the fact that a ban can hardly be enforced.",
+     "exTr": "Bu argüman bir yasağın neredeyse denetlenemeyeceğini göz ardı ediyor.",
+     "q": [
+      "wtest_w05"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "einer Sache Rechnung tragen",
+     "info": "Redewendung · trug Rechnung, hat Rechnung getragen · + Dativ",
+     "en": "to take sth. into account",
+     "tr": "bir şeyi hesaba katmak, gözetmek",
+     "ex": "Die Regeln tragen den Bedürfnissen berufstätiger Studierender Rechnung.",
+     "exEn": "The rules take the needs of working students into account.",
+     "exTr": "Kurallar çalışan öğrencilerin ihtiyaçlarını gözetiyor.",
+     "q": [
+      "wtest_w06"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. ins Feld führen",
+     "info": "Redewendung · führte ins Feld, hat ins Feld geführt",
+     "en": "to put forward (an argument)",
+     "tr": "(bir argümanı) öne sürmek",
+     "ex": "Befürworter führen ins Feld, dass ein Verbot die Konzentration verbessert.",
+     "exEn": "Supporters put forward that a ban improves concentration.",
+     "exTr": "Destekçiler bir yasağın konsantrasyonu artırdığını öne sürüyor."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "Bedenken äußern",
+     "info": "Redewendung · Bedenken gegen etw. äußern / haben",
+     "en": "to express concerns",
+     "tr": "endişe / çekince dile getirmek",
+     "ex": "Mehrere Lehrende äußerten Bedenken gegen die neue Prüfungssoftware.",
+     "exEn": "Several lecturers expressed concerns about the new exam software.",
+     "exTr": "Birkaç öğretim elemanı yeni sınav yazılımına karşı çekincelerini dile getirdi."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. in den Vordergrund stellen",
+     "info": "Redewendung · stellte in den Vordergrund, hat in den Vordergrund gestellt",
+     "en": "to put sth. in the foreground, to emphasise",
+     "tr": "bir şeyi öne çıkarmak",
+     "ex": "Im Schluss sollten Sie Ihren Standpunkt noch einmal in den Vordergrund stellen.",
+     "exEn": "In the conclusion you should emphasise your position once more.",
+     "exTr": "Sonuç bölümünde görüşünü bir kez daha öne çıkarmalısın."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "zu dem Schluss kommen, dass …",
+     "info": "Redewendung · kam zu dem Schluss, ist zu dem Schluss gekommen",
+     "en": "to come to the conclusion that …",
+     "tr": "… sonucuna varmak",
+     "ex": "Nach Abwägung aller Argumente komme ich zu dem Schluss, dass Regeln besser sind als Verbote.",
+     "exEn": "After weighing all arguments I come to the conclusion that rules are better than bans.",
+     "exTr": "Bütün argümanları tarttıktan sonra kuralların yasaklardan iyi olduğu sonucuna varıyorum.",
+     "q": [
+      "wtest_w07"
+     ]
+    }
+   ]
   }
  ],
- "kalipV": "k4"
+ "kalipV": "k5"
 };

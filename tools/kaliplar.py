@@ -354,6 +354,11 @@ LINKS = {
         'langsam_l5b': 'vf-werden', 'langsam_l6b': 'end-akk-ein',
         'wtest_w04': 'vp-auseinandersetzen',
     },
+    'day8': {
+        'comeback_cb_1': 'prep-dat', 'comeback_cb_2': 'kon-obwohl', 'comeback_cb_3': 'vp-kommen-zu', 'comeback_cb_4': 'kon-danach',
+        'comeback_cb_5': 'vf-werden', 'comeback_cb_6': 'end-akk-ein', 'comeback_cb_7': 'kon-weil', 'comeback_cb_8': 'nap-kontrolle',
+        'comeback_cb_9': 'nvv-verfuegung', 'comeback_cb_10': 'rel-denen',
+    },
 }
 for d, m in LINKS.items():
     for item, pid in m.items(): assert pid in ids, (d, item, pid)
