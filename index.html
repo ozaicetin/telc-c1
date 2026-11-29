@@ -1505,6 +1505,69 @@ body.exam .pop span{font:400 14px Arial,Helvetica,sans-serif;color:#444}
 body.exam .pop.out{transform:translate(-50%,10px)}
 .paper.bk .eo{border:1px solid #ddd;border-radius:0;background:#fff}
 .paper.bk .eo.right{background:#fff;border-color:#1d7a3a}.paper.bk .eo.wrong{background:#fff;border-color:#b3261e}
+
+/* ===== 30.11.2026: whole site in booklet print style from Tag 8 (html.bkall) ===== */
+html.bkall{--bg:#e4e4e0;--paper:#fff;--ink:#111;--ink2:#555;--line:#111;--grid:transparent;
+  --accent:#111;--accent-soft:#efefef;--hl:#e6e6e6;--hl-soft:#f3f3f3;--pink:#dcdcdc;--pink-soft:#f4f4f4;--mint:#d6e8da;--mint-soft:#f1f7f2;
+  --red:#b3261e;--dS:#111;--dS-soft:#f0f0f0;--dG:#111;--dG-soft:#f0f0f0;--warn-soft:#f4f4f4;
+  --hard:none;--hard-sm:none;--shadow:none;--r:0px;
+  --f-ui:Arial,"Helvetica Neue",Helvetica,sans-serif;--f-cond:"Arial Narrow",Arial,sans-serif;--f-read:Arial,"Helvetica Neue",Helvetica,sans-serif;--f-hand:Arial,"Helvetica Neue",Helvetica,sans-serif;--f-mono:Arial,sans-serif;
+  background:#e4e4e0}
+html.bkall body{background:#e4e4e0;background-image:none}
+html.bkall .shell::before,html.bkall .shell::after{display:none}
+/* top bar: a plain printed header strip */
+html.bkall .top{background:#fff;border-bottom:1px solid #9a9a9a;position:relative}
+html.bkall .logo{background:#fff;border:1.5px solid #111;border-radius:0;box-shadow:none;transform:none;padding:3px 10px 4px}
+html.bkall .logo .l1{font:700 21px/1 Arial,sans-serif}
+html.bkall .logo .l2{font:400 21px/1 Arial,sans-serif;color:#111}
+html.bkall .top .tab{font:600 15px Arial,sans-serif;border:0;border-bottom:2.5px solid transparent;border-radius:0;padding:8px 12px;background:transparent!important;box-shadow:none}
+html.bkall .top .tab:hover{border-bottom-color:#999;background:transparent}
+html.bkall .top .tab[aria-current="page"]{border-bottom-color:#111;box-shadow:none}
+html.bkall .daysel select{border:1px solid #888;border-radius:0;box-shadow:none;font:400 14px Arial,sans-serif}
+html.bkall .bkalltop{font:400 13px Arial,sans-serif}
+/* the four views as booklet pages */
+.paper.bkpage{max-width:1120px;padding:26px 40px 30px 84px;display:block}
+.paper.bkpage>.bk-head{margin-bottom:12px}
+.paper.bkpage .stage,.paper.bkpage .rep{animation:none}
+.paper.bkpage :is(.card,.surface,.result,.mockres,.route,.side>*,.sbox,.box,.ov,.pl-ph,.cardish){background:#fff;border:1px solid #9a9a9a;border-radius:0;box-shadow:none}
+.paper.bkpage *:not(.bk-tab span):not(.bk-ico){transform:none;rotate:none}
+.paper.bkpage *:not(.bk-ico){border-radius:0}
+.paper.bkpage :is(h1,h2,h3,h4){font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:0}
+.paper.bkpage h1{font:700 italic 26px/1.2 Arial,sans-serif}
+.paper.bkpage .card h2,.paper.bkpage .surface h2{font:700 italic 20px/1.25 Arial,sans-serif}
+.paper.bkpage .card h3{font:700 16px Arial,sans-serif}
+.paper.bkpage mark,.paper.bkpage .hlt{background:#e9e9e9;color:#111}
+.paper.bkpage .btn{background:#fff;color:#111;border:1px solid #555;border-radius:3px;box-shadow:none;font:600 14.5px Arial,sans-serif}
+.paper.bkpage .btn.primary{background:#111;color:#fff;border-color:#111}
+.paper.bkpage .chip{border-radius:2px;box-shadow:none;font:600 12px Arial,sans-serif}
+.paper.bkpage .stamp,.paper.bkpage .stamp-day{border-width:2px;border-style:solid;opacity:1;background:#fff}
+.paper.bkpage .hw{font-family:Arial,sans-serif;font-weight:400;font-style:italic}
+.paper.bkpage input[type="search"],.paper.bkpage input[type="text"],.paper.bkpage select,.paper.bkpage textarea{border:1px solid #888;border-radius:0;box-shadow:none;font-family:Arial,sans-serif}
+@media (max-width:640px){.paper.bkpage{padding:20px 12px 24px 38px}}
+/* print sizes for what was handwriting */
+html.bkall .paper.bkpage .card,html.bkall .paper.bkpage .surface{padding:14px 18px}
+.paper.bkpage .rednote{background:#fff;border:1px solid #9a9a9a;box-shadow:none;transform:none;background-image:none}
+.paper.bkpage .rednote::before,.paper.bkpage .rednote::after{display:none}
+.paper.bkpage .rednote .rn-h{font:700 13px Arial,sans-serif;color:#111;letter-spacing:.02em}
+.paper.bkpage .rednote p.hw{font:400 15px/1.5 Arial,sans-serif;color:#111;font-style:normal}
+.paper.bkpage :is(.ms .xp,.lvl .rk,.z-t,.wl,.mph .pn,.ph .pn,.gtr,.kcap,.kmc){font:700 15px/1.2 Arial,sans-serif;color:#111}
+.paper.bkpage .ms .box{font:700 16px/1 Arial,sans-serif;border-width:1.5px}
+.paper.bkpage .cd b{font:700 18px/1 Arial,sans-serif;color:#111}
+.paper.bkpage .z-n{font:700 40px/1 Arial,sans-serif;border-width:2px;color:#111;border-color:#111}
+.paper.bkpage .md .ok{font:700 20px/1 Arial,sans-serif}
+.paper.bkpage .hw{font-size:inherit}
+.paper.bkpage .mini,.paper.bkpage .mini.m1,.paper.bkpage .mini.m2,.paper.bkpage .mini.m3{background:#fff;border:1px solid #9a9a9a;box-shadow:none}
+.paper.bkpage .mini b{font:700 26px/1 Arial,sans-serif}
+.paper.bkpage h1 mark,.paper.bkpage h1 .hl,.paper.bkpage .intro h1 span{background:none}
+.paper.bkpage .pg-head h1 .hlt{background:none;padding:0}
+.paper.bkpage .pg-head .date{font:400 italic 16px Arial,sans-serif;color:#444}
+.paper.bkpage .stamp-day{font:700 16px/1 Arial,sans-serif;color:#111;border:1.5px solid #111;padding:6px 10px}
+.paper.bkpage :is(.missions,.zeugnis,.home>.mockov){box-shadow:none;border:1px solid #9a9a9a}
+.paper.bkpage .home>.mockov{background:#fff;color:#111;border:1.5px solid #111}
+.paper.bkpage .home>.mockov :is(b,span,p,div,small){color:#111}
+html.bkall .savestate{font:400 12.5px Arial,sans-serif;color:#666}
+html.bkall .savestate.ok{color:#2c6e3f}
+@media (max-width:560px){html.bkall .daysel select{min-width:150px}}
 </style>
 </head>
 <body>
@@ -1770,6 +1833,18 @@ function bkPart(sec) {
 function examPaper(sec) {
   const day = curDay(); if (!sec || !day || day.no < 8 || D().ab[sec.id] === 'off') return false;
   return true;
+}
+/* 30.11.2026 (student: "yes, do it" for the day overview, Karne, Harita and Kelimeler too): from Tag 8 the whole
+   site uses the booklet print style; the four views are pages with their own running head and side tab. */
+function bkAll() { const m = MD(MAN().current); return !!m && m.no >= 8 && state.bkall !== 'off'; }
+const BKV = { day: ['Inhalt', 'Tagesübersicht', 'I', 'sq'], plan: ['Studienplan', 'Plan bis zur Prüfung', 'II', 'sq4'], report: ['Ergebnisse', 'Ergebnisbogen', 'III', 'chk'], glossary: ['Wortschatz', 'Wortschatz und Muster', 'IV', 'abc'] };
+function bkWrap(view, html) {
+  if (!bkAll()) return html;
+  const v = BKV[view] || BKV.day, day = curDay();
+  const run = view === 'day' || view === 'report' ? `Tag ${day.no} · ${esc(MD(ui.day) && MD(ui.day).short || day.title)}` : 'telc Deutsch C1 Hochschule';
+  return `<article class="paper bk bkpage bkv-${view}"><header class="bk-head"><span class="bk-pno">${v[2]}</span><span class="bk-run"><span>${esc(v[1])}</span> <b>${run}</b></span></header>
+    <div class="bk-tab" aria-hidden="true"><i class="bk-ico ${v[3]}"></i><span>${esc(v[0])}</span></div>${html}
+    <footer class="bk-foot"><span>Übungsprüfung · C1-Heft</span><button class="linkbtn" type="button" data-act="bkall" data-v="off">Defter görünümü</button><span>${v[2]}</span></footer></article>`;
 }
 function bkNr(sec, id) { return (sec.mock ? abNr(sec) : 1) + itemsOf(sec).findIndex(x => x.id === id); }
 function bkHead(sec, i) {
@@ -2736,7 +2811,7 @@ function topHTML() {
   const planned = day.sections.filter(secDone).reduce((a, s) => a + s.min, 0), tot = minsOf(day, () => true);
   return `<header class="top"><div class="top-in"><button class="logo" type="button" data-act="tab" data-view="day" aria-label="C1-Heft, bugüne dön"><span class="l1">C1</span><span class="l2">Heft</span></button>
     <nav class="tabs" aria-label="Bölümler">${tabs}</nav>
-    <div class="tools"><label class="daysel"><span class="sr">Gün seç</span><select id="daySel">${liveDays().map(m => `<option value="${m.id}" ${m.id === ui.day ? 'selected' : ''}>Tag ${m.no}: ${esc(m.short || m.title)}</option>`).join('')}</select></label>${ui.view === 'glossary' ? '' : `<label class="sw"><input type="checkbox" id="enSw" ${ui.en ? 'checked' : ''}><span>EN</span></label>`}<label class="sw"><input type="checkbox" id="trAll" ${ui.trAll ? 'checked' : ''}><span>TR</span></label><span class="savestate" id="savestate" aria-live="polite"></span></div></div><div class="topprog"><i id="topprog" style="width:${Math.round(100 * planned / tot)}%"></i></div></header>`;
+    <div class="tools"><label class="daysel"><span class="sr">Gün seç</span><select id="daySel">${liveDays().map(m => `<option value="${m.id}" ${m.id === ui.day ? 'selected' : ''}>Tag ${m.no}: ${esc(m.short || m.title)}</option>`).join('')}</select></label>${ui.view === 'glossary' ? '' : `<label class="sw"><input type="checkbox" id="enSw" ${ui.en ? 'checked' : ''}><span>EN</span></label>`}<label class="sw"><input type="checkbox" id="trAll" ${ui.trAll ? 'checked' : ''}><span>TR</span></label>${state.bkall === 'off' && (MD(MAN().current) || {}).no >= 8 ? '<button class="linkbtn bkalltop" type="button" data-act="bkall" data-v="on">Prüfungsheft</button>' : ''}<span class="savestate" id="savestate" aria-live="polite"></span></div></div><div class="topprog"><i id="topprog" style="width:${Math.round(100 * planned / tot)}%"></i></div></header>`;
 }
 
 /* ---------- glossary (English tab) ---------- */
@@ -2937,17 +3012,17 @@ function render(opts) {
     cls += ' day';
     const sec = curSec();
     const bk = !!sec && examPaper(sec);
-    main = `<main class="stage${opts.still ? ' still' : ''}${sec ? ' stepv' : ''}" id="stage">${sec ? hudHTML(day) + `<article class="paper${sec.mock ? ' boss' : ''}${bk ? ' bk' : ''}">${stepHTML(day, sec, ui.step)}</article>` : startHTML(day)}</main>`;
+    main = `<main class="stage${opts.still ? ' still' : ''}${sec ? ' stepv' : ''}" id="stage">${sec ? hudHTML(day) + `<article class="paper${sec.mock ? ' boss' : ''}${bk ? ' bk' : ''}">${stepHTML(day, sec, ui.step)}</article>` : bkWrap('day', startHTML(day))}</main>`;
     bar = barHTML(day);
-  } else if (ui.view === 'report') main = `<main id="stage">${reportHTML(day)}</main>`;
+  } else if (ui.view === 'report') main = `<main id="stage">${bkWrap('report', reportHTML(day))}</main>`;
   else if (ui.view === 'glossary') {
     const need = glNeed();
     if (need.length && !ui.glErr) { main = `<main id="stage"><div class="stage rep"><div class="card">Sözlük yükleniyor…</div></div></main>`; ensureDays(need).then(() => { if (ui.view === 'glossary') render(); }, () => { ui.glErr = true; if (ui.view === 'glossary') render(); }); }
-    else main = `<main id="stage">${glossaryHTML()}</main>`;
+    else main = `<main id="stage">${bkWrap('glossary', glossaryHTML())}</main>`;
   }
-  else main = `<main id="stage">${planHTML()}</main>`;
+  else main = `<main id="stage">${bkWrap('plan', planHTML())}</main>`;
   app.innerHTML = topHTML() + `<div class="${cls}">${main}${side}</div>` + bar + sheetHTML(day);
-  try { const ex = ui.view === 'day' && !!curSec() && examPaper(curSec()); document.body.classList.toggle('exam', ex); document.documentElement.classList.toggle('exam', ex); } catch (e) {}
+  try { const ex = ui.view === 'day' && !!curSec() && examPaper(curSec()); document.body.classList.toggle('exam', ex); document.documentElement.classList.toggle('exam', ex); document.documentElement.classList.toggle('bkall', bkAll()); } catch (e) {}
   setStatus(lastStatus);
   const rt = $('#route'); if (rt && rt.scrollWidth > rt.clientWidth) { const c = $('.stop.cur', rt); if (c) rt.scrollLeft = Math.max(0, c.offsetLeft - rt.clientWidth / 3); }
   if (ui.view === 'glossary') { applyGl(); applyKalip(); if (ui.kFocus) { const el = document.querySelector('.kp[data-id="' + ui.kFocus + '"]'); ui.kFocus = null; if (el) { el.open = true; const g = el.closest('.kg'); if (g) g.open = true; setTimeout(() => el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }), 30); } } }
@@ -3044,6 +3119,7 @@ app.addEventListener('click', e => {
     case 'abpick': abPick(t.dataset.id, +t.dataset.i); return;
     case 'aboff': abSwitch(false); return;
     case 'bkoff': { const sec = curSec(); if (sec && sec.mock) abSwitch(false); else if (sec) { D().ab[sec.id] = 'off'; queueSave(); rerender(); } return; }
+    case 'bkall': { if (t.dataset.v === 'off') state.bkall = 'off'; else delete state.bkall; saveLocal(); render(); window.scrollTo(0, 0); return; }
     case 'bkon': { const sec = curSec(); if (sec) { delete D().ab[sec.id]; queueSave(); rerender(); } return; }
     case 'abon': abSwitch(true); return;
     case 'enbtn': { const key = t.dataset.key; ui.eno[key] = !ui.eno[key]; const bi = $('[data-bi="' + key + '"]'); if (bi) bi.classList.toggle('en-on', !!ui.eno[key] || (secDone(curSec()) && ui.en)); return; }

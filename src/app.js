@@ -256,6 +256,18 @@ function examPaper(sec) {
   const day = curDay(); if (!sec || !day || day.no < 8 || D().ab[sec.id] === 'off') return false;
   return true;
 }
+/* 30.11.2026 (student: "yes, do it" for the day overview, Karne, Harita and Kelimeler too): from Tag 8 the whole
+   site uses the booklet print style; the four views are pages with their own running head and side tab. */
+function bkAll() { const m = MD(MAN().current); return !!m && m.no >= 8 && state.bkall !== 'off'; }
+const BKV = { day: ['Inhalt', 'Tagesübersicht', 'I', 'sq'], plan: ['Studienplan', 'Plan bis zur Prüfung', 'II', 'sq4'], report: ['Ergebnisse', 'Ergebnisbogen', 'III', 'chk'], glossary: ['Wortschatz', 'Wortschatz und Muster', 'IV', 'abc'] };
+function bkWrap(view, html) {
+  if (!bkAll()) return html;
+  const v = BKV[view] || BKV.day, day = curDay();
+  const run = view === 'day' || view === 'report' ? `Tag ${day.no} · ${esc(MD(ui.day) && MD(ui.day).short || day.title)}` : 'telc Deutsch C1 Hochschule';
+  return `<article class="paper bk bkpage bkv-${view}"><header class="bk-head"><span class="bk-pno">${v[2]}</span><span class="bk-run"><span>${esc(v[1])}</span> <b>${run}</b></span></header>
+    <div class="bk-tab" aria-hidden="true"><i class="bk-ico ${v[3]}"></i><span>${esc(v[0])}</span></div>${html}
+    <footer class="bk-foot"><span>Übungsprüfung · C1-Heft</span><button class="linkbtn" type="button" data-act="bkall" data-v="off">Defter görünümü</button><span>${v[2]}</span></footer></article>`;
+}
 function bkNr(sec, id) { return (sec.mock ? abNr(sec) : 1) + itemsOf(sec).findIndex(x => x.id === id); }
 function bkHead(sec, i) {
   const P = bkPart(sec), lab = sec.mock ? sec.mock.label : sec.kind === 'write' ? 'Schriftlicher Ausdruck' : sec.kind === 'speak' ? 'Mündlicher Ausdruck, Teil 1A: Präsentation' : sec.title, train = !!sec.mock && /Training/i.test(lab);
@@ -1221,7 +1233,7 @@ function topHTML() {
   const planned = day.sections.filter(secDone).reduce((a, s) => a + s.min, 0), tot = minsOf(day, () => true);
   return `<header class="top"><div class="top-in"><button class="logo" type="button" data-act="tab" data-view="day" aria-label="C1-Heft, bugüne dön"><span class="l1">C1</span><span class="l2">Heft</span></button>
     <nav class="tabs" aria-label="Bölümler">${tabs}</nav>
-    <div class="tools"><label class="daysel"><span class="sr">Gün seç</span><select id="daySel">${liveDays().map(m => `<option value="${m.id}" ${m.id === ui.day ? 'selected' : ''}>Tag ${m.no}: ${esc(m.short || m.title)}</option>`).join('')}</select></label>${ui.view === 'glossary' ? '' : `<label class="sw"><input type="checkbox" id="enSw" ${ui.en ? 'checked' : ''}><span>EN</span></label>`}<label class="sw"><input type="checkbox" id="trAll" ${ui.trAll ? 'checked' : ''}><span>TR</span></label><span class="savestate" id="savestate" aria-live="polite"></span></div></div><div class="topprog"><i id="topprog" style="width:${Math.round(100 * planned / tot)}%"></i></div></header>`;
+    <div class="tools"><label class="daysel"><span class="sr">Gün seç</span><select id="daySel">${liveDays().map(m => `<option value="${m.id}" ${m.id === ui.day ? 'selected' : ''}>Tag ${m.no}: ${esc(m.short || m.title)}</option>`).join('')}</select></label>${ui.view === 'glossary' ? '' : `<label class="sw"><input type="checkbox" id="enSw" ${ui.en ? 'checked' : ''}><span>EN</span></label>`}<label class="sw"><input type="checkbox" id="trAll" ${ui.trAll ? 'checked' : ''}><span>TR</span></label>${state.bkall === 'off' && (MD(MAN().current) || {}).no >= 8 ? '<button class="linkbtn bkalltop" type="button" data-act="bkall" data-v="on">Prüfungsheft</button>' : ''}<span class="savestate" id="savestate" aria-live="polite"></span></div></div><div class="topprog"><i id="topprog" style="width:${Math.round(100 * planned / tot)}%"></i></div></header>`;
 }
 
 /* ---------- glossary (English tab) ---------- */
@@ -1422,17 +1434,17 @@ function render(opts) {
     cls += ' day';
     const sec = curSec();
     const bk = !!sec && examPaper(sec);
-    main = `<main class="stage${opts.still ? ' still' : ''}${sec ? ' stepv' : ''}" id="stage">${sec ? hudHTML(day) + `<article class="paper${sec.mock ? ' boss' : ''}${bk ? ' bk' : ''}">${stepHTML(day, sec, ui.step)}</article>` : startHTML(day)}</main>`;
+    main = `<main class="stage${opts.still ? ' still' : ''}${sec ? ' stepv' : ''}" id="stage">${sec ? hudHTML(day) + `<article class="paper${sec.mock ? ' boss' : ''}${bk ? ' bk' : ''}">${stepHTML(day, sec, ui.step)}</article>` : bkWrap('day', startHTML(day))}</main>`;
     bar = barHTML(day);
-  } else if (ui.view === 'report') main = `<main id="stage">${reportHTML(day)}</main>`;
+  } else if (ui.view === 'report') main = `<main id="stage">${bkWrap('report', reportHTML(day))}</main>`;
   else if (ui.view === 'glossary') {
     const need = glNeed();
     if (need.length && !ui.glErr) { main = `<main id="stage"><div class="stage rep"><div class="card">Sözlük yükleniyor…</div></div></main>`; ensureDays(need).then(() => { if (ui.view === 'glossary') render(); }, () => { ui.glErr = true; if (ui.view === 'glossary') render(); }); }
-    else main = `<main id="stage">${glossaryHTML()}</main>`;
+    else main = `<main id="stage">${bkWrap('glossary', glossaryHTML())}</main>`;
   }
-  else main = `<main id="stage">${planHTML()}</main>`;
+  else main = `<main id="stage">${bkWrap('plan', planHTML())}</main>`;
   app.innerHTML = topHTML() + `<div class="${cls}">${main}${side}</div>` + bar + sheetHTML(day);
-  try { const ex = ui.view === 'day' && !!curSec() && examPaper(curSec()); document.body.classList.toggle('exam', ex); document.documentElement.classList.toggle('exam', ex); } catch (e) {}
+  try { const ex = ui.view === 'day' && !!curSec() && examPaper(curSec()); document.body.classList.toggle('exam', ex); document.documentElement.classList.toggle('exam', ex); document.documentElement.classList.toggle('bkall', bkAll()); } catch (e) {}
   setStatus(lastStatus);
   const rt = $('#route'); if (rt && rt.scrollWidth > rt.clientWidth) { const c = $('.stop.cur', rt); if (c) rt.scrollLeft = Math.max(0, c.offsetLeft - rt.clientWidth / 3); }
   if (ui.view === 'glossary') { applyGl(); applyKalip(); if (ui.kFocus) { const el = document.querySelector('.kp[data-id="' + ui.kFocus + '"]'); ui.kFocus = null; if (el) { el.open = true; const g = el.closest('.kg'); if (g) g.open = true; setTimeout(() => el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }), 30); } } }
@@ -1529,6 +1541,7 @@ app.addEventListener('click', e => {
     case 'abpick': abPick(t.dataset.id, +t.dataset.i); return;
     case 'aboff': abSwitch(false); return;
     case 'bkoff': { const sec = curSec(); if (sec && sec.mock) abSwitch(false); else if (sec) { D().ab[sec.id] = 'off'; queueSave(); rerender(); } return; }
+    case 'bkall': { if (t.dataset.v === 'off') state.bkall = 'off'; else delete state.bkall; saveLocal(); render(); window.scrollTo(0, 0); return; }
     case 'bkon': { const sec = curSec(); if (sec) { delete D().ab[sec.id]; queueSave(); rerender(); } return; }
     case 'abon': abSwitch(true); return;
     case 'enbtn': { const key = t.dataset.key; ui.eno[key] = !ui.eno[key]; const bi = $('[data-bi="' + key + '"]'); if (bi) bi.classList.toggle('en-on', !!ui.eno[key] || (secDone(curSec()) && ui.en)); return; }
