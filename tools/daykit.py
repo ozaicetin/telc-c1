@@ -14,9 +14,10 @@ import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = os.path.join(ROOT, 'data', 'manifest.js')
 
-def W(dom, de, info, en, tr, ex, exEn, exTr, pos=None):
+def W(dom, de, info, en, tr, ex, exEn, exTr, pos=None, img=None):
     w = {'dom': dom, 'de': de, 'info': info, 'en': en, 'tr': tr, 'ex': ex, 'exEn': exEn, 'exTr': exTr}
     if pos: w['pos'] = pos  # n v adj adv kon kalip rm str (tools/wordpos.py); guessed in save_day if missing
+    if img: w['img'] = img  # picture sticker (emoji → Fluent 3D WebP, tools/stickers.py); only if it really fits
     return w
 
 def mc(id, dom, tag, q, qEn, tr, opts, optsEn, optTr, a, exp, expEn, **kw):
@@ -97,6 +98,10 @@ def validate(day, words, man):
 
 def save_day(day, words, date, short, v=None):
     from wordpos import annotate
+    from stickers import apply as stickers
+    stickers(words)
+    for s in day['sections']:
+        if s.get('kind') == 'cards' and s.get('words'): stickers(s['words'])
     bad = annotate(words)
     for s in day['sections']:
         if s.get('kind') == 'cards' and s.get('words'): bad += annotate(s['words'])
@@ -105,7 +110,7 @@ def save_day(day, words, date, short, v=None):
     man = load_manifest()
     err = validate(day, words, man)
     if err: raise SystemExit('NOT SAVED:\n- ' + '\n- '.join(err))
-    mw = [{k: w[k] for k in ('dom', 'pos', 'de', 'info', 'en', 'tr', 'ex', 'exEn', 'exTr') if w.get(k)} for w in words]
+    mw = [{k: w[k] for k in ('dom', 'pos', 'de', 'info', 'en', 'tr', 'ex', 'exEn', 'exTr', 'pic') if w.get(k)} for w in words]
     for s in day['sections']:
         if s['kind'] == 'quiz' and s['id'] == 'wtest':
             for b in s['blocks']:

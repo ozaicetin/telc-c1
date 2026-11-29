@@ -1853,7 +1853,7 @@ window.MANIFEST = {
    "short": "Schreiben",
    "focus": "Schriftlicher Ausdruck · Hören 1 Training · Fehler-Comeback",
    "file": "data/day8.js",
-   "v": "2",
+   "v": "9",
    "words": [
     {
      "dom": "G",
@@ -1864,7 +1864,8 @@ window.MANIFEST = {
      "tr": "bakış açısı, görüş, tutum",
      "ex": "In der Prüfung sollen Sie Ihren eigenen Standpunkt argumentativ darlegen.",
      "exEn": "In the exam you are to set out your own position with arguments.",
-     "exTr": "Sınavda kendi görüşünü argümanlarla ortaya koyman gerekiyor."
+     "exTr": "Sınavda kendi görüşünü argümanlarla ortaya koyman gerekiyor.",
+     "pic": "img/e/1f4cd.webp"
     },
     {
      "dom": "G",
@@ -1876,6 +1877,7 @@ window.MANIFEST = {
      "ex": "Im Folgenden möchte ich darlegen, warum ich ein Verbot für falsch halte.",
      "exEn": "In what follows I would like to explain why I consider a ban wrong.",
      "exTr": "Aşağıda bir yasağı neden yanlış bulduğumu açıklamak istiyorum.",
+     "pic": "img/e/1f9d1-200d-1f3eb.webp",
      "q": [
       "wtest_w01"
      ]
@@ -1890,6 +1892,7 @@ window.MANIFEST = {
      "ex": "Untermauern Sie jedes Argument mit einem Beispiel oder einer Studie.",
      "exEn": "Back up every argument with an example or a study.",
      "exTr": "Her argümanı bir örnekle ya da bir çalışmayla destekle.",
+     "pic": "img/e/1f9f1.webp",
      "q": [
       "wtest_w02"
      ]
@@ -1903,7 +1906,8 @@ window.MANIFEST = {
      "tr": "sağlam, ikna edici (argüman)",
      "ex": "Das Argument klingt gut, ist aber nicht stichhaltig, weil es keine Belege gibt.",
      "exEn": "The argument sounds good but is not sound, because there is no evidence.",
-     "exTr": "Argüman kulağa hoş geliyor ama sağlam değil, çünkü kanıt yok."
+     "exTr": "Argüman kulağa hoş geliyor ama sağlam değil, çünkü kanıt yok.",
+     "pic": "img/e/2705.webp"
     },
     {
      "dom": "G",
@@ -1928,7 +1932,8 @@ window.MANIFEST = {
      "tr": "sonuç, çıkarım",
      "ex": "Aus den Daten lässt sich keine eindeutige Schlussfolgerung ziehen.",
      "exEn": "No clear conclusion can be drawn from the data.",
-     "exTr": "Verilerden kesin bir sonuç çıkarılamaz."
+     "exTr": "Verilerden kesin bir sonuç çıkarılamaz.",
+     "pic": "img/e/1f4a1.webp"
     },
     {
      "dom": "G",
@@ -1939,7 +1944,8 @@ window.MANIFEST = {
      "tr": "deneysel, gözleme dayalı",
      "ex": "Dass Handys die Konzentration senken, ist empirisch gut belegt.",
      "exEn": "That phones reduce concentration is empirically well documented.",
-     "exTr": "Telefonların konsantrasyonu düşürdüğü deneysel olarak iyi kanıtlanmış."
+     "exTr": "Telefonların konsantrasyonu düşürdüğü deneysel olarak iyi kanıtlanmış.",
+     "pic": "img/e/1f4ca.webp"
     },
     {
      "dom": "G",
@@ -1950,7 +1956,8 @@ window.MANIFEST = {
      "tr": "tartışmasız",
      "ex": "Unbestritten ist, dass digitale Medien das Studium verändert haben.",
      "exEn": "It is undisputed that digital media have changed studying.",
-     "exTr": "Dijital medyanın öğrenimi değiştirdiği tartışmasız."
+     "exTr": "Dijital medyanın öğrenimi değiştirdiği tartışmasız.",
+     "pic": "img/e/1f91d.webp"
     },
     {
      "dom": "G",
@@ -1961,7 +1968,8 @@ window.MANIFEST = {
      "tr": "iki ucu keskin, hem iyi hem kötü",
      "ex": "Künstliche Intelligenz ist im Studium ein zweischneidiges Schwert.",
      "exEn": "Artificial intelligence is a double-edged sword in studying.",
-     "exTr": "Yapay zekâ öğrenimde iki ucu keskin bir kılıç."
+     "exTr": "Yapay zekâ öğrenimde iki ucu keskin bir kılıç.",
+     "pic": "img/e/1f5e1-fe0f.webp"
     },
     {
      "dom": "G",
@@ -1972,7 +1980,8 @@ window.MANIFEST = {
      "tr": "medya okuryazarlığı",
      "ex": "Statt Verbote braucht es mehr Kurse zur Medienkompetenz.",
      "exEn": "Instead of bans, more courses in media literacy are needed.",
-     "exTr": "Yasaklar yerine daha çok medya okuryazarlığı dersi gerekiyor."
+     "exTr": "Yasaklar yerine daha çok medya okuryazarlığı dersi gerekiyor.",
+     "pic": "img/e/1f4f1.webp"
     },
     {
      "dom": "G",
@@ -1983,7 +1992,8 @@ window.MANIFEST = {
      "tr": "kişisel sorumluluk",
      "ex": "Ein Studium verlangt mehr Eigenverantwortung als die Schule.",
      "exEn": "University studies demand more personal responsibility than school.",
-     "exTr": "Üniversite okumak okuldan daha fazla kişisel sorumluluk ister."
+     "exTr": "Üniversite okumak okuldan daha fazla kişisel sorumluluk ister.",
+     "pic": "img/e/1f9ed.webp"
     },
     {
      "dom": "G",
@@ -1995,6 +2005,7 @@ window.MANIFEST = {
      "ex": "Viele Studierende empfinden ein Handyverbot als Bevormundung.",
      "exEn": "Many students feel a phone ban is paternalistic.",
      "exTr": "Birçok öğrenci telefon yasağını vesayet olarak görüyor.",
+     "pic": "img/e/1f9f8.webp",
      "q": [
       "wtest_w04"
      ]
@@ -2008,7 +2019,8 @@ window.MANIFEST = {
      "tr": "kendi kararını verebilen, olgun",
      "ex": "Hochschulen sollten Studierende als mündige Erwachsene behandeln.",
      "exEn": "Universities should treat students as responsible adults.",
-     "exTr": "Üniversiteler öğrencilere kendi kararını verebilen yetişkinler olarak davranmalı."
+     "exTr": "Üniversiteler öğrencilere kendi kararını verebilen yetişkinler olarak davranmalı.",
+     "pic": "img/e/1f5f3-fe0f.webp"
     },
     {
      "dom": "G",
@@ -2019,7 +2031,8 @@ window.MANIFEST = {
      "tr": "düzenlemek (kurallarla)",
      "ex": "Statt KI zu verbieten, sollte man ihre Nutzung regulieren.",
      "exEn": "Instead of banning AI, its use should be regulated.",
-     "exTr": "Yapay zekâyı yasaklamak yerine kullanımı düzenlenmeli."
+     "exTr": "Yapay zekâyı yasaklamak yerine kullanımı düzenlenmeli.",
+     "pic": "img/e/1f39b-fe0f.webp"
     },
     {
      "dom": "G",
@@ -2031,6 +2044,7 @@ window.MANIFEST = {
      "ex": "Dieses Argument lässt außer Acht, dass ein Verbot kaum zu kontrollieren ist.",
      "exEn": "This argument disregards the fact that a ban can hardly be enforced.",
      "exTr": "Bu argüman bir yasağın neredeyse denetlenemeyeceğini göz ardı ediyor.",
+     "pic": "img/e/1f648.webp",
      "q": [
       "wtest_w05"
      ]
@@ -2045,6 +2059,7 @@ window.MANIFEST = {
      "ex": "Die Regeln tragen den Bedürfnissen berufstätiger Studierender Rechnung.",
      "exEn": "The rules take the needs of working students into account.",
      "exTr": "Kurallar çalışan öğrencilerin ihtiyaçlarını gözetiyor.",
+     "pic": "img/e/2696-fe0f.webp",
      "q": [
       "wtest_w06"
      ]
@@ -2058,7 +2073,8 @@ window.MANIFEST = {
      "tr": "(bir argümanı) öne sürmek",
      "ex": "Befürworter führen ins Feld, dass ein Verbot die Konzentration verbessert.",
      "exEn": "Supporters put forward that a ban improves concentration.",
-     "exTr": "Destekçiler bir yasağın konsantrasyonu artırdığını öne sürüyor."
+     "exTr": "Destekçiler bir yasağın konsantrasyonu artırdığını öne sürüyor.",
+     "pic": "img/e/1f5e3-fe0f.webp"
     },
     {
      "dom": "G",
@@ -2069,7 +2085,8 @@ window.MANIFEST = {
      "tr": "endişe / çekince dile getirmek",
      "ex": "Mehrere Lehrende äußerten Bedenken gegen die neue Prüfungssoftware.",
      "exEn": "Several lecturers expressed concerns about the new exam software.",
-     "exTr": "Birkaç öğretim elemanı yeni sınav yazılımına karşı çekincelerini dile getirdi."
+     "exTr": "Birkaç öğretim elemanı yeni sınav yazılımına karşı çekincelerini dile getirdi.",
+     "pic": "img/e/1f914.webp"
     },
     {
      "dom": "G",
@@ -2080,7 +2097,8 @@ window.MANIFEST = {
      "tr": "bir şeyi öne çıkarmak",
      "ex": "Im Schluss sollten Sie Ihren Standpunkt noch einmal in den Vordergrund stellen.",
      "exEn": "In the conclusion you should emphasise your position once more.",
-     "exTr": "Sonuç bölümünde görüşünü bir kez daha öne çıkarmalısın."
+     "exTr": "Sonuç bölümünde görüşünü bir kez daha öne çıkarmalısın.",
+     "pic": "img/e/1f526.webp"
     },
     {
      "dom": "G",
@@ -2092,6 +2110,7 @@ window.MANIFEST = {
      "ex": "Nach Abwägung aller Argumente komme ich zu dem Schluss, dass Regeln besser sind als Verbote.",
      "exEn": "After weighing all arguments I come to the conclusion that rules are better than bans.",
      "exTr": "Bütün argümanları tarttıktan sonra kuralların yasaklardan iyi olduğu sonucuna varıyorum.",
+     "pic": "img/e/1f3c1.webp",
      "q": [
       "wtest_w07"
      ]

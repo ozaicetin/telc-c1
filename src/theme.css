@@ -515,3 +515,55 @@ tr.today td{background:var(--hl-soft)}
 .kcatc.kc-kon{--pc:#2148c0}.kcatc.kc-vf{--pc:var(--red)}.kcatc.kc-vp{--pc:#6b3fc2}.kcatc.kc-pa{--pc:#8a4fd8}.kcatc.kc-end{--pc:var(--ok)}.kcatc.kc-prep{--pc:#b07a00}.kcatc.kc-nvv{--pc:#c2408a}.kcatc.kc-rel{--pc:#0f7d86}.kcatc.kc-nap{--pc:#6b5a2e}.kcatc.kc-ws{--pc:var(--ink2)}
 .fb .kmini{margin:8px 0 4px}
 @media (max-width:640px){.ksent{font-size:19px}.kopts{grid-template-columns:1fr 1fr}.kf .ch{font-size:15px}}
+
+/* picture stickers on word cards (Fluent Emoji 3D, MIT) — stuck on like a sticker in the notebook */
+.fc.haspic .fc-front{position:relative;padding-top:34px}
+.fc-front .stk{position:absolute;right:14px;top:62px;width:84px;height:84px;padding:6px;background:#fff;border-radius:50%;box-shadow:0 0 0 2px #fff,2px 3px 0 rgba(29,31,44,.25);transform:rotate(9deg)}
+.fc.haspic .fc-de,.fc.haspic .fc-info{padding:0 92px}
+.backpic{display:flex;justify-content:center;margin:-4px 0 -6px}
+.backpic .stk{width:96px;height:96px;transform:rotate(-6deg);filter:drop-shadow(2px 3px 0 rgba(29,31,44,.18))}
+.wbody .gpic{float:right;width:56px;height:56px;margin:0 0 6px 10px;transform:rotate(6deg)}
+@media (max-width:560px){.fc-front .stk{position:static;width:72px;height:72px;margin:-6px 0 -4px;transform:rotate(7deg)} .fc.haspic .fc-de,.fc.haspic .fc-info{padding:0}}
+@media (prefers-reduced-motion:no-preference){.fc-front .stk{animation:stk-in .45s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes stk-in{from{transform:rotate(-14deg) scale(.6);opacity:0}to{transform:rotate(9deg) scale(1);opacity:1}}
+.listen .ltime.lread{color:var(--red);font-weight:700}
+
+/* Prüfungsblatt: in exam mode the task area looks like a printed test booklet (plain, Arial, black on white) */
+#qarea.paper{background:#fff;background-image:none;border:1px solid #222;border-radius:2px;box-shadow:3px 4px 0 rgba(29,31,44,.18);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:#111;padding:18px 22px 22px}
+#qarea.paper :is(p,li,span,div,h3,h4,b,select,option,button,blockquote){font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+#qarea.paper .phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #111;padding-bottom:6px;margin:-4px 0 14px;font-size:12.5px;color:#333}
+#qarea.paper .phead b{font-size:16px;color:#111;text-align:center}
+#qarea.paper .note,#qarea.paper .notefold{background:#f3f3f3;border:1px solid #222;border-radius:0;box-shadow:none}
+#qarea.paper .note .nt{color:#111;font-weight:700}
+#qarea.paper .passage,#qarea.paper .cloze,#qarea.paper .listen,#qarea.paper .item{background:#fff;border-color:#bbb;box-shadow:none;border-radius:0}
+#qarea.paper .opt{background:#fff;border:1px solid #888;border-radius:0;box-shadow:none;transform:none;color:#111}
+#qarea.paper .opt .k{border:1.5px solid #111;border-radius:0;background:#fff;color:#111}
+#qarea.paper .opt.chosen{background:#fff;transform:none}
+#qarea.paper .opt.pencil .k{background:repeating-linear-gradient(-35deg,#555 0 2px,#8a8a8a 2px 3px);color:#fff;border-color:#333}
+#qarea.paper .tnr{display:inline-block;min-width:30px;margin-right:8px;padding:1px 4px;border:1.5px solid #111;font-weight:700;text-align:center}
+#qarea.paper select.gap{border:1px solid #222;border-radius:0;background:#fff;box-shadow:none;font-weight:700}
+#qarea.paper select.gap.set{background:#ececec}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+
+/* Antwortbogen: a practice answer sheet in "dropout" ink, filled cells look like pencil marks */
+.abogen{--om:#c4501b;--om-soft:#fff6f0;position:relative;margin:18px 0 6px;padding:16px 18px 16px 30px;background:var(--om-soft);border:1.5px solid var(--om);border-radius:3px;box-shadow:3px 4px 0 rgba(29,31,44,.15)}
+.abogen::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:7px;background:repeating-linear-gradient(#1d1f2c 0 6px,transparent 6px 18px)}
+.abh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.abh b{font:800 20px/1 var(--f-ui);color:var(--om)}
+.abh .abtoggle{margin-left:auto;padding:4px 10px;border:1px solid var(--om);border-radius:4px;background:#fff;color:var(--om);font:600 13px/1.2 var(--f-ui);cursor:pointer}
+.abogen > .hint{margin:0 0 10px;font-size:13.5px}
+.abgrid{display:grid;gap:7px}
+.abr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:3px 0;border-bottom:1px dashed rgba(196,80,27,.35)}
+.abn{min-width:34px;font:800 17px/1 Arial,Helvetica,sans-serif;color:var(--om);text-align:right}
+.abcs{display:flex;flex-wrap:wrap;gap:6px}
+.abc{min-width:38px;height:26px;padding:0 6px;border:1.5px solid var(--om);border-radius:13px;background:#fff;color:var(--om);font:700 13px/1 Arial,Helvetica,sans-serif;cursor:pointer}
+.abc:hover{background:#ffe9dc}
+.abc.on{background:repeating-linear-gradient(-35deg,#2b2b2b 0 2px,#4a4a4a 2px 3px);border-color:#2b2b2b;color:#fff}
+.abc:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.abogen.done .abc{cursor:default}
+.abogen.done .abc.right{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset;color:var(--ok)}
+.abogen.done .abc.on.right{background:var(--ok);color:#fff}
+.abogen.done .abc.on.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.abr.miss{background:#ffe3e0}
+.abnote{font:700 18px/1.1 var(--f-hand);color:var(--red)}
+@media (max-width:560px){.abogen{padding-left:24px}.abc{min-width:34px}.abn{min-width:28px}}
