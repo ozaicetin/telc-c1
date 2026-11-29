@@ -306,7 +306,29 @@ function speakScript(script, rate) {
     return true;
   } catch (e) { return false; }
 }
-function stopSpeech() { try { if (TTS) speechSynthesis.cancel(); } catch (e) {} }
+/* natural recorded audio (tools/make_audio.py): one file per listening text + cue times per line */
+const AUD = (() => { try { const a = new Audio(); a.preload = 'auto'; return a; } catch (e) { return null; } })();
+let audQ = null, audEnd = null, audSeek = null;
+function audNext() { if (!audQ || !audQ.length) { audEnd = null; return false; } const [s0, e0] = audQ.shift(); audEnd = e0; try { AUD.currentTime = s0; } catch (e) { audSeek = s0; } return true; }
+function audPlay(src, segs, rate) {
+  if (!AUD) return false;
+  try { if (TTS) speechSynthesis.cancel(); } catch (e) {}
+  audQ = segs ? segs.map(x => x.slice()) : null; audEnd = null; audSeek = null;
+  const abs = new URL(src, location.href).href; if (AUD.src !== abs) AUD.src = abs;
+  AUD.playbackRate = rate || 1; try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
+  if (AUD.readyState >= 1) { if (audQ) audNext(); else AUD.currentTime = 0; }
+  else { if (audQ) { const [s0, e0] = audQ.shift(); audEnd = e0; audSeek = s0; } }
+  const pr = AUD.play(); if (pr && pr.catch) pr.catch(() => {});
+  return true;
+}
+if (AUD) {
+  AUD.addEventListener('loadedmetadata', () => { if (audSeek != null) { try { AUD.currentTime = audSeek; } catch (e) {} audSeek = null; } });
+  AUD.addEventListener('timeupdate', () => {
+    if (audEnd != null && AUD.currentTime >= audEnd) { if (!audNext()) AUD.pause(); }
+    const el = $('.listen .ltime'); if (el && isFinite(AUD.duration)) el.textContent = fmt(Math.floor(AUD.currentTime)) + ' / ' + fmt(Math.floor(AUD.duration));
+  });
+}
+function stopSpeech() { try { if (TTS) speechSynthesis.cancel(); } catch (e) {} try { if (AUD) { AUD.pause(); audQ = null; audEnd = null; } } catch (e) {} }
 const spkBtn = t => TTS ? `<button class="spk" type="button" data-act="spk" data-say="${sayIdx(t)}" aria-label="Vorlesen">▶ Vorlesen</button>` : '';
 
 /* ---------- html builders ---------- */
@@ -346,7 +368,8 @@ function mcHTML(sec, b, opt) {
   const corrEn = b.optsEn ? LET[b.a] + ') ' + b.optsEn[b.a] : (b.letters ? b.opts[b.a].toUpperCase() : '');
   const enFb = res && b.expEn ? `<div class="fb en ${res.ok ? 'ok' : 'bad'}"><b lang="en">${res.ok ? 'Correct.' : 'Not quite. Correct answer: ' + esc(corrEn)}</b><p class="pl" lang="en">${esc(b.expEn)}</p></div>` : '';
   const btn = hasEn ? `<button class="spk enbtn" type="button" data-act="enitem" data-id="${id}" aria-pressed="${ui.eno[key] ? 'true' : 'false'}" title="English version">EN</button>` : '';
-  const sayB = b.say && TTS && !mockLive(sec) ? `<div class="qsay"><button class="btn" type="button" data-act="spk" data-say="${sayIdx(b.say.text)}">▶ ${esc(b.say.label)}</button></div>` : '';
+  const LB = b.say ? listenBlockOf(sec) : null, LI = LB && LB.audio && AUD ? LB.script.findIndex(l => l.text === b.say.text) : -1;
+  const sayB = b.say && !mockLive(sec) ? (LI >= 0 ? `<div class="qsay"><button class="btn" type="button" data-act="acue" data-src="${esc(LB.audio.src)}" data-s="${LB.audio.cues[LI][0]}" data-e="${LB.audio.cues[LI][1]}">▶ ${esc(b.say.label)}</button></div>` : TTS ? `<div class="qsay"><button class="btn" type="button" data-act="spk" data-say="${sayIdx(b.say.text)}">▶ ${esc(b.say.label)}</button></div>` : '') : '';
   const left = `<div class="qrow"><p class="q pl" lang="de">${esc(b.q)}</p>${btn}</div>${sayB}<div class="opts${cls}" role="group" aria-label="Antworten">${opts}</div>${res ? fbHTML(day, it, res) : ''}`;
   const right = hasEn ? `<div class="col en"><span class="collab" lang="en">English version</span><p class="q pl" lang="en">${esc(b.qEn)}</p>${eoptsHTML(b, res)}${enFb}</div>` : '';
   return `<div class="item" data-item="${id}"><div class="bi${enOn ? ' en-on' : ''}" data-bi="${key}"><div class="col de" style="display:grid;gap:10px;align-content:start">${left}</div>${right}</div>${trBox(esc(mcTrText(b)), id)}</div>`;
@@ -411,17 +434,22 @@ function noteHTML(b, single, first) {
 }
 function listenHTML(sec, b) {
   const si = SCRIPTS.push(b.announce ? b.script.map(l => Object.assign({}, l, { ann: b.roles[l.who] })) : b.script) - 1, key = sec.id + '_listen';
+  const A = b.audio && AUD ? b.audio : null, CAN = !!A || TTS;
   const whos = []; b.script.forEach(l => { if (!whos.includes(l.who)) whos.push(l.who); });
   const live = mockLive(sec), played = live && !!D().plays[sec.id];
-  const per = b.perLine && TTS && !live ? `<div class="lper"><span class="hint">Tek tek dinle:</span>${whos.map(w => `<button class="btn" type="button" data-act="lplay1" data-who="${esc(w)}">▶ ${esc(b.roles[w])}</button>`).join('')}</div>` : '';
-  const open = ui.eno[key + '_t'] || !TTS || secDone(sec);
+  const per = b.perLine && CAN && !live ? `<div class="lper"><span class="hint">Tek tek dinle:</span>${whos.map(w => `<button class="btn" type="button" data-act="lplay1" data-who="${esc(w)}">▶ ${esc(b.roles[w])}</button>`).join('')}</div>` : '';
+  const open = ui.eno[key + '_t'] || !CAN || secDone(sec);
   const lines = b.script.map((l, i) => `<div class="ln"><b>${esc(b.roles[l.who])}</b><div><span lang="de">${esc(l.text)}</span><div class="eng" lang="en">${esc(b.enScript[i])}</div></div></div>`).join('');
   const trl = b.trScript.map((t, i) => esc(b.roles[b.script[i].who]) + ': ' + esc(t)).join('\n\n');
-  return `<div class="listen" data-script="${si}"><div class="pt"><span lang="de">${esc(b.title)}</span></div>
-    <div class="lctl">${TTS && live ? `<button class="btn primary" type="button" data-act="lplayonce"${played ? ' disabled' : ''}>${played ? '✓ Gehört' : '▶ Einmal anhören'}</button><button class="btn" type="button" data-act="lstop">■ Stopp</button>` : TTS ? `<button class="btn primary" type="button" data-act="lplay">▶ Anhören</button><button class="btn" type="button" data-act="lstop">■ Stopp</button><label class="slow"><input type="checkbox" class="lslow"> langsamer</label>` : ''}<button class="btn" type="button" data-act="ltrans" aria-expanded="${open ? 'true' : 'false'}">Transkript</button></div>
-    <p class="hint">${TTS && live ? (played ? 'Ses çalındı. Gerçek sınavdaki gibi ikinci kez dinlenmez; notlarınla cevapla. „Abgeben“den sonra istediğin kadar tekrar dinleyebilir, transkripti açabilirsin.' : 'Sınav modu: Ses gerçek sınavdaki gibi yalnızca bir kez çalar; durdurursan yeniden başlatamazsın. Önce soruları oku, dinlerken not al. „Abgeben“den sonra istediğin kadar tekrar dinleyebilirsin.') : TTS ? 'Ses, cihazının Almanca sesiyle çalar. Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle. Ses gelmezse Transkript’i aç.' : 'Bu cihazda sesli okuma yok. Transkripti oku, sonra soruları çöz.'}</p>
+  const tm = A ? `<span class="ltime" aria-label="Süre">0:00 / ${fmt(Math.round(A.dur || 0))}</span>` : '';
+  const src = A ? ` data-src="${esc(A.src)}"` : '';
+  const info = A ? 'Ses: doğal yapay zekâ sesleriyle önceden kaydedildi (insan sesi değil, ama tarayıcı sesinden çok daha doğal). ' : '';
+  return `<div class="listen" data-script="${si}"${src}><div class="pt"><span lang="de">${esc(b.title)}</span></div>
+    <div class="lctl">${CAN && live ? `<button class="btn primary" type="button" data-act="lplayonce"${played ? ' disabled' : ''}>${played ? '✓ Gehört' : '▶ Einmal anhören'}</button><button class="btn" type="button" data-act="lstop">■ Stopp</button>` : CAN ? `<button class="btn primary" type="button" data-act="lplay">▶ Anhören</button><button class="btn" type="button" data-act="lstop">■ Stopp</button><label class="slow"><input type="checkbox" class="lslow"> langsamer</label>` : ''}${tm}<button class="btn" type="button" data-act="ltrans" aria-expanded="${open ? 'true' : 'false'}">Transkript</button></div>
+    <p class="hint">${info}${CAN && live ? (played ? 'Ses çalındı. Gerçek sınavdaki gibi ikinci kez dinlenmez; notlarınla cevapla. „Abgeben“den sonra istediğin kadar tekrar dinleyebilir, transkripti açabilirsin.' : 'Sınav modu: Ses gerçek sınavdaki gibi yalnızca bir kez çalar; durdurursan yeniden başlatamazsın. Önce soruları oku, dinlerken not al. „Abgeben“den sonra istediğin kadar tekrar dinleyebilirsin.') : CAN ? (A ? 'Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle.' : 'Ses, cihazının Almanca sesiyle çalar. Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle. Ses gelmezse Transkript’i aç.') : 'Bu cihazda sesli okuma yok. Transkripti oku, sonra soruları çöz.'}</p>
     ${per}<div class="ltext${ui.en && open ? ' show-en' : ''}" ${open ? '' : 'hidden'}>${lines}</div>${trBox(trl, key + '_tr')}</div>`;
 }
+function listenBlockOf(sec) { return (sec.blocks || []).find(x => x.type === 'listen'); }
 function blockHTML(sec, b, idx, single) {
   switch (b.type) {
     case 'text': return textHTML(sec, b, idx);
@@ -1241,7 +1269,7 @@ function glPress(act, cur) { $$('[data-act="' + act + '"]').forEach(b => b.setAt
 let renderedStep = null;
 function render(opts) {
   opts = opts || {};
-  stopSpeech(); SAY.length = 0; SCRIPTS.length = 0; HINS.length = 0;
+  if (!opts.still) stopSpeech(); else { try { if (TTS && !(AUD && !AUD.paused)) speechSynthesis.cancel(); } catch (e) {} } SAY.length = 0; SCRIPTS.length = 0; HINS.length = 0;
   const day = curDay(), app = $('#app');
   if (!day || (ui.busy && ui.view === 'day')) { app.innerHTML = `<div class="boot">${day ? 'Gün yükleniyor…' : 'Yükleniyor…'}</div>`; return; }
   app.className = (ui.trAll ? 'tr-all' : '');
@@ -1355,10 +1383,16 @@ app.addEventListener('click', e => {
     case 'enbtn': { const key = t.dataset.key; ui.eno[key] = !ui.eno[key]; const bi = $('[data-bi="' + key + '"]'); if (bi) bi.classList.toggle('en-on', !!ui.eno[key] || (secDone(curSec()) && ui.en)); return; }
     case 'enitem': { const id = t.dataset.id, key = 'i_' + id; ui.eno[key] = !ui.eno[key]; const bi = $('[data-bi="' + key + '"]'); if (bi) bi.classList.toggle('en-on', !!ui.eno[key] || (!!D().res[id] && ui.en)); t.setAttribute('aria-pressed', ui.eno[key] ? 'true' : 'false'); return; }
     case 'spk': { const txt = SAY[+t.dataset.say]; if (txt) speakText(txt, 0.95, t.dataset.lang); return; }
-    case 'lplay1': { const box = t.closest('.listen'); const sc = SCRIPTS[+box.dataset.script].filter(l => l.who === t.dataset.who); const slow = $('.lslow', box); if (!speakScript(sc, slow && slow.checked ? 0.75 : 0.95)) { $('.ltext', box).hidden = false; } return; }
-    case 'lplayonce': { const sec = curSec(), d = D(); if (!sec || d.plays[sec.id]) return; const box = t.closest('.listen'); const sc = SCRIPTS[+box.dataset.script];
-      if (!speakScript(sc, 0.95)) { $('.ltext', box).hidden = false; return; } d.plays[sec.id] = Date.now(); saveLocal(); t.disabled = true; t.textContent = '✓ Gehört'; return; }
-    case 'lplay': { const box = t.closest('.listen'); const sc = SCRIPTS[+box.dataset.script]; const slow = $('.lslow', box).checked; if (!speakScript(sc, slow ? 0.75 : 0.95)) { $('.ltext', box).hidden = false; } return; }
+    case 'lplay1': { const box = t.closest('.listen'); const slow = $('.lslow', box); const rate = slow && slow.checked ? 0.85 : 1; const LB = listenBlockOf(curSec());
+      if (box.dataset.src && LB && LB.audio) { const segs = LB.script.map((l, i) => l.who === t.dataset.who ? LB.audio.cues[i] : null).filter(Boolean); audPlay(box.dataset.src, segs, rate); return; }
+      const sc = SCRIPTS[+box.dataset.script].filter(l => l.who === t.dataset.who); if (!speakScript(sc, slow && slow.checked ? 0.75 : 0.95)) { $('.ltext', box).hidden = false; } return; }
+    case 'acue': audPlay(t.dataset.src, [[+t.dataset.s, +t.dataset.e]], 1); return;
+    case 'lplayonce': { const sec = curSec(), d = D(); if (!sec || d.plays[sec.id]) return; const box = t.closest('.listen');
+      const ok = box.dataset.src ? audPlay(box.dataset.src, null, 1) : speakScript(SCRIPTS[+box.dataset.script], 0.95);
+      if (!ok) { $('.ltext', box).hidden = false; return; } d.plays[sec.id] = Date.now(); saveLocal(); t.disabled = true; t.textContent = '✓ Gehört'; return; }
+    case 'lplay': { const box = t.closest('.listen'); const slow = $('.lslow', box).checked;
+      if (box.dataset.src) { audPlay(box.dataset.src, null, slow ? 0.85 : 1); return; }
+      const sc = SCRIPTS[+box.dataset.script]; if (!speakScript(sc, slow ? 0.75 : 0.95)) { $('.ltext', box).hidden = false; } return; }
     case 'lstop': stopSpeech(); return;
     case 'ltrans': { const box = t.closest('.listen'); const tx = $('.ltext', box); tx.hidden = !tx.hidden; if (!tx.hidden && ui.en) tx.classList.add('show-en'); t.setAttribute('aria-expanded', tx.hidden ? 'false' : 'true'); ui.eno[curSec().id + '_listen_t'] = !tx.hidden; return; }
     case 'flip': ui.flip = true; ui.trCard = false; rerender(); nudge('.marks'); return;

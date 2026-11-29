@@ -837,7 +837,7 @@ window.MANIFEST = {
    "short": "Probeprüfung 1",
    "focus": "Probeprüfung · Lesen 1 · Sprachbausteine · Hören 2 · Sprechen 1A",
    "file": "data/day4.js",
-   "v": "3",
+   "v": "4",
    "words": [
     {
      "dom": "G",
@@ -1599,7 +1599,7 @@ window.MANIFEST = {
    "short": "Hören 1 + 2",
    "focus": "Hörverstehen 1 · Hörverstehen 2 · Langsam-Training · Fehler-Comeback",
    "file": "data/day7.js",
-   "v": "2",
+   "v": "4",
    "words": [
     {
      "dom": "G",

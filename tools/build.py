@@ -16,7 +16,7 @@ def build(test=False):
     if test:
         mark = '/* ---------- start ---------- */'
         assert app.count(mark) == 1
-        app = app.replace(mark, "window.__t = { srsBuild: n => srsBuild(n), srsQueue: n => srsQueue(n), get state(){return state;}, ui, render };\n" + mark)
+        app = app.replace(mark, "window.__t = { srsBuild: n => srsBuild(n), srsQueue: n => srsQueue(n), get state(){return state;}, ui, render, aud: () => AUD };\n" + mark)
     css = rd('fonts.css') + '\n' + rd('base.css') + '\n' + rd('theme.css')
     return (rd('head.html') + '<style>' + css + '</style>\n</head>\n<body>\n<noscript>Bu site JavaScript gerektirir.</noscript>\n<div id="app"></div>\n'
             '<script>window.DAYS = window.DAYS || {};</script>\n<script src="data/seed.js?v=1"></script>\n<script>\n' + app + '\n</script>\n</body>\n</html>\n')
