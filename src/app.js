@@ -236,6 +236,26 @@ function mockLive(sec) { return !!(sec && sec.mock && !D().secs[sec.id]); }
    Antwortbogen counts (as in telc: "Was Sie ins Aufgabenheft schreiben, wird nicht bewertet"). Marks in the
    booklet are pencil notes (d.draft); the answer sheet writes d.sel, which is scored at "Abgeben". */
 function sheetOn(sec) { return mockLive(sec) && sec.mock.sheet !== false && D().ab[sec.id] !== 'off'; }
+/* Prüfungsheft (from Tag 8, student: "while I solve it, it should look like the printed test booklet, as in the
+   original"): the whole exam page looks like a telc test booklet page — page number box, running head
+   "90 Minuten Leseverstehen und Sprachbausteine", side tab with the part name, bold italic part title,
+   italic instructions, grey text boxes — with our own footer (no telc logo or copyright line). */
+const BK = [[/Sprachbaustein/i, 'Leseverstehen und Sprachbausteine', 90, 'Sprachbausteine', 'sq4'], [/Lese/i, 'Leseverstehen und Sprachbausteine', 90, 'Leseverstehen', 'sq'],
+  [/Hör/i, 'Hörverstehen', 40, 'Hörverstehen', 'cd'], [/Schreib|Schriftlich/i, 'Schriftlicher Ausdruck', 70, 'Schriftlicher Ausdruck', 'pen'], [/Sprech|Mündlich/i, 'Mündlicher Ausdruck', 16, 'Mündlicher Ausdruck', 'mic']];
+function bkPart(sec) { const s = ((sec.mock && sec.mock.label) || '') + ' ' + (sec.exam || ''); const r = BK.find(x => x[0].test(s)) || BK[1]; return { run: r[1], min: r[2], tab: r[3], ico: r[4] }; }
+function examPaper(sec) {
+  const day = curDay(); if (!sec || !day || day.no < 8 || D().ab[sec.id] === 'off') return false;
+  if (sec.mock) return sheetOn(sec);
+  if (sec.kind === 'write') return !!sec.tasks && !D().write.submitted;
+  return false;
+}
+function bkHead(sec, i) {
+  const P = bkPart(sec), lab = sec.mock ? sec.mock.label : (sec.kind === 'write' ? 'Schriftlicher Ausdruck' : sec.title), train = /Training/i.test(lab);
+  return `<header class="bk-head"><span class="bk-pno">${i + 1}</span><span class="bk-run"><span>${P.min} Minuten</span> <b>${esc(P.run)}</b></span></header>
+    <div class="bk-tab" aria-hidden="true"><i class="bk-ico ${P.ico}"></i><span>${esc(P.tab)}</span></div>
+    <h2 class="bk-title" lang="de">${esc(lab.replace(/\s*·\s*Training\s*$/i, ''))}${train ? ' <small>(Übung)</small>' : ''}</h2>
+    <p class="bk-instr" lang="de">${esc(sec.task)}</p>`;
+}
 function abNr(sec) {
   const m = sec.mock, L = m.label || '', t = /Teil\s*(\d)/.exec(L), k = t ? +t[1] : 1;
   if (m.nr) return m.nr;
@@ -246,7 +266,7 @@ function abNr(sec) {
 }
 function abLabels(it) {
   if (it.letters) return it.opts.slice();
-  if (it.opts.length === 3 && /^richtig$/i.test(it.opts[0])) return ['r', 'f', 'x'];
+  if (it.opts.length === 3 && /^richtig$/i.test(it.opts[0])) return ['+', '–', 'x'];
   return LET.slice(0, it.opts.length).split('');
 }
 function abMine(sec) { const d = D(); return sheetOn(sec) ? d.draft : d.sel; }
@@ -388,7 +408,8 @@ function mcHTML(sec, b, opt) {
     let c = '';
     if (res) { c = ' lock'; if (i === b.a) c += ' right'; else if (res.c === i) c += ' wrong'; else c += ' dim'; }
     else if (sec.mock && abMine(sec)[id] === i) c = sheetOn(sec) ? ' chosen pencil' : ' chosen';
-    return `<button class="opt${c}" type="button" data-act="pick" data-id="${id}" data-i="${i}" ${res ? 'aria-disabled="true"' : ''}><span class="k">${b.letters ? esc(o) : LET[i]}</span>${b.letters ? '' : `<span class="t" lang="de">${esc(o)}</span>`}</button>`;
+    const kl = sheetOn(sec) && b.opts.length === 3 && /^richtig$/i.test(b.opts[0]) ? ['+', '–', 'x'][i] : (b.letters ? esc(o) : LET[i]);
+    return `<button class="opt${c}" type="button" data-act="pick" data-id="${id}" data-i="${i}" ${res ? 'aria-disabled="true"' : ''}><span class="k">${kl}</span>${b.letters ? '' : `<span class="t" lang="de">${esc(o)}</span>`}</button>`;
   }).join('');
   const key = 'i_' + id, hasEn = !!b.qEn, enOn = hasEn && ((res && ui.en) || ui.eno[key]);
   const corrEn = b.optsEn ? LET[b.a] + ') ' + b.optsEn[b.a] : (b.letters ? b.opts[b.a].toUpperCase() : '');
@@ -422,6 +443,7 @@ function clozeHTML(sec, b) {
     }
   }
   const usedSet = ids.map(id => abMine(sec)[id]).filter(v => v !== undefined);
+  const bkOpts = sheetOn(sec) && !b.sentences && !checked ? `<div class="bk-opts">${b.gaps.map((g, k) => `<div class="bk-o"><b>${abNr(sec) + itemsOf(sec).findIndex(x => x.id === ids[k])}</b><ol type="a">${g.opts.map(o => `<li lang="de">${esc(o)}</li>`).join('')}</ol></div>`).join('')}</div>` : '';
   let bank = '';
   if (b.sentences) {
     bank = `<div class="bank" data-bank="${sec.id}_${b.id}" aria-label="Sätze zur Auswahl">${b.sentences.map((s, k) => `<div class="bs${!checked && usedSet.includes(k) ? ' used' : ''}"><i>${LET[k]}</i><span lang="de">${esc(s)}</span>${''}</div>`).join('')}</div>${trBox(b.sentences.map((s, k) => LET[k] + ') ' + esc(b.sentencesTr[k])).join('\n'), sec.id + '_' + b.id + '_bank', 'Türkçesi (cümleler)')}`;
@@ -440,7 +462,7 @@ function clozeHTML(sec, b) {
   const enSent = b.sentencesEn ? `<span class="collab" lang="en">Sentences to choose from</span><div class="bank">${b.sentencesEn.map((x, k) => `<div class="bs"><i>${LET[k]}</i><span lang="en">${esc(x)}</span></div>`).join('')}</div>` : '';
   const enAns = checked ? `<div class="enx"><span class="collab" lang="en">Answers and explanations</span><ol>${b.gaps.map((g, i) => { const corr = b.sentences ? LET[g.a] + ') ' + (b.sentencesEn ? b.sentencesEn[g.a] : '') : (g.optsEn ? g.optsEn[g.a] + ' (' + g.opts[g.a] + ')' : ''); return `<li><b lang="en">${i + 1}. ${esc(corr)}</b><br><span lang="en">${esc(g.expEn || '')}</span>${g.optsEn ? `<div class="optline">${g.optsEn.map((o, k) => `<span class="${k === g.a ? 'okw' : ''}">${LET[k]}) ${esc(o)}</span>`).join('')}</div>` : ''}</li>`; }).join('')}</ol></div>` : '';
   const enBlock = `<div class="bi${enOn ? ' en-on' : ''}" data-bi="${sec.id}_${b.id}"><div class="col en">${enSent}<span class="collab" lang="en" style="margin-top:8px">English version (complete text)</span><div class="pbody pl" lang="en">${esc(b.en)}</div>${enAns}</div></div>`;
-  return `<div class="cloze"><div class="pt"><span lang="de">${esc(b.title)}</span><span class="acts">${spkBtn(b.text.replace(/\{\d+\}/g, '…'))}<button class="spk" type="button" data-act="enbtn" data-key="${sec.id}_${b.id}">EN</button></span></div>${bank}<div class="cl-body" lang="de">${html}</div>${foot}${enBlock}${trBox(esc(b.tr), sec.id + '_' + b.id + '_tr', checked ? 'Türkçesi (tam metin)' : 'Türkçesi (cevapları gösterebilir)')}</div>`;
+  return `<div class="cloze"><div class="pt"><span lang="de">${esc(b.title)}</span><span class="acts">${spkBtn(b.text.replace(/\{\d+\}/g, '…'))}<button class="spk" type="button" data-act="enbtn" data-key="${sec.id}_${b.id}">EN</button></span></div>${bank}<div class="cl-body" lang="de">${html}</div>${bkOpts}${foot}${enBlock}${trBox(esc(b.tr), sec.id + '_' + b.id + '_tr', checked ? 'Türkçesi (tam metin)' : 'Türkçesi (cevapları gösterebilir)')}</div>`;
 }
 function textHTML(sec, b, idx) {
   const key = sec.id + '_t' + idx;
@@ -521,7 +543,7 @@ function quizBody(sec) {
       <div class="qnav">${qi > 0 ? `<button class="btn ghost" type="button" data-act="qprev">← Önceki</button>` : ''}${res ? `<button class="btn primary" type="button" data-act="qnext">${last ? 'Sonucu gör' : 'Sonraki soru →'}</button>` : '<span class="hint">Bir şık seç. Klavyeden a, b, c tuşları da çalışır.</span>'}</div></div>`;
   }
   const blocks = sec.blocks.map((b, i) => blockHTML(sec, b, i, false)).join('');
-  if (sec.mock) return mockHead(sec) + `<div class="surface${sheetOn(sec) ? ' paper' : ''}" id="qarea">${sheetOn(sec) ? paperHead(sec) : ''}${blocks}</div>` + abHTML(sec) + mockFoot(sec);
+  if (sec.mock) return mockHead(sec) + `<div class="surface${sheetOn(sec) ? ' paper' : ''}" id="qarea">${sheetOn(sec) && !examPaper(sec) ? paperHead(sec) : ''}${blocks}</div>` + abHTML(sec) + mockFoot(sec);
   return `<div class="surface" id="qarea">${blocks}</div>${d.secs[sec.id] ? resultHTML(sec) : `<div class="hint" id="qprog">${items.filter(i => d.res[i.id]).length}/${items.length} soru tamamlandı</div>`}`;
 }
 function mockAnswered(sec) { const d = D(); return itemsOf(sec).filter(it => d.sel[it.id] !== undefined).length; }
@@ -795,13 +817,32 @@ const HINS = [];
 function helpersHTML(list, label, ins) {
   return `<details class="helpers"${ins ? ' open' : ''}><summary>${label} (${list.length})</summary>${ins ? '<p class="hint" style="margin:6px 0 0">“+ Ekle” kalıbı metnin imlecin olduğu yere ekler; “…” yerlerini kendin doldur.</p>' : ''}<ul class="hl">${list.map(h => `<li><div class="hde" lang="de"><span>${esc(h.de)}</span>${spkBtn(h.de)}${ins ? `<button class="spk hins" type="button" data-act="hins" data-h="${HINS.push(h.de) - 1}">+ Ekle</button>` : ''}</div><div class="hen" lang="en">${esc(h.en)}</div><span class="trbox-inline">${trBox(esc(h.tr), 'h_' + h.de.slice(0, 24))}</span></li>`).join('')}</ul></details>`;
 }
+function wNav(n) {
+  return `<div class="qnav"><button class="btn primary" type="button" data-act="wsub">${ui.wconfirm ? 'Yine de örnek metni göster' : 'Bitirdim, örnek metni göster'}</button><span class="hint">${ui.wconfirm ? 'Henüz ' + n + ' kelime yazdın. Kalıplardan birkaçını “+ Ekle” ile alıp tamamlamayı dene; 3 cümle bile yeter.' : 'Önce kendi metnini yaz. Örnek metin sonra açılır.'}</span></div>`;
+}
+function writeExam(sec) {
+  const w = D().write, text = w.text || '', n = wordCount(text), T = sec.tasks;
+  const themes = T.map((t, i) => `${i ? '<p class="bk-oder">oder</p>' : ''}<section class="bk-thema"><h3>Thema ${i + 1}</h3><p class="bk-q" lang="de">${esc(t.title)}</p>
+    <p class="bk-instr" lang="de">Die Zitate dienen zur Orientierung; Sie können auch andere Aspekte des Themas behandeln. Begründen Sie Ihren Standpunkt, nennen Sie Beispiele und gliedern Sie Ihren Text in Einleitung, Hauptteil und Schluss.</p>
+    <div class="bk-quotes">${(t.quotes || []).map(q => `<p lang="de">„${esc(q.de)}“<cite>${esc(q.by)}</cite></p>`).join('')}</div>${trBox(esc(t.titleTr) + '\n\n' + (t.quotes || []).map(q => '„' + esc(q.tr) + '“').join('\n'), 'wt_tr' + i)}</section>`).join('');
+  const checks = sec.checks.map((c, i) => `<label class="chk"><input type="checkbox" class="wchk" data-i="${i}" ${w.checks && w.checks[i] ? 'checked' : ''}><span lang="de">${esc(c)}</span></label>`).join('');
+  return `<div class="surface">${themes}
+    <section class="abogen bk-wsheet" aria-label="Antwortbogen Schriftlicher Ausdruck"><div class="abh"><b>Antwortbogen · Schriftlicher Ausdruck</b><span class="hint">Übungsblatt</span></div>
+      <div class="bk-choose"><span>Gewähltes Thema:</span>${T.map((t, i) => `<button class="abc${w.choice === i ? ' on' : ''}" type="button" data-act="wpick" data-i="${i}" aria-pressed="${w.choice === i ? 'true' : 'false'}" aria-label="Thema ${i + 1}">${i + 1}</button>`).join('')}${w.choice === undefined ? '<span class="hint">Zuerst ein Thema markieren.</span>' : ''}</div>
+      <textarea id="wr_text" class="bk-lined" lang="de" spellcheck="false" placeholder="${w.choice === undefined ? 'Markieren Sie zuerst Thema 1 oder 2 …' : 'Schreiben Sie hier …'}">${esc(text)}</textarea>
+      <div class="wc"><span id="wc" class="${n >= sec.minWords && n <= sec.maxWords ? 'okc' : ''}">${n} Wörter</span><span>heute mindestens ${sec.minWords} · in der Prüfung 350</span></div></section>
+    <details class="bk-help"><summary>Übungshilfen (in der Prüfung nicht vorhanden): Redemittel, Selbstkontrolle, Türkçe</summary>${helpersHTML(sec.helpers, 'Hilfreiche Formulierungen', true)}<fieldset class="checks"><legend>Selbstkontrolle</legend>${checks}</fieldset>${trBox(esc(sec.taskTr), 'task_' + sec.id)}</details>
+    ${wNav(n)}</div>`;
+}
 function writeBody(sec) {
+  if (examPaper(sec)) return writeExam(sec);
   const w = D().write, text = w.text || '', n = wordCount(text), sub = !!w.submitted;
   const T = sec.tasks || null, ch = T && w.choice !== undefined ? T[w.choice] : null, M = ch && ch.model ? ch : sec;
   const tasks = T ? `<div class="wtasks"><p class="wtask-intro" lang="de">${esc(sec.taskIntro || 'Wählen Sie eines der beiden Themen.')}</p>${T.map((t, i) => `<div class="wtask${w.choice === i ? ' on' : ''}"><div class="wt-h"><b>Thema ${i + 1}</b> <span lang="de">${esc(t.title)}</span></div>${ui.en && t.titleEn ? `<span class="enl" lang="en">${esc(t.titleEn)}</span>` : ''}${(t.quotes || []).map(q => `<blockquote lang="de">„${esc(q.de)}“<cite>${esc(q.by)}</cite>${ui.en && q.en ? `<span class="enl" lang="en">${esc(q.en)}</span>` : ''}</blockquote>`).join('')}${trBox(esc(t.titleTr) + '\n\n' + (t.quotes || []).map(q => '„' + esc(q.tr) + '“').join('\n'), 'wt_tr' + i)}${sub ? '' : `<button class="btn${w.choice === i ? ' primary' : ''}" type="button" data-act="wpick" data-i="${i}">${w.choice === i ? '✓ Bu konuyu seçtin' : 'Bu konuyu seç'}</button>`}</div>`).join('')}</div>` : '';
   const checks = sec.checks.map((c, i) => `<label class="chk"><input type="checkbox" class="wchk" data-i="${i}" ${w.checks && w.checks[i] ? 'checked' : ''}><span><span lang="de">${esc(c)}</span>${ui.en && sec.checksEn ? `<span class="enl" lang="en">${esc(sec.checksEn[i])}</span>` : ''}</span></label>`).join('');
   const model = sub ? `<div class="model" id="model"><div class="pt"><span lang="de">Mustertext (Beispiel, kein Lösungsschlüssel)</span><span class="acts">${spkBtn(M.model)}</span></div><div class="bi${ui.en ? ' en-on' : ''}"><div class="col de"><div class="pbody pl" lang="de">${esc(M.model)}</div></div><div class="col en"><span class="collab" lang="en">English version</span><div class="pbody pl" lang="en">${esc(M.modelEn)}</div></div></div>${trBox(esc(M.modelTr), 'model_tr')}<p class="hint">Kendi metnini sohbete yapıştırıp "yazımı kontrol et" dersen düzeltilmiş cümleleri veririm.</p></div>` : `<div class="qnav"><button class="btn primary" type="button" data-act="wsub">${ui.wconfirm ? 'Yine de örnek metni göster' : 'Bitirdim, örnek metni göster'}</button><span class="hint">${ui.wconfirm ? 'Henüz ' + n + ' kelime yazdın. Kalıplardan birkaçını “+ Ekle” ile alıp tamamlamayı dene; 3 cümle bile yeter.' : 'Önce kendi metnini yaz. Örnek metin sonra açılır.'}</span></div>`;
-  return `<div class="surface"><div class="${ui.en ? 'en-vis' : ''}">${helpersHTML(sec.helpers, 'Hilfreiche Formulierungen', !sub)}</div>
+  const bkLink = !sub && sec.tasks && curDay().no >= 8 ? '<p class="hint"><button class="linkbtn" type="button" data-act="bkon">Prüfungsheft-Ansicht aç</button></p>' : '';
+  return `<div class="surface">${bkLink}<div class="${ui.en ? 'en-vis' : ''}">${helpersHTML(sec.helpers, 'Hilfreiche Formulierungen', !sub)}</div>
     ${tasks}<label class="lbl" for="wr_text">Dein Text · <span lang="de">${esc(ch ? ch.title : T ? 'Wählen Sie zuerst ein Thema.' : sec.topic)}</span></label>${ui.en && !T && sec.topicEn ? `<span class="enl" lang="en" style="margin-top:-8px">${esc(sec.topicEn)}</span>` : ''}
     <textarea id="wr_text" lang="de" spellcheck="false" placeholder="Schreiben Sie hier …">${esc(text)}</textarea>
     <div class="wc"><span id="wc" class="${n >= sec.minWords && n <= sec.maxWords ? 'okc' : ''}">${n} Wörter</span><span>Ziel: ${sec.minWords}–${sec.maxWords}</span></div>
@@ -846,6 +887,8 @@ function stepBody(sec) {
   return '';
 }
 function stepHTML(day, sec, i) {
+  if (examPaper(sec)) return bkHead(sec, i) + `<div id="body" class="bk-body${mockLive(sec) ? ' mock-live' + (TTS ? ' tts' : '') : ''}">${stepBody(sec)}</div>
+    <footer class="bk-foot"><span>Übungsprüfung · C1-Heft</span><button class="linkbtn" type="button" data-act="bkoff">Normal görünüm</button><span>${i + 1}</span></footer>`;
   return `<div class="stephead"><div class="sh-row"><span class="chip" lang="de">${esc(sec.exam)}</span>${sec.mock ? '<span class="chip mockc">Probeprüfung</span>' : (hasSector(day) ? domChip(sec.dom) : '')}<span class="chip min">${sec.min} dk</span></div><h1>${esc(sec.title)}</h1>${ui.en && sec.titleEn ? `<div class="h1en" lang="en">${esc(sec.titleEn)}</div>` : ''}
     <div class="task ${sec.dom === 'SG' ? '' : sec.dom}"><div class="bi${ui.en && sec.taskEn ? ' en-on' : ''}"><div class="col de"><p class="pl" lang="de">${esc(sec.task)}</p></div>${sec.taskEn ? `<div class="col en"><span class="collab" lang="en">English version</span><p class="pl" lang="en">${esc(sec.taskEn)}</p></div>` : ''}</div>${trBox(esc(sec.taskTr), 'task_' + sec.id)}</div></div>
     <div id="body"${mockLive(sec) ? ` class="mock-live${TTS ? ' tts' : ''}"` : ''}>${stepBody(sec)}</div>`;
@@ -1349,7 +1392,8 @@ function render(opts) {
   if (ui.view === 'day') {
     cls += ' day';
     const sec = curSec();
-    main = `<main class="stage${opts.still ? ' still' : ''}${sec ? ' stepv' : ''}" id="stage">${sec ? hudHTML(day) + `<article class="paper${sec.mock ? ' boss' : ''}">${stepHTML(day, sec, ui.step)}</article>` : startHTML(day)}</main>`;
+    const bk = !!sec && examPaper(sec);
+    main = `<main class="stage${opts.still ? ' still' : ''}${sec ? ' stepv' : ''}" id="stage">${sec ? hudHTML(day) + `<article class="paper${sec.mock ? ' boss' : ''}${bk ? ' bk' : ''}">${stepHTML(day, sec, ui.step)}</article>` : startHTML(day)}</main>`;
     bar = barHTML(day);
   } else if (ui.view === 'report') main = `<main id="stage">${reportHTML(day)}</main>`;
   else if (ui.view === 'glossary') {
@@ -1359,6 +1403,7 @@ function render(opts) {
   }
   else main = `<main id="stage">${planHTML()}</main>`;
   app.innerHTML = topHTML() + `<div class="${cls}">${main}${side}</div>` + bar + sheetHTML(day);
+  try { const ex = ui.view === 'day' && !!curSec() && examPaper(curSec()); document.body.classList.toggle('exam', ex); document.documentElement.classList.toggle('exam', ex); } catch (e) {}
   setStatus(lastStatus);
   const rt = $('#route'); if (rt && rt.scrollWidth > rt.clientWidth) { const c = $('.stop.cur', rt); if (c) rt.scrollLeft = Math.max(0, c.offsetLeft - rt.clientWidth / 3); }
   if (ui.view === 'glossary') { applyGl(); applyKalip(); if (ui.kFocus) { const el = document.querySelector('.kp[data-id="' + ui.kFocus + '"]'); ui.kFocus = null; if (el) { el.open = true; const g = el.closest('.kg'); if (g) g.open = true; setTimeout(() => el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }), 30); } } }
@@ -1454,6 +1499,8 @@ app.addEventListener('click', e => {
     case 'mocksub': mockSubmit(); return;
     case 'abpick': abPick(t.dataset.id, +t.dataset.i); return;
     case 'aboff': abSwitch(false); return;
+    case 'bkoff': { const sec = curSec(); if (sec && sec.mock) abSwitch(false); else if (sec) { D().ab[sec.id] = 'off'; queueSave(); rerender(); } return; }
+    case 'bkon': { const sec = curSec(); if (sec) { delete D().ab[sec.id]; queueSave(); rerender(); } return; }
     case 'abon': abSwitch(true); return;
     case 'enbtn': { const key = t.dataset.key; ui.eno[key] = !ui.eno[key]; const bi = $('[data-bi="' + key + '"]'); if (bi) bi.classList.toggle('en-on', !!ui.eno[key] || (secDone(curSec()) && ui.en)); return; }
     case 'enitem': { const id = t.dataset.id, key = 'i_' + id; ui.eno[key] = !ui.eno[key]; const bi = $('[data-bi="' + key + '"]'); if (bi) bi.classList.toggle('en-on', !!ui.eno[key] || (!!D().res[id] && ui.en)); t.setAttribute('aria-pressed', ui.eno[key] ? 'true' : 'false'); return; }
@@ -1485,7 +1532,7 @@ app.addEventListener('click', e => {
     case 'decknew': { const sec = curSec(), d = D(); ui.order = sec.words.map((w, i) => i).filter(i => d.vocab[i] === 'new'); ui.order.forEach(i => { delete d.vocab[i]; }); d.card = 0; ui.flip = false; queueSave(); rerender(); return; }
     case 'deckreset': { const d = D(); d.vocab = {}; d.seenNew = {}; d.card = 0; ui.order = null; ui.flip = false; queueSave(); rerender(); refreshChrome(); return; }
     case 'wpick': { const d = D(); if (d.write.submitted) return; d.write.choice = +t.dataset.i; queueSave(); rerender(); return; }
-    case 'wsub': { const d = D(), ws = curSec(); if (ws.tasks && d.write.choice === undefined) { nudge('.wtasks'); return; } if (!ui.wconfirm && wordCount(d.write.text || '') < Math.ceil((ws.minWords || 20) / 2)) { ui.wconfirm = true; rerender(); return; } ui.wconfirm = false; d.write.submitted = true; d.write.words = wordCount(d.write.text || ''); queueSave(); rerender(); const m = $('#model'); if (m) m.scrollIntoView({ block: 'start' }); return; }
+    case 'wsub': { const d = D(), ws = curSec(); if (ws.tasks && d.write.choice === undefined) { nudge(examPaper(ws) ? '.bk-choose' : '.wtasks'); return; } if (!ui.wconfirm && wordCount(d.write.text || '') < Math.ceil((ws.minWords || 20) / 2)) { ui.wconfirm = true; rerender(); return; } ui.wconfirm = false; d.write.submitted = true; d.write.words = wordCount(d.write.text || ''); queueSave(); rerender(); const m = $('#model'); if (m) m.scrollIntoView({ block: 'start' }); return; }
     case 'tstart': if (!tInt) tInt = setInterval(tick, 1000); return;
     case 'tstop': clearInterval(tInt); tInt = null; { const sp = D().speak; sp.secs = tSec; queueSave(); } return;
     case 'treset': clearInterval(tInt); tInt = null; tSec = 0; { const el = $('#tm'); if (el) { el.textContent = '0:00'; el.classList.remove('over'); } } return;
