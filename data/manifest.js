@@ -1,5 +1,5 @@
 window.MANIFEST = {
- "current": "day8",
+ "current": "day9",
  "planV": "s6",
  "updated": "2026-11-29",
  "days": [
@@ -2116,8 +2116,281 @@ window.MANIFEST = {
      ]
     }
    ]
+  },
+  {
+   "id": "day9",
+   "no": 9,
+   "week": 2,
+   "date": "02.12.2026",
+   "title": "Mündlicher Ausdruck: Präsentation und Zitat",
+   "short": "Sprechen",
+   "focus": "Mündlicher Ausdruck · Fehler-Comeback · Dein Text von Tag 8",
+   "file": "data/day9.js",
+   "v": "2",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Gliederung",
+     "info": "Nomen · die, -en · die Gliederung ankündigen",
+     "en": "structure, outline",
+     "tr": "ana hat, sunumun planı",
+     "ex": "Kündigen Sie am Anfang kurz die Gliederung Ihrer Präsentation an.",
+     "exEn": "Briefly announce the structure of your presentation at the beginning.",
+     "exTr": "Başta sunumunun planını kısaca açıkla.",
+     "pic": "img/e/1f4cb.webp",
+     "q": [
+      "wtest_w01"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. veranschaulichen",
+     "info": "Verb · veranschaulichte, hat veranschaulicht · ≈ mit einem Beispiel zeigen",
+     "en": "to illustrate",
+     "tr": "somutlaştırmak, örnekle göstermek",
+     "ex": "Ich möchte das an einem Beispiel aus meinem Studium veranschaulichen.",
+     "exEn": "I would like to illustrate this with an example from my studies.",
+     "exTr": "Bunu öğrenimimden bir örnekle somutlaştırmak istiyorum.",
+     "pic": "img/e/1f5bc-fe0f.webp",
+     "q": [
+      "wtest_w02"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. hervorheben",
+     "info": "Verb · hob hervor, hat hervorgehoben",
+     "en": "to emphasise, to highlight",
+     "tr": "vurgulamak, öne çıkarmak",
+     "ex": "Besonders hervorheben möchte ich, dass die Studie nur Erstsemester befragt hat.",
+     "exEn": "I would particularly like to emphasise that the study only surveyed first-year students.",
+     "exTr": "Özellikle vurgulamak istediğim, çalışmanın yalnızca birinci sınıf öğrencilerini sorgulamış olması.",
+     "pic": "img/e/1f58d-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "auf etw. eingehen",
+     "info": "Verb · ging ein, ist eingegangen · + Akkusativ",
+     "en": "to go into, to address",
+     "tr": "(bir konuya) değinmek, ele almak",
+     "ex": "Zum Schluss gehe ich noch kurz auf die Risiken ein.",
+     "exEn": "Finally I will briefly go into the risks.",
+     "exTr": "Son olarak risklere de kısaca değineceğim.",
+     "pic": "img/e/1f50d.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "jdm. beipflichten",
+     "info": "Verb · pflichtete bei, hat beigepflichtet · + Dativ · ≈ zustimmen",
+     "en": "to agree with sb.",
+     "tr": "birine katılmak, hak vermek",
+     "ex": "In diesem Punkt kann ich Ihnen nur beipflichten.",
+     "exEn": "On this point I can only agree with you.",
+     "exTr": "Bu noktada size ancak hak verebilirim.",
+     "pic": "img/e/1f44d.webp",
+     "q": [
+      "wtest_w03"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. entgegnen",
+     "info": "Verb · entgegnete, hat entgegnet · jdm. etw. entgegnen",
+     "en": "to reply, to retort",
+     "tr": "karşılık vermek, cevap vermek (itiraza)",
+     "ex": "Auf diesen Einwand würde ich entgegnen, dass Verbote kaum kontrolliert werden können.",
+     "exEn": "To this objection I would reply that bans can hardly be enforced.",
+     "exTr": "Bu itiraza, yasakların neredeyse denetlenemeyeceği cevabını verirdim.",
+     "pic": "img/e/1f4ac.webp",
+     "q": [
+      "wtest_w04"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. einwenden",
+     "info": "Verb · wandte ein, hat eingewandt · der Einwand",
+     "en": "to object",
+     "tr": "itiraz etmek",
+     "ex": "Man könnte einwenden, dass Studierende ohne Handy besser zuhören.",
+     "exEn": "One could object that students listen better without a phone.",
+     "exTr": "Öğrencilerin telefonsuz daha iyi dinlediği itirazında bulunulabilir.",
+     "pic": "img/e/270b.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. vorwegnehmen",
+     "info": "Verb · nahm vorweg, hat vorweggenommen",
+     "en": "to anticipate, to say in advance",
+     "tr": "önceden söylemek, baştan belirtmek",
+     "ex": "Um das Ergebnis vorwegzunehmen: Ein Verbot halte ich für falsch.",
+     "exEn": "To anticipate the result: I consider a ban wrong.",
+     "exTr": "Sonucu baştan söyleyeyim: Bir yasağı yanlış buluyorum.",
+     "pic": "img/e/23e9.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Konsens",
+     "info": "Nomen · der, -e · wissenschaftlicher Konsens",
+     "en": "consensus",
+     "tr": "uzlaşı, fikir birliği",
+     "ex": "In der Forschung besteht kein Konsens darüber, ob Bildschirmzeit schadet.",
+     "exEn": "There is no consensus in research on whether screen time is harmful.",
+     "exTr": "Araştırmada ekran süresinin zararlı olup olmadığı konusunda bir uzlaşı yok.",
+     "pic": "img/e/1f91d.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "kontrovers",
+     "info": "Adjektiv · kontrovers diskutiert",
+     "en": "controversial",
+     "tr": "tartışmalı",
+     "ex": "Das Thema KI im Studium wird zurzeit sehr kontrovers diskutiert.",
+     "exEn": "The topic of AI in studying is currently being discussed very controversially.",
+     "exTr": "Öğrenimde yapay zekâ konusu şu sıralar çok tartışmalı biçimde ele alınıyor.",
+     "pic": "img/e/1f525.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "nachvollziehbar",
+     "info": "Adjektiv · Ihr Argument ist nachvollziehbar.",
+     "en": "understandable, comprehensible",
+     "tr": "anlaşılır, makul",
+     "ex": "Ihr Argument ist nachvollziehbar, aber ich sehe das etwas anders.",
+     "exEn": "Your argument is understandable, but I see it a little differently.",
+     "exTr": "Argümanınız anlaşılır ama ben biraz farklı görüyorum.",
+     "pic": "img/e/1f9e0.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "pauschal",
+     "info": "Adjektiv · ≈ ohne Unterschiede, verallgemeinernd · ↔ differenziert",
+     "en": "sweeping, across the board",
+     "tr": "genelleyici, toptan",
+     "ex": "Man kann nicht pauschal sagen, dass soziale Medien schaden.",
+     "exEn": "One cannot say across the board that social media are harmful.",
+     "exTr": "Sosyal medyanın zarar verdiğini toptan söyleyemeyiz.",
+     "q": [
+      "wtest_w05"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "differenziert",
+     "info": "Adjektiv · etw. differenziert betrachten",
+     "en": "nuanced, differentiated",
+     "tr": "ayrıntılı, farkları gözeten",
+     "ex": "Eine gute Präsentation betrachtet das Thema differenziert.",
+     "exEn": "A good presentation looks at the topic in a nuanced way.",
+     "exTr": "İyi bir sunum konuyu farkları gözeterek ele alır.",
+     "pic": "img/e/1f52c.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Vernetzung",
+     "info": "Nomen · die, -en · sich vernetzen",
+     "en": "networking, connection",
+     "tr": "ağ kurma, bağlantı",
+     "ex": "Für viele Erstsemester ist die digitale Vernetzung der wichtigste Vorteil.",
+     "exEn": "For many first-year students digital networking is the most important advantage.",
+     "exTr": "Birçok birinci sınıf öğrencisi için dijital ağ kurma en önemli avantaj.",
+     "pic": "img/e/1f578-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Reizüberflutung",
+     "info": "Nomen · die, kein Plural · der Reiz = stimulus",
+     "en": "sensory overload",
+     "tr": "uyaran bombardımanı, aşırı uyarılma",
+     "ex": "Ständige Benachrichtigungen führen bei vielen zu einer Reizüberflutung.",
+     "exEn": "Constant notifications lead to sensory overload for many people.",
+     "exTr": "Sürekli bildirimler birçok kişide aşırı uyarılmaya yol açıyor.",
+     "pic": "img/e/1f30a.webp",
+     "q": [
+      "wtest_w06"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Informationsflut",
+     "info": "Nomen · die, kein Plural · die Flut = flood",
+     "en": "flood of information",
+     "tr": "bilgi seli",
+     "ex": "Angesichts der Informationsflut im Netz ist Medienkompetenz wichtiger denn je.",
+     "exEn": "In view of the flood of information online, media literacy is more important than ever.",
+     "exTr": "İnternetteki bilgi seli karşısında medya okuryazarlığı her zamankinden önemli.",
+     "pic": "img/e/1f4da.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Schnelllebigkeit",
+     "info": "Nomen · die, kein Plural · schnelllebig",
+     "en": "fast pace (of life)",
+     "tr": "hızla değişme, hız",
+     "ex": "Die Schnelllebigkeit der Technik macht es schwer, langfristig zu planen.",
+     "exEn": "The fast pace of technology makes long-term planning difficult.",
+     "exTr": "Teknolojinin hızla değişmesi uzun vadeli plan yapmayı zorlaştırıyor.",
+     "pic": "img/e/23f1-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Denkanstoß",
+     "info": "Nomen · der, -anstöße · jdm. einen Denkanstoß geben",
+     "en": "food for thought",
+     "tr": "düşündüren fikir, ilham",
+     "ex": "Das Zitat ist eher ein Denkanstoß als eine fertige Antwort.",
+     "exEn": "The quote is more food for thought than a finished answer.",
+     "exTr": "Alıntı hazır bir cevaptan çok düşündüren bir fikir.",
+     "pic": "img/e/1f4a1.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "zu etw. Stellung nehmen",
+     "info": "Redewendung · nahm Stellung, hat Stellung genommen · die Stellungnahme",
+     "en": "to take a position on sth.",
+     "tr": "bir konuda görüş bildirmek, tavır almak",
+     "ex": "In Teil 2 nehmen Sie zu einem Zitat Stellung.",
+     "exEn": "In part 2 you take a position on a quote.",
+     "exTr": "Teil 2’de bir alıntı hakkında görüş bildiriyorsun.",
+     "pic": "img/e/1f5e3-fe0f.webp",
+     "q": [
+      "wtest_w07"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "ein Zitat deuten",
+     "info": "Redewendung · deutete, hat gedeutet · die Deutung",
+     "en": "to interpret a quote",
+     "tr": "bir alıntıyı yorumlamak",
+     "ex": "Man kann das Zitat auf zwei Arten deuten.",
+     "exEn": "The quote can be interpreted in two ways.",
+     "exTr": "Alıntıyı iki şekilde yorumlayabiliriz.",
+     "pic": "img/e/1f4dc.webp"
+    }
+   ]
   }
  ],
- "kalipV": "k5",
+ "kalipV": "k6",
  "speechV": "2d0bc355"
 };

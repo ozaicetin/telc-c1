@@ -841,3 +841,7 @@ html.bkall .paper.bkpage .card,html.bkall .paper.bkpage .surface{padding:14px 18
 html.bkall .savestate{font:400 12.5px Arial,sans-serif;color:#666}
 html.bkall .savestate.ok{color:#2c6e3f}
 @media (max-width:560px){html.bkall .daysel select{min-width:150px}}
+.bk-kand .bk-t2{margin-top:14px}
+.bk-fragen{margin:4px 0 0 20px;padding:0;font:400 15px/1.5 Arial,Helvetica,sans-serif}
+.bk-fragen li{margin:2px 0}
+.bk-kand .bk-quotes .by{font-style:italic;color:#444;margin-left:6px}

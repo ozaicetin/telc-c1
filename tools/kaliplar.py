@@ -359,6 +359,11 @@ LINKS = {
         'comeback_cb_5': 'vf-werden', 'comeback_cb_6': 'end-akk-ein', 'comeback_cb_7': 'kon-weil', 'comeback_cb_8': 'nap-kontrolle',
         'comeback_cb_9': 'nvv-verfuegung', 'comeback_cb_10': 'rel-denen',
     },
+    'day9': {
+        'comeback_cb_1': 'nvv-verfuegung', 'comeback_cb_2': 'kon-obwohl', 'comeback_cb_3': 'prep-dat', 'comeback_cb_4': 'kon-danach',
+        'comeback_cb_5': 'vf-werden', 'comeback_cb_6': 'vf-passiv-perf', 'comeback_cb_7': 'kon-weil', 'comeback_cb_8': 'nap-kontrolle',
+        'comeback_cb_9': 'rel-denen', 'korrektur_k1': 'ws-v2', 'korrektur_k3': 'vf-passiv-modal', 'korrektur_k4': 'ws-v2',
+    },
 }
 for d, m in LINKS.items():
     for item, pid in m.items(): assert pid in ids, (d, item, pid)

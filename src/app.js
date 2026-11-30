@@ -270,7 +270,7 @@ function bkWrap(view, html) {
 }
 function bkNr(sec, id) { return (sec.mock ? abNr(sec) : 1) + itemsOf(sec).findIndex(x => x.id === id); }
 function bkHead(sec, i) {
-  const P = bkPart(sec), lab = sec.mock ? sec.mock.label : sec.kind === 'write' ? 'Schriftlicher Ausdruck' : sec.kind === 'speak' ? 'Mündlicher Ausdruck, Teil 1A: Präsentation' : sec.title, train = !!sec.mock && /Training/i.test(lab);
+  const P = bkPart(sec), lab = sec.mock ? sec.mock.label : sec.kind === 'write' ? 'Schriftlicher Ausdruck' : sec.kind === 'speak' ? (sec.zitat ? 'Mündlicher Ausdruck, Teil 1A und Teil 2' : 'Mündlicher Ausdruck, Teil 1A: Präsentation') : sec.title, train = !!sec.mock && /Training/i.test(lab);
   const run = P.train ? `<span>Übung · ${sec.min} Minuten</span> <b>${esc(sec.exam || P.run)}</b>` : `<span>${P.min} Minuten</span> <b>${esc(P.run)}</b>`;
   return `<header class="bk-head"><span class="bk-pno">${i + 1}</span><span class="bk-run">${run}</span></header>
     <div class="bk-tab" aria-hidden="true"><i class="bk-ico ${P.ico}"></i><span>${esc(P.tab)}</span></div>
@@ -898,13 +898,19 @@ function speakBody(sec) {
     /* candidate sheet as in the oral exam: preparation 20 min, notes allowed, no guiding points on the sheet */
     const T = sec.topics || [{ title: sec.topic }];
     const themes = T.map((t, i) => `${i ? '<p class="bk-oder">oder</p>' : ''}<section class="bk-thema"><h3>${T.length > 1 ? 'Thema ' + (i + 1) : 'Thema'}</h3><p class="bk-q" lang="de">${esc(t.title)}</p></section>`).join('');
+    /* 30.11.2026: as in the exam, one candidate sheet carries all parts: Teil 1A topics and the Teil 2 quote with its questions */
+    const Z = sec.zitat, t2 = Z ? `<div class="abh bk-t2"><b>Teil 2: Diskussion</b><span class="hint">ca. 6 Minuten zu zweit</span></div>
+      <p class="bk-instr" lang="de">${esc(Z.task || 'Diskutieren Sie mit Ihrer Partnerin / Ihrem Partner über das folgende Zitat. Gehen Sie dabei auf die Fragen ein.')}</p>
+      <div class="bk-quotes"><p lang="de">„${esc(Z.text)}“ <span class="by">${esc(Z.by || '')}</span></p></div>
+      <ol class="bk-fragen" lang="de">${(Z.fragen || []).map(f => `<li>${esc(f)}</li>`).join('')}</ol>` : '';
     return `<div class="surface"><section class="bk-kand"><div class="abh"><b>Kandidatenblatt · Teil 1A: Präsentation</b><span class="hint">Übung</span></div>
-      <p class="bk-instr" lang="de">Vorbereitungszeit: 20 Minuten (für die ganze Prüfung). Sprechzeit: ca. 3 Minuten. Halten Sie einen kurzen Vortrag mit Einleitung, Hauptteil und Schluss. Sie dürfen Notizen verwenden, aber nicht ablesen.</p>${themes}</section>
+      <p class="bk-instr" lang="de">Vorbereitungszeit: 20 Minuten (für die ganze Prüfung). Sprechzeit: ca. 3 Minuten. Halten Sie einen kurzen Vortrag mit Einleitung, Hauptteil und Schluss. Sie dürfen Notizen verwenden, aber nicht ablesen.</p>${themes}${t2}</section>
       ${timer}${partner}
       <details class="bk-help"><summary>Übungshilfen (in der Prüfung nicht vorhanden): Aufbau, Redemittel, Selbstkontrolle, Türkçe</summary><ol class="struct">${struct}</ol>${helpersHTML(sec.helpers, 'Redemittel für den Vortrag')}<fieldset class="checks"><legend>Selbstkontrolle</legend>${checks}</fieldset>${trBox(esc(sec.taskTr || ''), 'task_' + sec.id)}</details>
       ${rate}</div>`;
   }
-  return `<div class="surface"><h3>Thema: <span lang="de">${esc(sec.topic)}</span></h3>${ui.en && sec.topicEn ? `<span class="enl" lang="en" style="margin-top:-8px">${esc(sec.topicEn)}</span>` : ''}${partner}<ol class="struct">${struct}</ol>
+  const zt = sec.zitat ? `<div class="cbox"><h4>Teil 2 · Zitat</h4><p class="w" lang="de">„${esc(sec.zitat.text)}“ (${esc(sec.zitat.by || '')})</p><ol lang="de">${(sec.zitat.fragen || []).map(f => `<li>${esc(f)}</li>`).join('')}</ol></div>` : '';
+  return `<div class="surface"><h3>Thema: <span lang="de">${esc(sec.topic)}</span></h3>${zt}${ui.en && sec.topicEn ? `<span class="enl" lang="en" style="margin-top:-8px">${esc(sec.topicEn)}</span>` : ''}${partner}<ol class="struct">${struct}</ol>
     <div class="${ui.en ? 'en-vis' : ''}">${helpersHTML(sec.helpers, 'Redemittel für den Vortrag')}</div>
     <div class="timer"><span class="tm" id="tm">${fmt(tSec)}</span><button class="btn primary" type="button" data-act="tstart">Başlat</button><button class="btn" type="button" data-act="tstop">Durdur</button><button class="btn ghost" type="button" data-act="treset">Sıfırla</button><span class="hint">Hedef: ${fmt(sec.target)}</span></div>
     <fieldset class="checks"><legend>Selbstkontrolle</legend>${checks}</fieldset>
