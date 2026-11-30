@@ -1601,7 +1601,7 @@ function D(id) {
   id = id || ui.day;
   if (!state.days[id]) state.days[id] = {};
   const d = state.days[id];
-  d.sel = d.sel || {}; d.res = d.res || {}; d.secs = d.secs || {}; d.vocab = d.vocab || {}; d.write = d.write || {}; d.speak = d.speak || {}; d.time = d.time || {}; d.rev = d.rev || {}; d.seenNew = d.seenNew || {}; d.mockT = d.mockT || {}; d.plays = d.plays || {}; d.kdrill = d.kdrill || {}; d.draft = d.draft || {}; d.ab = d.ab || {};
+  d.sel = d.sel || {}; d.res = d.res || {}; d.secs = d.secs || {}; d.vocab = d.vocab || {}; d.write = d.write || {}; d.speak = d.speak || {}; d.time = d.time || {}; d.rev = d.rev || {}; d.seenNew = d.seenNew || {}; d.mockT = d.mockT || {}; d.plays = d.plays || {}; d.kdrill = d.kdrill || {}; d.draft = d.draft || {}; d.ab = d.ab || {}; d.pause = d.pause || {};
   if (typeof d.card !== 'number') d.card = 0;
   if (typeof d.notes !== 'string') d.notes = '';
   if (!d.started) d.started = Date.now();
@@ -1951,7 +1951,7 @@ function speakScript(script, rate) {
 }
 /* natural recorded audio (tools/make_audio.py): one file per listening text + cue times per line */
 const AUD = (() => { try { const a = new Audio(); a.preload = 'auto'; return a; } catch (e) { return null; } })();
-let audQ = null, audEnd = null, audSeek = null, audKind = 'listen';
+let audQ = null, audEnd = null, audSeek = null, audKind = 'listen', audOnce = null, audOnceT = 0;
 function audNext() { if (!audQ || !audQ.length) { audEnd = null; return false; } const [s0, e0] = audQ.shift(); audEnd = e0; try { AUD.currentTime = s0; } catch (e) { audSeek = s0; } return true; }
 function audPlay(src, segs, rate) {
   if (!AUD) return false;
@@ -1965,9 +1965,12 @@ function audPlay(src, segs, rate) {
   return true;
 }
 if (AUD) {
+  AUD.addEventListener('ended', () => { if (audOnce) { audOnce.d.pause[audOnce.id] = 'end'; audOnce = null; saveLocal(); } });
   AUD.addEventListener('loadedmetadata', () => { if (audSeek != null) { try { AUD.currentTime = audSeek; } catch (e) {} audSeek = null; } });
   AUD.addEventListener('timeupdate', () => {
     if (audEnd != null && AUD.currentTime >= audEnd) { if (!audNext()) AUD.pause(); }
+    /* 30.11.2026: remember where a play-once recording stopped, so an accidental stop can be resumed */
+    if (audOnce && audKind === 'listen') { audOnce.d.pause[audOnce.id] = AUD.currentTime; if (Date.now() - audOnceT > 5000) { audOnceT = Date.now(); queueSave(); } }
     const el = audKind === 'listen' && $('.listen .ltime'); if (el && isFinite(AUD.duration)) { const st = +(el.dataset.start || 0), c = AUD.currentTime;
       el.textContent = st > 5 && c < st - 0.5 ? 'Anweisung + Lesezeit · noch ' + fmt(Math.ceil(st - c)) : fmt(Math.floor(c)) + ' / ' + fmt(Math.floor(AUD.duration)); el.classList.toggle('lread', st > 5 && c < st - 0.5); }
   });
@@ -2086,6 +2089,12 @@ function listenHTML(sec, b) {
   const A = b.audio && AUD ? b.audio : null, CAN = !!A || TTS;
   const whos = []; b.script.forEach(l => { if (!whos.includes(l.who)) whos.push(l.who); });
   const live = mockLive(sec), played = live && !!D().plays[sec.id];
+  const pz = live ? D().pause[sec.id] : null, rep = live && !!A && (/Training|Übung/i.test(sec.mock.label || '') || !!sec.mock.replay);
+  const canRes = played && !!A && typeof pz === 'number' && pz < (A.dur || 0) - 3;
+  const onceBtn = !played ? `<button class="btn primary" type="button" data-act="lplayonce">▶ Einmal anhören</button>`
+    : (canRes ? `<button class="btn primary" type="button" data-act="lresume">▶ Weiter ab ${fmt(Math.max(0, Math.floor(pz) - 2))}</button>` : '')
+      + (rep ? `<button class="btn${canRes ? '' : ' primary'}" type="button" data-act="lreplay">↻ Nochmal anhören (Übung)</button>` : '')
+      + (!canRes && !rep ? `<button class="btn primary" type="button" disabled>✓ Gehört</button>` : '');
   const per = b.perLine && CAN && !live ? `<div class="lper"><span class="hint">Tek tek dinle:</span>${whos.map(w => `<button class="btn" type="button" data-act="lplay1" data-who="${esc(w)}">▶ ${esc(b.roles[w])}</button>`).join('')}</div>` : '';
   const open = ui.eno[key + '_t'] || !CAN || secDone(sec);
   const lines = b.script.map((l, i) => `<div class="ln"><b>${esc(b.roles[l.who])}</b><div><span lang="de">${esc(l.text)}</span><div class="eng" lang="en">${esc(b.enScript[i])}</div></div></div>`).join('');
@@ -2094,8 +2103,8 @@ function listenHTML(sec, b) {
   const src = A ? ` data-src="${esc(A.src)}"` : '';
   const info = A ? 'Ses: doğal yapay zekâ sesleriyle önceden kaydedildi (insan sesi değil, ama tarayıcı sesinden çok daha doğal). ' + (A.start > 5 ? (live ? 'Kayıt sınavdaki gibi talimatla ve ' + Math.round((b.readSec || 60) / 60) + ' dakika okuma süresiyle başlar; bu sürede görevleri oku. Sonra sinyal sesi gelir. ' : '„Anhören“ talimatı ve okuma süresini atlar. ') : '') : '';
   return `<div class="listen" data-script="${si}"${src}><div class="pt"><span lang="de">${esc(b.title)}</span></div>
-    <div class="lctl">${CAN && live ? `<button class="btn primary" type="button" data-act="lplayonce"${played ? ' disabled' : ''}>${played ? '✓ Gehört' : '▶ Einmal anhören'}</button><button class="btn" type="button" data-act="lstop">■ Stopp</button>` : CAN ? `<button class="btn primary" type="button" data-act="lplay">▶ Anhören</button><button class="btn" type="button" data-act="lstop">■ Stopp</button><label class="slow"><input type="checkbox" class="lslow"> langsamer</label>` : ''}${tm}<button class="btn" type="button" data-act="ltrans" aria-expanded="${open ? 'true' : 'false'}">Transkript</button></div>
-    <p class="hint">${info}${CAN && live ? (played ? 'Ses çalındı. Gerçek sınavdaki gibi ikinci kez dinlenmez; notlarınla cevapla. „Abgeben“den sonra istediğin kadar tekrar dinleyebilir, transkripti açabilirsin.' : 'Sınav modu: Ses gerçek sınavdaki gibi yalnızca bir kez çalar; durdurursan yeniden başlatamazsın. Önce soruları oku, dinlerken not al. „Abgeben“den sonra istediğin kadar tekrar dinleyebilirsin.') : CAN ? (A ? 'Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle.' : 'Ses, cihazının Almanca sesiyle çalar. Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle. Ses gelmezse Transkript’i aç.') : 'Bu cihazda sesli okuma yok. Transkripti oku, sonra soruları çöz.'}</p>
+    <div class="lctl">${CAN && live ? `${onceBtn}<button class="btn" type="button" data-act="lstop">■ Stopp</button>` : CAN ? `<button class="btn primary" type="button" data-act="lplay">▶ Anhören</button><button class="btn" type="button" data-act="lstop">■ Stopp</button><label class="slow"><input type="checkbox" class="lslow"> langsamer</label>` : ''}${tm}<button class="btn" type="button" data-act="ltrans" aria-expanded="${open ? 'true' : 'false'}">Transkript</button></div>
+    <p class="hint">${info}${CAN && live && played && rep ? 'Bu bir alıştırma: ses yarıda kaldıysa kaldığın yerden devam edebilir ya da baştan dinleyebilirsin. Gerçek sınavda kayıt yalnızca bir kez çalar. ' : CAN && live && canRes ? 'Ses yarıda kaldı: kaldığın yerden bir kez devam edebilirsin. ' : ''}${CAN && live && (rep || canRes) && played ? '' : CAN && live ? (played ? 'Ses çalındı. Gerçek sınavdaki gibi ikinci kez dinlenmez; notlarınla cevapla. „Abgeben“den sonra istediğin kadar tekrar dinleyebilir, transkripti açabilirsin.' : 'Sınav modu: Ses gerçek sınavdaki gibi yalnızca bir kez çalar; durdurursan yeniden başlatamazsın. Önce soruları oku, dinlerken not al. „Abgeben“den sonra istediğin kadar tekrar dinleyebilirsin.') : CAN ? (A ? 'Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle.' : 'Ses, cihazının Almanca sesiyle çalar. Sınavda her metni yalnızca bir kez duyarsın; önce bir kez dinleyip cevapla, sonra kontrol için tekrar dinle. Ses gelmezse Transkript’i aç.') : 'Bu cihazda sesli okuma yok. Transkripti oku, sonra soruları çöz.'}</p>
     ${per}<div class="ltext${ui.en && open ? ' show-en' : ''}" ${open ? '' : 'hidden'}>${lines}</div>${trBox(trl, key + '_tr')}</div>`;
 }
 function listenBlockOf(sec) { return (sec.blocks || []).find(x => x.type === 'listen'); }
@@ -3129,13 +3138,16 @@ app.addEventListener('click', e => {
       if (box.dataset.src && LB && LB.audio) { audKind = 'listen'; const segs = LB.script.map((l, i) => l.who === t.dataset.who ? LB.audio.cues[i] : null).filter(Boolean); audPlay(box.dataset.src, segs, rate); return; }
       const sc = SCRIPTS[+box.dataset.script].filter(l => l.who === t.dataset.who); if (!speakScript(sc, slow && slow.checked ? 0.75 : 0.95)) { $('.ltext', box).hidden = false; } return; }
     case 'acue': audKind = 'listen'; audPlay(t.dataset.src, [[+t.dataset.s, +t.dataset.e]], 1); return;
+    case 'lresume': case 'lreplay': { const sec = curSec(), d = D(), box = t.closest('.listen'), LB = sec && listenBlockOf(sec); if (!sec || !box || !box.dataset.src || !LB || !LB.audio) return;
+      const st = LB.audio.start > 5 ? LB.audio.start : 0, pz = d.pause[sec.id], from = act === 'lresume' && typeof pz === 'number' ? Math.max(0, pz - 2) : st;
+      audKind = 'listen'; audOnce = { d, id: sec.id }; audPlay(box.dataset.src, [[from, LB.audio.dur]], 1); t.textContent = '♪ läuft …'; t.disabled = true; return; }
     case 'lplayonce': { const sec = curSec(), d = D(); if (!sec || d.plays[sec.id]) return; const box = t.closest('.listen');
-      audKind = 'listen'; const ok = box.dataset.src ? audPlay(box.dataset.src, null, 1) : speakScript(SCRIPTS[+box.dataset.script], 0.95);
+      audKind = 'listen'; if (box.dataset.src) audOnce = { d, id: sec.id }; const ok = box.dataset.src ? audPlay(box.dataset.src, null, 1) : speakScript(SCRIPTS[+box.dataset.script], 0.95);
       if (!ok) { $('.ltext', box).hidden = false; return; } d.plays[sec.id] = Date.now(); saveLocal(); t.disabled = true; t.textContent = '✓ Gehört'; return; }
     case 'lplay': { const box = t.closest('.listen'); const slow = $('.lslow', box).checked;
       if (box.dataset.src) { audKind = 'listen'; const LB = listenBlockOf(curSec()), st = LB && LB.audio && LB.audio.start; audPlay(box.dataset.src, st > 5 ? [[st, LB.audio.dur]] : null, slow ? 0.85 : 1); return; }
       const sc = SCRIPTS[+box.dataset.script]; if (!speakScript(sc, slow ? 0.75 : 0.95)) { $('.ltext', box).hidden = false; } return; }
-    case 'lstop': stopSpeech(); return;
+    case 'lstop': { const live = audOnce && curSec() && mockLive(curSec()); stopSpeech(); if (live) { audOnce = null; saveLocal(); render(); } return; }
     case 'ltrans': { const box = t.closest('.listen'); const tx = $('.ltext', box); tx.hidden = !tx.hidden; if (!tx.hidden && ui.en) tx.classList.add('show-en'); t.setAttribute('aria-expanded', tx.hidden ? 'false' : 'true'); ui.eno[curSec().id + '_listen_t'] = !tx.hidden; return; }
     case 'flip': ui.flip = true; ui.trCard = false; rerender(); nudge('.marks'); return;
     case 'revtr': ui.trCard = true; rerender(); nudge('.marks'); return;
