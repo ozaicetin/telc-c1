@@ -2126,7 +2126,7 @@ window.MANIFEST = {
    "short": "Sprechen",
    "focus": "Mündlicher Ausdruck · Fehler-Comeback · Dein Text von Tag 8",
    "file": "data/day9.js",
-   "v": "2",
+   "v": "1",
    "words": [
     {
      "dom": "G",
@@ -2392,5 +2392,5 @@ window.MANIFEST = {
   }
  ],
  "kalipV": "k6",
- "speechV": "2d0bc355"
+ "speechV": "f84debef"
 };

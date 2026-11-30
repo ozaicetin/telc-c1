@@ -1866,766 +1866,1064 @@
 }
 },
 "day8": {
-"src": "audio/day8/speech.mp3?v=ffd75675",
+"src": "audio/day8/speech.mp3?v=1b6069ff",
 "hash": "b7d8784fcb",
 "cues": {
 "der standpunkt": [
 0.25,
-1.13
+1.23
 ],
 "in der prüfung sollen sie ihren eigenen standpunkt argumentativ darlegen": [
-1.48,
-5.87
+1.58,
+5.79
 ],
 "etw darlegen": [
-6.22,
-7.14
+6.14,
+7.01
 ],
 "im folgenden möchte ich darlegen warum ich ein verbot für falsch halte": [
-7.49,
-11.49
+7.36,
+11.39
 ],
 "etw untermauern": [
-11.84,
-12.93
+11.74,
+12.82
 ],
 "untermauern sie jedes argument mit einem beispiel oder einer studie": [
-13.28,
-16.75
+13.17,
+16.7
 ],
 "stichhaltig": [
-17.1,
-17.9
+17.05,
+17.77
 ],
 "das argument klingt gut ist aber nicht stichhaltig weil es keine belege gibt": [
-18.25,
-22.91
+18.12,
+22.65
 ],
 "einseitig": [
-23.26,
-23.89
+23.0,
+23.71
 ],
 "ein text der nur vorteile nennt wirkt einseitig": [
-24.24,
-27.66
+24.06,
+27.55
 ],
 "die schlussfolgerung": [
-28.01,
-29.06
+27.9,
+28.87
 ],
 "aus den daten lässt sich keine eindeutige schlussfolgerung ziehen": [
-29.41,
-33.21
+29.22,
+32.78
 ],
 "empirisch": [
-33.56,
-34.38
+33.13,
+33.88
 ],
 "dass handys die konzentration senken ist empirisch gut belegt": [
-34.73,
-38.59
+34.23,
+38.29
 ],
 "unbestritten": [
-38.94,
-39.81
+38.64,
+39.55
 ],
 "unbestritten ist dass digitale medien das studium verändert haben": [
-40.16,
-44.56
+39.9,
+44.12
 ],
 "zweischneidig": [
-44.91,
-45.76
+44.47,
+45.4
 ],
 "künstliche intelligenz ist im studium ein zweischneidiges schwert": [
-46.11,
-49.65
+45.75,
+49.24
 ],
 "die medienkompetenz": [
-50.0,
-51.21
+49.59,
+50.85
 ],
 "statt verbote braucht es mehr kurse zur medienkompetenz": [
-51.56,
-54.99
+51.2,
+54.71
 ],
 "die eigenverantwortung": [
-55.34,
-56.7
+55.06,
+56.48
 ],
 "ein studium verlangt mehr eigenverantwortung als die schule": [
-57.05,
-60.46
+56.83,
+60.15
 ],
 "die bevormundung": [
-60.81,
-61.78
+60.5,
+61.39
 ],
 "viele studierende empfinden ein handyverbot als bevormundung": [
-62.13,
-66.21
+61.74,
+65.64
 ],
 "mündig": [
-66.56,
-67.07
+65.99,
+66.52
 ],
 "hochschulen sollten studierende als mündige erwachsene behandeln": [
-67.42,
-71.3
+66.87,
+70.75
 ],
 "etw regulieren": [
-71.65,
-72.76
+71.1,
+72.21
 ],
 "statt ki zu verbieten sollte man ihre nutzung regulieren": [
-73.11,
-77.31
+72.56,
+76.54
 ],
 "etw außer acht lassen": [
-77.66,
-79.24
+76.89,
+78.33
 ],
 "dieses argument lässt außer acht dass ein verbot kaum zu kontrollieren ist": [
-79.59,
-83.89
+78.68,
+83.24
 ],
 "einer sache rechnung tragen": [
-84.24,
-85.7
+83.59,
+85.0
 ],
 "die regeln tragen den bedürfnissen berufstätiger studierender rechnung": [
-86.05,
-90.39
+85.35,
+89.58
 ],
 "etw ins feld führen": [
-90.74,
-92.0
+89.93,
+91.2
 ],
 "befürworter führen ins feld dass ein verbot die konzentration verbessert": [
-92.35,
-96.6
+91.55,
+95.97
 ],
 "bedenken äußern": [
-96.95,
-98.07
+96.32,
+97.41
 ],
 "mehrere lehrende äußerten bedenken gegen die neue prüfungssoftware": [
-98.42,
-102.46
+97.76,
+101.76
 ],
 "etw in den vordergrund stellen": [
-102.81,
-104.55
+102.11,
+103.81
 ],
 "im schluss sollten sie ihren standpunkt noch einmal in den vordergrund stellen": [
-104.9,
-108.63
+104.16,
+107.93
 ],
 "zu dem schluss kommen dass": [
-108.98,
-110.43
+108.28,
+109.84
 ],
 "nach abwägung aller argumente komme ich zu dem schluss dass regeln besser sind als verbote": [
-110.78,
-115.86
+110.19,
+115.4
 ],
 "einem jahr nutzen alle fakultäten unserer universität dieselbe lernplattform die bilanz fällt gemischt aus viele studierende arbeiten gern damit sie die bedienung anfangs kompliziert fanden knapp ein drittel der lehrenden lädt dort regelmäßig aufzeichnungen hoch die übrigen nutzen die plattform vor allem für termine zu semesterbeginn kam es allerdings problemen die server waren überlastet und mehrere fristen mussten verschoben werden zunächst entschuldigte sich die hochschulleitung öffentlich stellte sie zusätzliche server bereit inzwischen alle abgaben automatisch gesichert und für notfälle gibt es einen plan der studierendenrat begrüßt die plattform lernmaterial nun an einem ort zu finden ist er fordert aber dass die studierenden die kontrolle ihre daten behalten außerdem soll die universität mehr laptops zur stellen vor allem für erstsemester ein eigenes gerät fehlt": [
-116.21,
-171.03
+115.75,
+171.27
 ],
 "a diese person versucht falschen informationen mit eigenen angeboten zu begegnen b diese person fordert ein generelles handyverbot an hochschulen c diese person hat nach einer schlechten erfahrung geändert wie sie lernmaterial teilt d diese person hat ihre eigene forschung zum anlass genommen ihr verhalten zu ändern e diese person lehnt es ab studierende zur nutzung kommerzieller plattformen zu verpflichten f diese person befürchtet dass prüfungsergebnisse im netz veröffentlicht werden g diese person sieht in sozialen netzwerken vor allem eine hilfe um kontakte zu knüpfen": [
-171.38,
-192.15
+171.62,
+211.04
 ],
 "die frage ob wird derzeit kontrovers diskutiert": [
-192.5,
-196.04
+211.39,
+215.08
 ],
 "im folgenden möchte ich darlegen warum": [
-196.39,
-198.47
+215.43,
+217.56
 ],
 "für spricht vor allem dass": [
-198.82,
-200.73
+217.91,
+219.85
 ],
 "erstens zweitens drittens": [
-201.08,
-203.27
+220.2,
+222.39
 ],
 "ein beispiel dafür ist": [
-203.62,
-205.21
+222.74,
+224.08
 ],
 "man könnte einwenden dass dieser einwand lässt allerdings außer acht dass": [
-205.56,
-210.04
+224.43,
+229.09
 ],
 "aus meiner sicht ich bin der ansicht dass": [
-210.39,
-212.47
+229.44,
+231.36
 ],
 "zusammenfassend komme ich zu dem schluss dass": [
-212.82,
-215.49
+231.71,
+234.33
 ],
 "smartphones im hörsaal verbieten oder vertrauen in kaum einer vorlesung sieht man heute noch studierende die nur mit papier und stift arbeiten fast jeder hat ein smartphone vor sich liegen und nicht selten leuchtet der bildschirm häufiger auf als die folien an der wand deshalb wird an vielen hochschulen diskutiert ob smartphones in lehrveranstaltungen verboten werden sollten im folgenden möchte ich darlegen warum ich ein generelles verbot für falsch klare regeln aber für notwendig halte zunächst ist unbestritten dass das smartphone im hörsaal die größte ablenkung ist studien belegen dass schon ein gerät auf dem tisch die konzentration verringert selbst wenn es ausgeschaltet ist eine psychologin hat es auf den punkt gebracht wer ständig aufs handy schaut ist nur körperlich anwesend dieses argument ist stichhaltig und befürworter eines verbots führen zu recht ins feld dass auch die kommilitonen gestört werden dennoch spricht vieles gegen ein verbot erstens sind studierende erwachsen ein verbot wäre eine form von bevormundung die der eigenverantwortung die ein studium verlangt nicht rechnung trägt zweitens nutzen viele das smartphone sinnvoll sie schlagen fachbegriffe nach fotografieren tafelbilder oder beantworten fragen in digitalen umfragen der lehrenden drittens verlagert ein verbot das problem nur wer sich im hörsaal nicht konzentrieren kann wird es in der bibliothek ebenfalls nicht können hinzu kommt dass ein verbot gerade diejenigen trifft die ihr gerät aus guten gründen brauchen etwa studierende mit kindern die erreichbar sein müssen oder studierende mit einer behinderung die auf spezielle apps angewiesen sind man könnte einwenden dass medienkompetenz zu langsam entsteht und ein verbot schneller wirkt dieser einwand ist nicht von der hand zu weisen er lässt allerdings außer acht dass ein verbot kaum zu kontrollieren ist und das vertrauen zwischen lehrenden und studierenden beschädigt aus meiner sicht ist daher ein mittelweg sinnvoll lehrende sollten zu beginn des semesters mit den studierenden regeln vereinbaren zum beispiel den flugmodus während der vorlesung und kurze pausen in denen das handy erlaubt ist wer sich nicht daran hält wird von den lehrenden direkt angesprochen außerdem sollten hochschulen kurse zur medienkompetenz anbieten zusammenfassend komme ich zu dem schluss dass nicht das smartphone das problem ist sondern der unreflektierte umgang damit ein verbot behandelt nur das symptom regeln und bildung setzen bei der ursache an": [
-215.84,
-364.47
+234.68,
+385.72
 ],
 "ki in der hausarbeit werkzeug oder abkürzung seit programme in sekunden ganze absätze formulieren können stehen die hochschulen vor einer neuen frage sollen studierende solche werkzeuge beim schreiben von hausarbeiten nutzen dürfen die meinungen gehen weit auseinander in diesem text vertrete ich den standpunkt dass ki erlaubt sein sollte allerdings nur transparent und mit klaren grenzen für eine erlaubnis spricht vor allem dass ein verbot an der realität vorbeigeht die meisten studierenden nutzen ki bereits und wer sie später im beruf einsetzen soll muss lernen kritisch damit umzugehen ein informatiker hat ki mit dem taschenrechner verglichen auch dieser hat das rechnen nicht abgeschafft sondern zeit für anspruchsvollere aufgaben geschaffen außerdem können programme beim gliedern bei der literatursuche oder bei der korrektur von grammatikfehlern helfen davon profitieren besonders studierende deren muttersprache nicht deutsch ist so kann eine studentin aus brasilien ihre gedanken zunächst selbst formulieren und sich anschließend zeigen lassen an welchen stellen ihre sätze unklar sind andererseits darf man die gefahren nicht außer acht lassen eine germanistin warnt dass man mit dem formulieren auch das denken abgibt dieser einwand ist ernst zu nehmen denn eine hausarbeit soll zeigen dass man sich selbstständig mit einem thema auseinandersetzen kann hinzu kommt dass ki programme quellen erfinden und fehler überzeugend klingen lassen wer sich blind darauf verlässt riskiert eine schlechte note oder sogar den vorwurf der täuschung studien deuten zudem darauf hin dass man sich inhalte schlechter merkt wenn man sie nicht selbst formuliert hat ich bin dennoch der ansicht dass ein verbot der falsche weg ist weil es kaum kontrolliert werden kann sinnvoller ist es die nutzung zu regulieren studierende sollten angeben wofür sie welches programm verwendet haben lehrende wiederum sollten aufgaben stellen die eigene beobachtungen interviews oder die auseinandersetzung mit aktuellen seminardiskussionen verlangen solche aufgaben kann keine maschine allein lösen denkbar wäre auch dass ein teil der note auf einem kurzen gespräch beruht in dem die studierenden ihre arbeit erläutern spätestens dort zeigt sich wer sich wirklich mit dem thema beschäftigt hat abschließend lässt sich sagen dass ki ein zweischneidiges schwert ist sie kann das lernen erleichtern es aber auch oberflächlich machen entscheidend ist daher nicht ob hochschulen ki erlauben sondern wie sie ihre studierenden darauf vorbereiten sie verantwortungsvoll zu nutzen": [
-364.82,
-517.82
+386.07,
+541.3
 ],
 "die these die gegenthese": [
-518.17,
-520.07
+541.65,
+543.25
 ],
 "das pro und contra argument": [
-520.42,
-522.0
+543.6,
+545.27
 ],
 "etw einwenden der einwand": [
-522.35,
-524.35
+545.62,
+547.47
 ],
 "nicht von der hand zu weisen sein": [
-524.7,
-526.33
+547.82,
+549.3
 ],
 "an der realität vorbeigehen": [
-526.68,
-528.43
+549.65,
+551.41
 ],
 "einen mittelweg finden": [
-528.78,
-530.16
+551.76,
+553.05
 ],
 "bei der ursache ansetzen": [
-530.51,
-531.93
+553.4,
+554.83
 ],
 "das symptom behandeln": [
-532.28,
-533.58
+555.18,
+556.42
 ],
 "hinzu kommt dass": [
-533.93,
-535.25
+556.77,
+558.05
 ],
 "abschließend lässt sich sagen dass": [
-535.6,
-537.68
+558.4,
+560.46
 ],
 "der vorwurf der täuschung": [
-538.03,
-539.47
+560.81,
+562.14
 ],
 "verantwortungsvoll": [
-539.82,
-540.9
+562.49,
+563.69
 ],
 "ein konto anlegen": [
-541.25,
-542.47
+564.04,
+565.29
 ],
 "mit daten geld verdienen": [
-542.82,
-544.27
+565.64,
+567.1
 ],
 "die fachschaft": [
-544.62,
-545.39
+567.45,
+568.35
 ],
 "auf etw stoßen": [
-545.74,
-546.82
+568.7,
+569.76
 ],
 "die studienberatung": [
-547.17,
-548.38
+570.11,
+571.12
 ],
 "die anwesenheitspflicht": [
-548.73,
-550.01
+571.47,
+572.95
 ],
 "einen clip drehen": [
-550.36,
-551.31
+573.3,
+574.32
 ],
 "spürbar sinken": [
-551.66,
-552.75
+574.67,
+575.79
 ],
 "die bildschirmzeit die schlafqualität": [
-553.1,
-555.41
+576.14,
+578.45
 ],
 "gefühlt umgangssprachlich": [
-555.76,
-557.54
+578.8,
+580.6
 ],
 "sich überschätzen sich zu hoch einschätzen": [
-557.89,
-560.19
+580.95,
+583.15
 ],
 "der unterschied ist fast verschwunden fast so gut wie": [
-560.54,
-563.87
+583.5,
+586.38
 ],
 "die stichprobe war klein nicht verallgemeinerbar": [
-564.22,
-566.93
+586.73,
+589.36
 ],
 "der befund ließ sich bestätigen es war kein fehler": [
-567.28,
-570.31
+589.71,
+592.56
 ],
 "der nachteil ist besonders groß deutlich schlechter": [
-570.66,
-573.86
+592.91,
+596.02
 ],
 "kaum zu bezahlen eigentlich sinnvoll": [
-574.21,
-576.86
+596.37,
+599.26
 ]
 }
 },
 "kaliplar": {
-"src": "audio/speech/kaliplar.mp3?v=dcf9d111",
+"src": "audio/speech/kaliplar.mp3?v=288f13c6",
 "hash": "4a35d01259",
 "cues": {
 "viele geräte landen im müll obwohl man sie reparieren könnte": [
 0.25,
-3.96
+3.98
 ],
 "der schaden war groß trotzdem hat sich der besuch gelohnt": [
-4.31,
-8.2
+4.33,
+8.05
 ],
 "die mieten steigen deshalb ziehen viele familien ins umland": [
-8.55,
-12.5
+8.4,
+12.28
 ],
 "da die nachfrage hoch ist steigen die preise": [
-12.85,
-16.08
+12.63,
+15.78
 ],
 "damit soll gewährleistet werden dass auch alte geräte repariert werden können": [
-16.43,
-21.04
+16.13,
+21.07
 ],
 "die wohnung war so teuer dass wir sie nicht nehmen konnten": [
-21.39,
-24.08
+21.42,
+24.14
 ],
 "man spart geld indem man geräte reparieren lässt": [
-24.43,
-27.32
+24.49,
+27.18
 ],
 "während die mieten steigen bleiben die löhne gleich": [
-27.67,
-30.08
+27.53,
+30.05
 ],
 "beraten werden sowohl mieter als auch wohnungssuchende": [
-30.43,
-33.34
+30.4,
+33.22
 ],
 "die wohnung ist weder hell noch ruhig": [
-33.69,
-35.47
+33.57,
+35.4
 ],
 "entweder wir finden bald etwas oder wir ziehen ins umland": [
-35.82,
-39.45
+35.75,
+39.26
 ],
 "die lage ist zwar gut aber die miete ist zu hoch": [
-39.8,
-42.63
+39.61,
+42.45
 ],
 "je mehr menschen mitmachen desto größer ist die wirkung": [
-42.98,
-46.34
+42.8,
+46.07
 ],
 "das konzept betrifft nicht nur großstädte sondern auch ländliche regionen": [
-46.69,
-51.21
+46.42,
+50.79
 ],
 "sofern genug wohnungen gebaut werden könnten die mieten sinken": [
-51.56,
-54.89
+51.14,
+54.42
 ],
 "der umzug fiel ihr leicht zumal sie in der stadt keine freunde hatte": [
-55.24,
-59.37
+54.77,
+58.81
 ],
 "viele kaufen ein neues gerät statt das alte zu reparieren": [
-59.72,
-63.48
+59.16,
+63.18
 ],
 "viele suchen während der prüfung nach lösungen ohne dass die aufsicht es bemerkt": [
-63.83,
-68.68
+63.53,
+68.07
 ],
 "zunächst wurde die prüfung wiederholt danach überarbeitete ein team die regeln": [
-69.03,
-73.89
+68.42,
+73.67
 ],
 "der verein wurde vor über hundert jahren gegründet": [
-74.24,
-77.23
+74.02,
+76.76
 ],
 "das haus ist im letzten jahr saniert worden": [
-77.58,
-79.85
+77.11,
+79.35
 ],
 "reparaturanleitungen müssen für alle zugänglich gemacht werden": [
-80.2,
-83.58
+79.7,
+83.17
 ],
 "viele probleme lassen sich leicht vermeiden": [
-83.93,
-86.59
+83.52,
+85.8
 ],
 "die unterlagen sind vollständig abzugeben": [
-86.94,
-89.42
+86.15,
+88.55
 ],
 "es wäre sinnvoll mehr sozialwohnungen zu bauen": [
-89.77,
-92.77
+88.9,
+92.01
 ],
 "der sprecher erklärte die stadt sei auf einem guten weg": [
-93.12,
-96.29
+92.36,
+95.59
 ],
 "er hat das radio in wenigen minuten aufgeschraubt": [
-96.64,
-99.4
+95.94,
+98.76
 ],
 "so ist aus einer kleinen idee eine echte bewegung geworden": [
-99.75,
-102.75
+99.11,
+102.01
 ],
 "wer darüber nachdenkt in eine großstadt zu ziehen sollte früh suchen": [
-103.1,
-107.21
+102.36,
+106.54
 ],
 "man kann sich darauf verlassen dass die helfer ehrlich sind": [
-107.56,
-110.85
+106.89,
+110.2
 ],
 "bei günstigen wohnungen kommt es oft zu einem ansturm": [
-111.2,
-114.27
+110.55,
+113.75
 ],
 "bei fragen kann man sich an den mieterverein wenden": [
-114.62,
-117.13
+114.1,
+116.61
 ],
 "wer sich dafür engagieren möchte kann im verein mitarbeiten": [
-117.48,
-120.92
+116.96,
+120.62
 ],
 "reparaturen tragen dazu bei müll zu vermeiden": [
-121.27,
-124.27
+120.97,
+124.15
 ],
 "hohe mieten führen zur verdrängung vieler familien": [
-124.62,
-127.34
+124.5,
+127.2
 ],
 "wer auf ein auto verzichtet spart viel geld": [
-127.69,
-130.68
+127.55,
+130.56
 ],
 "ob das konzept funktioniert hängt von der stadt ab": [
-131.03,
-133.94
+130.91,
+133.64
 ],
 "der schlafmangel wirkt sich auf die konzentration aus": [
-134.29,
-137.22
+133.99,
+136.97
 ],
 "in der hausarbeit setzen sie sich kritisch mit zwei studien auseinander": [
-137.57,
-141.48
+137.32,
+141.18
 ],
 "die genossenschaft kümmert sich um die reparaturen": [
-141.83,
-144.61
+141.53,
+144.27
 ],
 "sie bewirbt sich um eine wohnung bei einer genossenschaft": [
-144.96,
-147.91
+144.62,
+147.5
 ],
 "die studie beschäftigt sich mit dem wohnungsmarkt": [
-148.26,
-150.96
+147.85,
+150.6
 ],
 "viele bürger haben an der umfrage teilgenommen": [
-151.31,
-154.0
+150.95,
+153.61
 ],
 "der autor bezieht sich auf eine neue studie": [
-154.35,
-156.85
+153.96,
+156.43
 ],
 "an den langen arbeitsweg habe ich mich gewöhnt": [
-157.2,
-159.9
+156.78,
+159.5
 ],
 "ich erinnere mich gut an die erste besichtigung": [
-160.25,
-162.73
+159.85,
+162.34
 ],
 "immer mehr menschen interessieren sich für genossenschaften": [
-163.08,
-166.07
+162.69,
+165.71
 ],
 "ich freue mich auf die neue wohnung und über die hilfe meiner freunde": [
-166.42,
-169.81
+166.06,
+169.63
 ],
 "viele mieter beschweren sich über den lärm": [
-170.16,
-172.28
+169.98,
+172.46
 ],
 "viele träumen von einer wohnung mit balkon": [
-172.63,
-175.4
+172.81,
+175.59
 ],
 "experten warnen vor steigenden mieten": [
-175.75,
-178.08
+175.94,
+178.26
 ],
 "viele städte leiden unter wohnungsnot": [
-178.43,
-180.59
+178.61,
+181.15
 ],
 "bäume sorgen für schatten und kühlere luft": [
-180.94,
-183.72
+181.5,
+184.35
 ],
 "das problem besteht darin dass es zu wenige wohnungen gibt": [
-184.07,
-187.62
+184.7,
+188.26
 ],
 "experten weisen darauf hin dass die mieten weiter steigen": [
-187.97,
-191.34
+188.61,
+191.9
 ],
 "kritiker zweifeln an der wirkung der mietpreisbremse": [
-191.69,
-194.62
+192.25,
+195.23
 ],
 "hamburg gehört zu den teuersten städten deutschlands": [
-194.97,
-197.67
+195.58,
+198.34
 ],
 "sie möchten erreichen dass wir darüber nachdenken was wir kaufen": [
-198.02,
-201.71
+198.69,
+202.34
 ],
 "viele verlassen sich darauf dass freunde ihnen helfen": [
-202.06,
-205.43
+202.69,
+205.95
 ],
 "worüber hat sich der mieter beschwert": [
-205.78,
-207.72
+206.3,
+208.2
 ],
 "auf meine nachbarin kann ich mich verlassen auf sie ist immer verlass": [
-208.07,
-211.69
+208.55,
+212.17
 ],
 "mit einer vollständigen bewerbungsmappe hat man bessere chancen": [
-212.04,
-215.52
+212.52,
+215.99
 ],
 "wer keinen ruhigen arbeitsplatz hat kann einen raum in der bibliothek buchen": [
-215.87,
-220.23
+216.34,
+220.71
 ],
 "jedes gerettete smartphone bedeutet weniger müll": [
-220.58,
-223.41
+221.06,
+224.03
 ],
 "viele geräte lassen sich mit geringem aufwand reparieren": [
-223.76,
-227.56
+224.38,
+227.9
 ],
 "die steigenden mieten verdrängen viele alte mieter": [
-227.91,
-230.84
+228.25,
+230.89
 ],
 "der vermieter fragte nach der bescheinigung des alten vermieters": [
-231.19,
-234.6
+231.24,
+234.82
 ],
 "aufgrund einer neuen eu richtlinie müssen hersteller ersatzteile anbieten": [
-234.95,
-239.33
+235.17,
+239.42
 ],
 "innerhalb von zwei jahren wurden vier häuser saniert": [
-239.68,
-242.51
+239.77,
+242.65
 ],
 "einer studie zufolge gehen bewohner gemischter quartiere häufiger zu fuß": [
-242.86,
-247.04
+243.0,
+247.15
 ],
 "ohne einen makler ist die suche oft günstiger": [
-247.39,
-250.01
+247.5,
+250.03
 ],
 "viele ziehen in die stadt aber nicht alle können in der stadt bleiben": [
-250.36,
-253.9
+250.38,
+253.8
 ],
 "ehrenamtliche stellen ihre zeit kostenlos zur verfügung": [
-254.25,
-257.45
+254.15,
+257.6
 ],
 "nehmen sie beratungsangebote in anspruch": [
-257.8,
-260.36
+257.95,
+260.37
 ],
 "für eine günstige miete nehmen viele einen langen weg in kauf": [
-260.71,
-263.91
+260.72,
+263.94
 ],
 "eine wohnung am stadtrand kam für mich lange nicht in betracht": [
-264.26,
+264.29,
 267.76
 ],
 "nur mehr bezahlbarer wohnraum kann abhilfe schaffen": [
 268.11,
-271.07
+271.1
 ],
 "die anbindung spielt bei der wohnungssuche eine große rolle": [
-271.42,
-274.65
+271.45,
+274.53
 ],
 "viele üben kritik an der mietpreisbremse": [
-275.0,
-277.96
+274.88,
+277.74
 ],
 "die autorin bringt ihre enttäuschung deutlich zum ausdruck": [
-278.31,
-281.75
+278.09,
+281.51
 ],
 "pendeln kam für sie zunächst nicht infrage": [
-282.1,
-284.59
+281.86,
+284.27
 ],
 "die stadt hat maßnahmen gegen den leerstand ergriffen": [
-284.94,
-288.0
+284.62,
+287.72
 ],
 "nach vierzehn monaten traf sie eine entscheidung": [
-288.35,
-291.08
+288.07,
+290.81
 ],
 "man sollte auf die nachbarn rücksicht nehmen": [
-291.43,
-293.5
+291.16,
+293.23
 ],
 "in ihrem leserbrief sollten sie auf den artikel bezug nehmen": [
-293.85,
-297.03
+293.58,
+296.64
 ],
 "die neue richtlinie tritt im nächsten jahr in kraft": [
-297.38,
-300.14
+296.99,
+299.85
 ],
 "der einzelne hat wenig einfluss auf den wohnungsmarkt": [
-300.49,
-303.44
+300.2,
+303.18
 ],
 "die vorteile digitaler medien liegen auf der hand": [
-303.79,
-306.94
+303.53,
+306.58
 ],
 "der höhere preis fällt kaum ins gewicht": [
-307.29,
-310.01
+306.93,
+309.44
 ],
 "viele schulen können mit der digitalisierung kaum schritt halten": [
-310.36,
-313.82
+309.79,
+313.69
 ],
 "manche hersteller verbauen akkus die sich nicht austauschen lassen": [
-314.17,
-318.27
+314.04,
+317.73
 ],
 "hilfreich sind portale auf denen private vermieter wohnungen anbieten": [
-318.62,
-322.87
+318.08,
+322.43
 ],
 "die kollegin deren straße saniert wurde musste umziehen": [
-323.22,
-326.88
+322.78,
+326.58
 ],
 "das ist die genossenschaft bei der ich mitglied bin": [
-327.23,
-330.2
+326.93,
+329.73
 ],
 "das ist alles was ich mir leisten kann": [
-330.55,
-332.96
+330.08,
+332.45
 ],
 "ältere menschen sind auf kurze wege angewiesen": [
-333.31,
-335.92
+332.8,
+335.39
 ],
 "die miete ist abhängig von der lage": [
-336.27,
-338.26
+335.74,
+337.63
 ],
 "das interesse an genossenschaften wächst": [
-338.61,
-341.16
+337.98,
+340.55
 ],
 "viele mieter haben angst vor einer kündigung": [
-341.51,
-344.0
+340.9,
+343.09
 ],
 "der zuzug hat großen einfluss auf die mieten": [
-344.35,
-347.08
+343.44,
+346.29
 ],
 "der grund für ihren umzug war die hohe miete": [
-347.43,
-349.89
+346.64,
+349.11
 ],
 "die suche nach einer wohnung dauerte vierzehn monate": [
-350.24,
-353.19
+349.46,
+352.41
 ],
 "mit der neuen wohnung ist sie sehr zufrieden": [
-353.54,
-355.6
+352.76,
+354.83
 ],
 "die stadt ist für den bau neuer schulen verantwortlich": [
-355.95,
-358.92
+355.18,
+358.41
 ],
 "die studierenden wollen die kontrolle über ihre daten behalten": [
-359.27,
-362.67
+358.76,
+362.06
 ],
 "heutzutage suchen viele familien eine größere wohnung": [
-363.02,
-366.57
+362.41,
+365.89
 ],
 "es wird diskutiert ob die miete gesenkt werden soll": [
-366.92,
-370.01
+366.24,
+369.34
 ],
 "weil die miete zu hoch war bin ich umgezogen": [
-370.36,
-372.73
+369.69,
+372.21
+]
+}
+},
+"day9": {
+"src": "audio/day9/speech.mp3?v=5f96755c",
+"hash": "455edacdd4",
+"cues": {
+"die gliederung": [
+0.25,
+1.11
+],
+"kündigen sie am anfang kurz die gliederung ihrer präsentation an": [
+1.46,
+5.47
+],
+"etw veranschaulichen": [
+5.82,
+7.2
+],
+"ich möchte das an einem beispiel aus meinem studium veranschaulichen": [
+7.55,
+10.72
+],
+"etw hervorheben": [
+11.07,
+12.12
+],
+"besonders hervorheben möchte ich dass die studie nur erstsemester befragt hat": [
+12.47,
+16.87
+],
+"auf etw eingehen": [
+17.22,
+18.41
+],
+"zum schluss gehe ich noch kurz auf die risiken ein": [
+18.76,
+21.58
+],
+"jdm beipflichten": [
+21.93,
+23.19
+],
+"in diesem punkt kann ich ihnen nur beipflichten": [
+23.54,
+25.83
+],
+"etw entgegnen": [
+26.18,
+27.34
+],
+"auf diesen einwand würde ich entgegnen dass verbote kaum kontrolliert werden können": [
+27.69,
+32.32
+],
+"etw einwenden": [
+32.67,
+33.65
+],
+"man könnte einwenden dass studierende ohne handy besser zuhören": [
+34.0,
+38.02
+],
+"etw vorwegnehmen": [
+38.37,
+39.52
+],
+"um das ergebnis vorwegzunehmen ein verbot halte ich für falsch": [
+39.87,
+44.17
+],
+"der konsens": [
+44.52,
+45.3
+],
+"in der forschung besteht kein konsens darüber ob bildschirmzeit schadet": [
+45.65,
+50.03
+],
+"kontrovers": [
+50.38,
+51.24
+],
+"das thema ki im studium wird zurzeit sehr kontrovers diskutiert": [
+51.59,
+55.79
+],
+"nachvollziehbar": [
+56.14,
+57.21
+],
+"ihr argument ist nachvollziehbar aber ich sehe das etwas anders": [
+57.56,
+61.36
+],
+"pauschal": [
+61.71,
+62.4
+],
+"man kann nicht pauschal sagen dass soziale medien schaden": [
+62.75,
+65.96
+],
+"differenziert": [
+66.31,
+67.17
+],
+"eine gute präsentation betrachtet das thema differenziert": [
+67.52,
+71.5
+],
+"die vernetzung": [
+71.85,
+72.59
+],
+"für viele erstsemester ist die digitale vernetzung der wichtigste vorteil": [
+72.94,
+77.68
+],
+"die reizüberflutung": [
+78.03,
+79.24
+],
+"ständige benachrichtigungen führen bei vielen zu einer reizüberflutung": [
+79.59,
+83.44
+],
+"die informationsflut": [
+83.79,
+85.21
+],
+"angesichts der informationsflut im netz ist medienkompetenz wichtiger denn je": [
+85.56,
+90.03
+],
+"die schnelllebigkeit": [
+90.38,
+91.45
+],
+"die schnelllebigkeit der technik macht es schwer langfristig zu planen": [
+91.8,
+95.97
+],
+"der denkanstoß": [
+96.32,
+97.48
+],
+"das zitat ist eher ein denkanstoß als eine fertige antwort": [
+97.83,
+101.76
+],
+"zu etw stellung nehmen": [
+102.11,
+103.34
+],
+"in teil 2 nehmen sie zu einem zitat stellung": [
+103.69,
+106.41
+],
+"ein zitat deuten": [
+106.76,
+107.9
+],
+"man kann das zitat auf zwei arten deuten": [
+108.25,
+110.61
+],
+"seit dem wintersemester stellt die bibliothek unserer hochschule rund 40 000 e books kostenlos zur viele studierende nutzen das angebot der zugang anfangs nur über ein kompliziertes passwortsystem möglich war die meisten sind dem neuen service sehr zufrieden zu beginn ließen sich allerdings manche bücher nicht öffnen zunächst informierte die bibliothek alle studierenden per e mail über das problem prüfte ein team die software und behob die fehler inzwischen jede woche neue titel ergänzt und alle dateien sind von der it abteilung auf viren geprüft die bibliotheksleitung zieht eine positive bilanz die zahl der zugriffe stark gestiegen ist der studierendenrat fordert jedoch dass die hochschule die kontrolle die nutzungsdaten behält er denkt dabei vor allem an studierende der schutz ihrer daten besonders wichtig ist": [
+110.96,
+163.26
+],
+"in meiner präsentation geht es um das thema": [
+163.61,
+166.23
+],
+"zunächst gehe ich auf ein anschließend und zum schluss": [
+166.58,
+170.46
+],
+"das möchte ich an einem beispiel veranschaulichen": [
+170.81,
+173.08
+],
+"besonders hervorheben möchte ich dass": [
+173.43,
+175.55
+],
+"auf der anderen seite darf man nicht außer acht lassen dass": [
+175.9,
+178.89
+],
+"ich persönlich bin der ansicht dass weil": [
+179.24,
+182.05
+],
+"damit komme ich zum schluss": [
+182.4,
+183.99
+],
+"ich verstehe das zitat so dass": [
+184.34,
+186.32
+],
+"dem kann ich nur teilweise zustimmen denn": [
+186.67,
+189.3
+],
+"da muss ich widersprechen": [
+189.65,
+190.8
+],
+"ihr argument ist nachvollziehbar aber": [
+191.15,
+193.71
+],
+"wie sehen sie das": [
+194.06,
+194.97
+],
+"ich möchte meinen vortrag in drei teile gliedern": [
+195.32,
+197.81
+],
+"damit komme ich zum nächsten punkt": [
+198.16,
+199.81
+],
+"wie bereits erwähnt": [
+200.16,
+201.21
+],
+"zusammenfassend möchte ich sagen dass": [
+201.56,
+203.56
+],
+"ihre präsentation hat gezeigt dass": [
+203.91,
+206.3
+],
+"besonders interessant fand ich": [
+206.65,
+208.19
+],
+"darf ich noch eine frage stellen mich würde interessieren ob": [
+208.54,
+211.77
+],
+"da bin ich ganz ihrer meinung": [
+212.12,
+213.52
+],
+"das sehe ich etwas anders": [
+213.87,
+215.48
+],
+"einerseits andererseits": [
+215.83,
+217.7
+],
+"könnten sie das genauer erklären": [
+218.05,
+219.94
+],
+"lassen sie mich kurz ausreden": [
+220.29,
+221.79
+],
+"die aufklärung": [
+222.14,
+223.14
+],
+"der verstand": [
+223.49,
+224.21
+],
+"sich einer sache bedienen genitiv": [
+224.56,
+226.89
+],
+"selbstständig denken": [
+227.24,
+228.68
+],
+"die mündigkeit mündig": [
+229.03,
+230.34
+],
+"sich auf andere verlassen": [
+230.69,
+232.13
+],
+"etw kritisch hinterfragen": [
+232.48,
+234.14
+],
+"die bequemlichkeit": [
+234.49,
+235.52
 ]
 }
 }
