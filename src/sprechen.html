@@ -431,7 +431,7 @@ async function startListening2() {
   if (actx && actx.state !== 'running') { try { await Promise.race([actx.resume(), new Promise(r => setTimeout(r, 600))]); } catch (e) {} }
   try { if (actx && actx.state === 'running') { const n = actx.createMediaStreamSource(stream); an = actx.createAnalyser(); an.fftSize = 1024; n.connect(an); } } catch (e) { an = null; }
   const first = S.task.kind === 'present' && !S.turns.some(t => t.role === 'me');
-  const pause = first ? 4500 : 1500, maxMs = first ? 330000 : 120000;
+  const pause = first ? 7000 : 3500, maxMs = first ? 330000 : 120000;
   if (!an || !set.hands) note('Bitince mikrofona tekrar dokun.');
   else if (first) note('Sunumunu yap. Uzun bir duraklamada ya da dokununca biter.');
   const buf = new Float32Array(1024); let floor = 0.01, spoke = false, last = Date.now();
@@ -532,7 +532,7 @@ function system() {
   const corr = S.mode === 'train'
     ? 'Training: Prüfe zuerst meine letzte Äußerung. Für jeden Satz mit einem echten Grammatik-, Wortstellungs- oder Wortfehler schreibst du eine Zeile „K: <korrigierte Fassung des ganzen Satzes>“, höchstens zwei Zeilen, ohne Erklärung. Meine Äußerungen kommen aus einer Spracherkennung: Ignoriere Zeichensetzung, Groß- und Kleinschreibung und offensichtliche Erkennungsfehler. Achte besonders auf: Verb am Ende in dass- und weil-Sätzen, Verb an Position 2, Verben mit Präpositionen (nachdenken über, sich verlassen auf, es kommt zu), Adjektivendungen.'
     : 'Prüfungsmodus: Korrigiere nichts und schreib keine K-Zeilen.';
-  return `${role}\n\nDu sprichst mit mir über eine Sprachausgabe. Sprich natürliches, gesprochenes Deutsch auf C1-Niveau. Antworte kurz: zwei bis vier Sätze, höchstens 60 Wörter. Keine Listen, kein Markdown, keine Emojis, keine Klammern.\n${corr}\n\nAntworte immer genau in diesem Format:\n${S.mode === 'train' ? 'K: … (nur wenn nötig)\n' : ''}A: <deine Antwort>\nWenn das Gespräch laut Aufgabe zu Ende ist, schreib in eine letzte, eigene Zeile: [ENDE]`;
+  return `${role}\n\nIch stottere manchmal, mache lange Pausen und spreche eher langsam. Warte geduldig, unterbrich mich nicht, beende meine Sätze nicht für mich und korrigiere keine Wiederholungen von Silben oder Wörtern (z. B. „ich, ich, ich“): Das sind keine Sprachfehler.\n\nDu sprichst mit mir über eine Sprachausgabe. Sprich natürliches, gesprochenes Deutsch auf C1-Niveau. Antworte kurz: zwei bis vier Sätze, höchstens 60 Wörter. Keine Listen, kein Markdown, keine Emojis, keine Klammern.\n${corr}\n\nAntworte immer genau in diesem Format:\n${S.mode === 'train' ? 'K: … (nur wenn nötig)\n' : ''}A: <deine Antwort>\nWenn das Gespräch laut Aufgabe zu Ende ist, schreib in eine letzte, eigene Zeile: [ENDE]`;
 }
 function buildMessages(extra) {
   const m = [];
@@ -648,7 +648,7 @@ async function finish() {
   if (!m.turns) { note('Değerlendirme için önce en az bir kez konuş.'); return; }
   clearInterval(clockT); phase('think'); note('Değerlendirme hazırlanıyor…');
   const transcript = S.turns.map(t => (t.role === 'p' ? 'PARTNER: ' : 'ICH: ') + t.text).join('\n');
-  const prompt = `Bewerte meine Leistung in dieser Übung zur mündlichen Prüfung telc Deutsch C1 Hochschule (${S.task.teil}: ${S.task.title}). Meine Beiträge stammen aus einer Spracherkennung: Zeichensetzung kann fehlen, Aussprache ist nicht bewertbar.
+  const prompt = `Bewerte meine Leistung in dieser Übung zur mündlichen Prüfung telc Deutsch C1 Hochschule (${S.task.teil}: ${S.task.title}). Meine Beiträge stammen aus einer Spracherkennung: Zeichensetzung kann fehlen, Aussprache ist nicht bewertbar. Ich stottere manchmal: Wiederholungen von Silben oder Wörtern und Pausen zählen nicht als Fehler. Bewerte Flüssigkeit danach, ob ich meine Gedanken zusammenhängend und mit Redemitteln ausdrücke, nicht nach dem Stottern.
 Transkript:
 ${transcript}
 Messwerte: ${m.words} Wörter, ${m.ttr}% verschiedene Wörter, ${m.fill} Füllwörter, Konnektoren: ${m.conn.join(', ') || 'keine'}${m.wpm ? ', ' + m.wpm + ' Wörter pro Minute' : ''}.

@@ -315,7 +315,7 @@ function brief() {
   const corr = S.mode === 'train'
     ? 'Korrigiere zuerst meine LETZTE Äußerung: nenne nur Sätze, die Fehler enthalten, jeweils mit originalem und korrigiertem Satz, ohne jede Erklärung. Die Äußerung kommt aus der Spracherkennung: ignoriere fehlende Satzzeichen und Großschreibung. Ist alles korrekt, ist "korrektur" [].'
     : 'Korrigiere nichts (Prüfungsmodus): "korrektur" ist immer [].';
-  return `${role}\nRegeln: Sprich natürliches gesprochenes Deutsch auf C1-Niveau. Antworte kurz: 2 bis 4 Sätze, höchstens 70 Wörter. Keine Listen, kein Markdown, keine Emojis. ${corr}\nGib NUR JSON zurück: {"korrektur":[{"original":"...","korrigiert":"..."}],"antwort":"...","ende":false}`;
+  return `${role}\nIch stottere manchmal, mache lange Pausen und spreche eher langsam. Warte geduldig, unterbrich mich nicht, beende meine Sätze nicht für mich und korrigiere keine Wiederholungen von Silben oder Wörtern (z. B. „ich, ich, ich“): Das sind keine Sprachfehler.\nRegeln: Sprich natürliches gesprochenes Deutsch auf C1-Niveau. Antworte kurz: 2 bis 4 Sätze, höchstens 70 Wörter. Keine Listen, kein Markdown, keine Emojis. ${corr}\nGib NUR JSON zurück: {"korrektur":[{"original":"...","korrigiert":"..."}],"antwort":"...","ende":false}`;
 }
 function messages(extra) {
   const m = [{ role: 'user', content: brief() }];
@@ -434,7 +434,7 @@ function appPrompt() {
   if (t.kind === 'role') { role = `Rollenspiel aus dem Alltag in Deutschland: Du bist ${t.who}. Ich bin ${t.me}. ${t.goal} Bleib in deiner Rolle und sprich so natürlich wie im echten Leben.`; start = 'beginne das Gespräch in deiner Rolle.'; }
   if (t.kind === 'chat') { role = 'Wir führen ein lockeres Gespräch über meinen Tag, meine Arbeit, meine Freizeit und meine Pläne. Stell mir interessierte Fragen.'; start = 'begrüß mich und stell mir die erste Frage.'; }
   const corr = train ? 'Wenn ich Fehler mache, sag zuerst nur die korrigierte Fassung meines Satzes, ohne Erklärung, und antworte dann.' : 'Korrigiere mich während des Gesprächs nicht, wie in der echten Prüfung.';
-  return `Du bist mein Gesprächspartner für die mündliche Prüfung telc Deutsch C1 Hochschule (${t.teil}). Wir sprechen nur Deutsch. ${role}\n\nRegeln: Sprich natürliches, eher schnelles Deutsch auf C1-Niveau. Antworte kurz, in 2 bis 4 Sätzen, und beende deine Beiträge meist mit einer Frage oder einem Gegenargument. ${corr}\n\nWenn ich „Bewertung, bitte“ sage, bewerte mich nach den telc-C1-Kriterien Aufgabenbewältigung, Interaktion und Flüssigkeit, Korrektheit sowie Wortschatz und Ausdruck (je 0 bis 5 Punkte), nenne die korrigierten Fassungen meiner fehlerhaften Sätze und vier passende Redemittel. Die Kommentare zur Bewertung bitte auf Türkisch.\n\nWenn du bereit bist, ${start}`;
+  return `Du bist mein Gesprächspartner für die mündliche Prüfung telc Deutsch C1 Hochschule (${t.teil}). Wir sprechen nur Deutsch. ${role}\n\nIch stottere manchmal, mache lange Pausen und spreche eher langsam. Warte geduldig, unterbrich mich nicht, beende meine Sätze nicht für mich und korrigiere keine Wiederholungen von Silben oder Wörtern (z. B. „ich, ich, ich“): Das sind keine Sprachfehler.\n\nRegeln: Sprich natürliches, eher schnelles Deutsch auf C1-Niveau. Antworte kurz, in 2 bis 4 Sätzen, und beende deine Beiträge meist mit einer Frage oder einem Gegenargument. ${corr}\n\nWenn ich „Bewertung, bitte“ sage, bewerte mich nach den telc-C1-Kriterien Aufgabenbewältigung, Interaktion und Flüssigkeit, Korrektheit sowie Wortschatz und Ausdruck (je 0 bis 5 Punkte), nenne die korrigierten Fassungen meiner fehlerhaften Sätze und vier passende Redemittel. Die Kommentare zur Bewertung bitte auf Türkisch.\n\nWenn du bereit bist, ${start}`;
 }
 $('#appCopy').addEventListener('click', async () => {
   const txt = appPrompt(), ta = $('#appText'); ta.value = txt; ta.hidden = false;
@@ -463,7 +463,7 @@ async function finish() {
   stopSpeak(); clearInterval(clockT); clearTimeout(autoT);
   setBusy(true, 'Değerlendirme hazırlanıyor…');
   const transcript = S.turns.map(t => (t.role === 'p' ? 'PARTNER: ' : 'ICH: ') + t.text).join('\n');
-  const input = `Bewerte meine Leistung in dieser Übung zur mündlichen Prüfung telc Deutsch C1 Hochschule (${S.task.teil}: ${S.task.title}). Meine Beiträge stammen aus der Spracherkennung: Zeichensetzung kann fehlen, Aussprache ist nicht bewertbar.
+  const input = `Bewerte meine Leistung in dieser Übung zur mündlichen Prüfung telc Deutsch C1 Hochschule (${S.task.teil}: ${S.task.title}). Meine Beiträge stammen aus der Spracherkennung: Zeichensetzung kann fehlen, Aussprache ist nicht bewertbar. Ich stottere manchmal: Wiederholungen von Silben oder Wörtern und Pausen zählen nicht als Fehler. Bewerte Flüssigkeit danach, ob ich meine Gedanken zusammenhängend und mit Redemitteln ausdrücke, nicht nach dem Stottern.
 Transkript:
 ${transcript}
 Messwerte: ${m.words} Wörter, ${m.ttr}% verschiedene Wörter, ${m.fill} Füllwörter, Konnektoren: ${m.conn.join(', ') || 'keine'}${m.wpm ? ', ' + m.wpm + ' Wörter pro Minute' : ''}.

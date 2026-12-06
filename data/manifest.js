@@ -1,5 +1,5 @@
 window.MANIFEST = {
- "current": "day9",
+ "current": "day10",
  "planV": "s6",
  "updated": "2026-11-29",
  "days": [
@@ -2389,8 +2389,278 @@ window.MANIFEST = {
      "pic": "img/e/1f4dc.webp"
     }
    ]
+  },
+  {
+   "id": "day10",
+   "no": 10,
+   "week": 2,
+   "date": "07.12.2026",
+   "title": "Boss: Sprachbausteine und Hörverstehen 1",
+   "short": "Boss",
+   "focus": "Sprachbausteine · Hörverstehen 1 · Fehler-Comeback",
+   "file": "data/day10.js",
+   "v": "2",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Fachzeitschrift",
+     "info": "Nomen · die, -en · in einer Fachzeitschrift veröffentlichen",
+     "en": "academic journal",
+     "tr": "bilimsel dergi, akademik dergi",
+     "ex": "Die Studie ist in einer angesehenen Fachzeitschrift erschienen.",
+     "exEn": "The study appeared in a respected academic journal.",
+     "exTr": "Çalışma saygın bir bilimsel dergide yayımlandı.",
+     "pic": "img/e/1f4da.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. begutachten",
+     "info": "Verb · begutachtete, hat begutachtet · das Gutachten",
+     "en": "to review, to assess (peer review)",
+     "tr": "hakem olarak değerlendirmek, incelemek",
+     "ex": "Bevor ein Artikel erscheint, wird er von zwei unabhängigen Fachleuten begutachtet.",
+     "exEn": "Before an article appears, it is reviewed by two independent experts.",
+     "exTr": "Bir makale yayımlanmadan önce iki bağımsız uzman tarafından değerlendirilir.",
+     "pic": "img/e/1f50d.webp",
+     "q": [
+      "wtest_w01"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Quellenangabe",
+     "info": "Nomen · die, -n · die Quelle + die Angabe",
+     "en": "source reference, citation",
+     "tr": "kaynak gösterme, kaynakça bilgisi",
+     "ex": "Ein Text ohne Quellenangaben ist für eine Hausarbeit nicht zu gebrauchen.",
+     "exEn": "A text without source references is no use for a term paper.",
+     "exTr": "Kaynak gösterilmeyen bir metin ödev için kullanılamaz.",
+     "pic": "img/e/1f4d1.webp",
+     "q": [
+      "wtest_w03"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "seriös",
+     "info": "Adjektiv · ↔ unseriös",
+     "en": "reputable, serious",
+     "tr": "ciddi, güvenilir (kurum, kaynak)",
+     "ex": "Für Ihre Recherche sollten Sie nur seriöse Quellen verwenden.",
+     "exEn": "For your research you should only use reputable sources.",
+     "exTr": "Araştırman için yalnızca güvenilir kaynaklar kullanmalısın."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "reißerisch",
+     "info": "Adjektiv · ≈ übertrieben, sensationell",
+     "en": "sensationalist",
+     "tr": "abartılı, sansasyonel",
+     "ex": "Die Schlagzeile war reißerisch, die Studie selbst sehr vorsichtig formuliert.",
+     "exEn": "The headline was sensationalist; the study itself was worded very cautiously.",
+     "exTr": "Manşet abartılıydı, çalışmanın kendisi ise çok temkinli yazılmıştı.",
+     "pic": "img/e/1f4e2.webp",
+     "q": [
+      "wtest_w02"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Schlagzeile",
+     "info": "Nomen · die, -n · Schlagzeilen machen",
+     "en": "headline",
+     "tr": "manşet, başlık",
+     "ex": "Viele Leute lesen nur die Schlagzeile und nicht den ganzen Artikel.",
+     "exEn": "Many people read only the headline and not the whole article.",
+     "exTr": "Birçok kişi yalnızca manşeti okuyor, makalenin tamamını değil.",
+     "pic": "img/e/1f4f0.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "vertrauenswürdig",
+     "info": "Adjektiv · das Vertrauen + würdig",
+     "en": "trustworthy",
+     "tr": "güvenilir, güvenilmeye değer",
+     "ex": "Woran erkennt man, ob eine Internetseite vertrauenswürdig ist?",
+     "exEn": "How can you tell whether a website is trustworthy?",
+     "exTr": "Bir internet sitesinin güvenilir olup olmadığı nasıl anlaşılır?",
+     "pic": "img/e/1f91d.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Halbwahrheit",
+     "info": "Nomen · die, -en",
+     "en": "half-truth",
+     "tr": "yarım gerçek, eksik doğru",
+     "ex": "Gefährlich sind nicht nur Lügen, sondern auch Halbwahrheiten.",
+     "exEn": "Not only lies are dangerous, but also half-truths.",
+     "exTr": "Tehlikeli olan yalnızca yalanlar değil, yarım gerçekler de."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. aufbereiten",
+     "info": "Verb · bereitete auf, hat aufbereitet · Informationen aufbereiten",
+     "en": "to prepare, to present (information)",
+     "tr": "(bilgiyi) anlaşılır hâle getirmek, düzenlemek",
+     "ex": "Die Ergebnisse wurden für ein breites Publikum verständlich aufbereitet.",
+     "exEn": "The results were prepared in an understandable way for a broad audience.",
+     "exTr": "Sonuçlar geniş bir kitle için anlaşılır biçimde düzenlendi.",
+     "pic": "img/e/1f4ca.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "anschaulich",
+     "info": "Adjektiv · etw. anschaulich erklären · veranschaulichen",
+     "en": "vivid, clear",
+     "tr": "açık ve somut, gözde canlanır biçimde",
+     "ex": "Die Dozentin erklärt komplizierte Modelle sehr anschaulich.",
+     "exEn": "The lecturer explains complicated models very vividly.",
+     "exTr": "Öğretim üyesi karmaşık modelleri çok somut biçimde açıklıyor.",
+     "pic": "img/e/1f5bc-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Verständlichkeit",
+     "info": "Nomen · die, nur Singular · verständlich",
+     "en": "comprehensibility",
+     "tr": "anlaşılırlık",
+     "ex": "Bei Vorträgen für Laien kommt es vor allem auf die Verständlichkeit an.",
+     "exEn": "In talks for lay people, comprehensibility is what matters most.",
+     "exTr": "Meslekten olmayanlara yapılan sunumlarda asıl önemli olan anlaşılırlık.",
+     "pic": "img/e/1f4a1.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Fachchinesisch",
+     "info": "Nomen · das, nur Singular · umgangssprachlich",
+     "en": "jargon, technical gobbledygook",
+     "tr": "anlaşılmaz uzman dili, jargon",
+     "ex": "Ohne Fachchinesisch wäre der Vortrag viel leichter zu verstehen gewesen.",
+     "exEn": "Without the jargon the talk would have been much easier to understand.",
+     "exTr": "Jargon olmasaydı konuşmayı anlamak çok daha kolay olurdu."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Fachbegriff",
+     "info": "Nomen · der, -e",
+     "en": "technical term",
+     "tr": "terim, uzmanlık terimi",
+     "ex": "Erklären Sie jeden Fachbegriff, wenn Sie ihn zum ersten Mal verwenden.",
+     "exEn": "Explain each technical term when you use it for the first time.",
+     "exTr": "Her terimi ilk kez kullandığında açıkla.",
+     "pic": "img/e/1f4d6.webp",
+     "q": [
+      "wtest_w04"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Vorwissen",
+     "info": "Nomen · das, nur Singular",
+     "en": "prior knowledge",
+     "tr": "ön bilgi",
+     "ex": "Teilnehmende mit wenig Vorwissen lernten am meisten.",
+     "exEn": "Participants with little prior knowledge learned the most.",
+     "exTr": "Ön bilgisi az olan katılımcılar en çok şeyi öğrendi.",
+     "pic": "img/e/1f9e0.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "abschweifen",
+     "info": "Verb · schweifte ab, ist abgeschweift · vom Thema abschweifen",
+     "en": "to digress",
+     "tr": "konudan sapmak",
+     "ex": "In der Präsentation sollten Sie nicht vom Thema abschweifen.",
+     "exEn": "In the presentation you should not digress from the topic.",
+     "exTr": "Sunumda konudan sapmamalısın.",
+     "pic": "img/e/1f4ad.webp",
+     "q": [
+      "wtest_w05"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. zugänglich machen",
+     "info": "Ausdruck · jdm. etw. zugänglich machen · zugänglich = erreichbar",
+     "en": "to make sth. accessible",
+     "tr": "bir şeyi erişilebilir kılmak",
+     "ex": "Viele Hochschulen machen ihre Forschung kostenlos im Internet zugänglich.",
+     "exEn": "Many universities make their research accessible on the internet free of charge.",
+     "exTr": "Birçok üniversite araştırmalarını internette ücretsiz erişilebilir kılıyor.",
+     "pic": "img/e/1f513.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. kritisch einordnen",
+     "info": "Ausdruck · einordnen = in einen Zusammenhang stellen",
+     "en": "to put sth. into context critically",
+     "tr": "bir şeyi eleştirel olarak bağlamına oturtmak",
+     "ex": "Journalisten sollten neue Studien kritisch einordnen und nicht nur abschreiben.",
+     "exEn": "Journalists should put new studies into context critically and not just copy them.",
+     "exTr": "Gazeteciler yeni çalışmaları yalnızca kopyalamamalı, eleştirel olarak bağlamına oturtmalı.",
+     "pic": "img/e/1f9ed.webp",
+     "q": [
+      "wtest_w07"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "auf etw. stoßen",
+     "info": "Ausdruck · stieß, ist gestoßen · + Akkusativ · ≈ zufällig finden",
+     "en": "to come across sth.",
+     "tr": "bir şeye rastlamak",
+     "ex": "Bei meiner Recherche bin ich auf eine interessante Studie gestoßen.",
+     "exEn": "During my research I came across an interesting study.",
+     "exTr": "Araştırmam sırasında ilginç bir çalışmaya rastladım.",
+     "q": [
+      "wtest_w06"
+     ]
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "sich (D) eine Meinung bilden",
+     "info": "Ausdruck · bildete sich, hat sich … gebildet",
+     "en": "to form an opinion",
+     "tr": "bir görüş oluşturmak, fikir edinmek",
+     "ex": "Lesen Sie beide Artikel, bevor Sie sich eine Meinung bilden.",
+     "exEn": "Read both articles before you form an opinion.",
+     "exTr": "Bir görüş oluşturmadan önce iki makaleyi de oku.",
+     "pic": "img/e/1f4ac.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Wissenschaftskommunikation",
+     "info": "Nomen · die, nur Singular",
+     "en": "science communication",
+     "tr": "bilim iletişimi",
+     "ex": "Podcasts spielen in der Wissenschaftskommunikation eine immer größere Rolle.",
+     "exEn": "Podcasts play an increasingly important role in science communication.",
+     "exTr": "Podcast’ler bilim iletişiminde giderek daha büyük bir rol oynuyor.",
+     "pic": "img/e/1f399-fe0f.webp"
+    }
+   ]
   }
  ],
- "kalipV": "k6",
+ "kalipV": "k7",
  "speechV": "f84debef"
 };

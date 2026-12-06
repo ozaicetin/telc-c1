@@ -364,6 +364,14 @@ LINKS = {
         'comeback_cb_5': 'vf-werden', 'comeback_cb_6': 'vf-passiv-perf', 'comeback_cb_7': 'kon-weil', 'comeback_cb_8': 'nap-kontrolle',
         'comeback_cb_9': 'rel-denen', 'korrektur_k1': 'ws-v2', 'korrektur_k3': 'vf-passiv-modal', 'korrektur_k4': 'ws-v2',
     },
+    'day10': {
+        'comeback_cb_1': 'nvv-verfuegung', 'comeback_cb_2': 'kon-obwohl', 'comeback_cb_3': 'vf-passiv-praet', 'comeback_cb_4': 'vf-werden',
+        'comeback_cb_5': 'vf-passiv-perf', 'comeback_cb_6': 'kon-weil', 'comeback_cb_7': 'nap-kontrolle', 'comeback_cb_8': 'nvv-verfuegung',
+        'comeback_k1': 'ws-v2', 'comeback_k2': 'ws-v2',
+        'sprachbausteine_sb_1': 'rel-denen', 'sprachbausteine_sb_2': 'kon-obwohl', 'sprachbausteine_sb_4': 'vf-passiv-praet', 'sprachbausteine_sb_6': 'vp-beschaeftigen',
+        'sprachbausteine_sb_9': 'vp-verlassen', 'sprachbausteine_sb_13': 'vp-kommen-zu', 'sprachbausteine_sb_16': 'nvv-verfuegung', 'sprachbausteine_sb_17': 'rel-nom-akk',
+        'sprachbausteine_sb_18': 'kon-je', 'sprachbausteine_sb_19': 'kon-je', 'sprachbausteine_sb_20': 'ws-ns', 'sprachbausteine_sb_21': 'vf-k2', 'sprachbausteine_sb_22': 'nvv-rolle',
+    },
 }
 for d, m in LINKS.items():
     for item, pid in m.items(): assert pid in ids, (d, item, pid)
