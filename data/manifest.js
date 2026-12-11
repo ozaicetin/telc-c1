@@ -1,5 +1,5 @@
 window.MANIFEST = {
- "current": "day10",
+ "current": "day14",
  "planV": "s7",
  "updated": "2026-11-29",
  "days": [
@@ -2394,12 +2394,12 @@ window.MANIFEST = {
    "id": "day10",
    "no": 10,
    "week": 2,
-   "date": "07.12.2026",
-   "title": "Boss: Sprachbausteine und Hörverstehen 1",
-   "short": "Boss",
-   "focus": "Sprachbausteine · Hörverstehen 1 · Fehler-Comeback",
+   "date": "11.12.2026",
+   "title": "Leseverstehen 2, Sprachbausteine und Hörverstehen 1: Wissenschaft in den Medien",
+   "short": "Lesen 2 + SB + Hören 1",
+   "focus": "Leseverstehen 2 · Sprachbausteine · Hörverstehen 1",
    "file": "data/day10.js",
-   "v": "2",
+   "v": "5",
    "words": [
     {
      "dom": "G",
@@ -2423,10 +2423,7 @@ window.MANIFEST = {
      "ex": "Bevor ein Artikel erscheint, wird er von zwei unabhängigen Fachleuten begutachtet.",
      "exEn": "Before an article appears, it is reviewed by two independent experts.",
      "exTr": "Bir makale yayımlanmadan önce iki bağımsız uzman tarafından değerlendirilir.",
-     "pic": "img/e/1f50d.webp",
-     "q": [
-      "wtest_w01"
-     ]
+     "pic": "img/e/1f50d.webp"
     },
     {
      "dom": "G",
@@ -2438,10 +2435,7 @@ window.MANIFEST = {
      "ex": "Ein Text ohne Quellenangaben ist für eine Hausarbeit nicht zu gebrauchen.",
      "exEn": "A text without source references is no use for a term paper.",
      "exTr": "Kaynak gösterilmeyen bir metin ödev için kullanılamaz.",
-     "pic": "img/e/1f4d1.webp",
-     "q": [
-      "wtest_w03"
-     ]
+     "pic": "img/e/1f4d1.webp"
     },
     {
      "dom": "G",
@@ -2464,10 +2458,7 @@ window.MANIFEST = {
      "ex": "Die Schlagzeile war reißerisch, die Studie selbst sehr vorsichtig formuliert.",
      "exEn": "The headline was sensationalist; the study itself was worded very cautiously.",
      "exTr": "Manşet abartılıydı, çalışmanın kendisi ise çok temkinli yazılmıştı.",
-     "pic": "img/e/1f4e2.webp",
-     "q": [
-      "wtest_w02"
-     ]
+     "pic": "img/e/1f4e2.webp"
     },
     {
      "dom": "G",
@@ -2561,10 +2552,7 @@ window.MANIFEST = {
      "ex": "Erklären Sie jeden Fachbegriff, wenn Sie ihn zum ersten Mal verwenden.",
      "exEn": "Explain each technical term when you use it for the first time.",
      "exTr": "Her terimi ilk kez kullandığında açıkla.",
-     "pic": "img/e/1f4d6.webp",
-     "q": [
-      "wtest_w04"
-     ]
+     "pic": "img/e/1f4d6.webp"
     },
     {
      "dom": "G",
@@ -2588,10 +2576,7 @@ window.MANIFEST = {
      "ex": "In der Präsentation sollten Sie nicht vom Thema abschweifen.",
      "exEn": "In the presentation you should not digress from the topic.",
      "exTr": "Sunumda konudan sapmamalısın.",
-     "pic": "img/e/1f4ad.webp",
-     "q": [
-      "wtest_w05"
-     ]
+     "pic": "img/e/1f4ad.webp"
     },
     {
      "dom": "G",
@@ -2615,10 +2600,7 @@ window.MANIFEST = {
      "ex": "Journalisten sollten neue Studien kritisch einordnen und nicht nur abschreiben.",
      "exEn": "Journalists should put new studies into context critically and not just copy them.",
      "exTr": "Gazeteciler yeni çalışmaları yalnızca kopyalamamalı, eleştirel olarak bağlamına oturtmalı.",
-     "pic": "img/e/1f9ed.webp",
-     "q": [
-      "wtest_w07"
-     ]
+     "pic": "img/e/1f9ed.webp"
     },
     {
      "dom": "G",
@@ -2629,10 +2611,7 @@ window.MANIFEST = {
      "tr": "bir şeye rastlamak",
      "ex": "Bei meiner Recherche bin ich auf eine interessante Studie gestoßen.",
      "exEn": "During my research I came across an interesting study.",
-     "exTr": "Araştırmam sırasında ilginç bir çalışmaya rastladım.",
-     "q": [
-      "wtest_w06"
-     ]
+     "exTr": "Araştırmam sırasında ilginç bir çalışmaya rastladım."
     },
     {
      "dom": "G",
@@ -2659,8 +2638,977 @@ window.MANIFEST = {
      "pic": "img/e/1f399-fe0f.webp"
     }
    ]
+  },
+  {
+   "id": "day11",
+   "no": 11,
+   "week": 3,
+   "date": "14.12.2026",
+   "title": "Leseverstehen 3 und 1, Sprachbausteine: Natur, Klima, Hochschule",
+   "short": "Lesen 3 + Lesen 1 + SB",
+   "focus": "Leseverstehen 3 · Leseverstehen 1 · Sprachbausteine",
+   "file": "data/day11.js",
+   "v": "2",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Artenvielfalt",
+     "info": "Nomen · die, nur Singular · ≈ die Biodiversität",
+     "en": "biodiversity, variety of species",
+     "tr": "biyolojik çeşitlilik, tür çeşitliliği",
+     "ex": "Blühende Wiesen fördern die Artenvielfalt.",
+     "exEn": "Flowering meadows promote biodiversity.",
+     "exTr": "Çiçekli çayırlar tür çeşitliliğini destekler.",
+     "pic": "img/e/1f98b.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Artensterben",
+     "info": "Nomen · das, nur Singular · das Insektensterben",
+     "en": "extinction of species",
+     "tr": "türlerin yok oluşu",
+     "ex": "Das Artensterben gilt als eine der größten Krisen unserer Zeit.",
+     "exEn": "The extinction of species is considered one of the greatest crises of our time.",
+     "exTr": "Türlerin yok oluşu zamanımızın en büyük krizlerinden biri sayılıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Rückgang",
+     "info": "Nomen · der, -gänge · ein Rückgang um 75 Prozent · zurückgehen",
+     "en": "decline, decrease",
+     "tr": "düşüş, azalma",
+     "ex": "Die Studie belegt einen deutlichen Rückgang der Insekten.",
+     "exEn": "The study proves a significant decline in insects.",
+     "exTr": "Çalışma böceklerde belirgin bir azalmayı kanıtlıyor.",
+     "pic": "img/e/1f4c9.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Langzeitstudie",
+     "info": "Nomen · die, -n · über Jahrzehnte",
+     "en": "long-term study",
+     "tr": "uzun süreli çalışma",
+     "ex": "Ohne Langzeitstudien lassen sich langsame Veränderungen kaum erkennen.",
+     "exEn": "Without long-term studies, slow changes can hardly be recognised.",
+     "exTr": "Uzun süreli çalışmalar olmadan yavaş değişiklikler pek fark edilemez.",
+     "pic": "img/e/23f3.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. erfassen",
+     "info": "Verb · erfasste, hat erfasst · Daten erfassen",
+     "en": "to record, to capture (data)",
+     "tr": "kaydetmek, tespit etmek (veri)",
+     "ex": "Die Fallen erfassten nur das Gewicht der Insekten, nicht die Zahl der Arten.",
+     "exEn": "The traps only recorded the weight of the insects, not the number of species.",
+     "exTr": "Tuzaklar böceklerin yalnızca ağırlığını kaydetti, tür sayısını değil."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Lebensraum",
+     "info": "Nomen · der, -räume",
+     "en": "habitat",
+     "tr": "yaşam alanı",
+     "ex": "Hecken und Wiesen sind wichtige Lebensräume für Insekten.",
+     "exEn": "Hedges and meadows are important habitats for insects.",
+     "exTr": "Çitler ve çayırlar böcekler için önemli yaşam alanlarıdır.",
+     "pic": "img/e/1f333.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Flächenversiegelung",
+     "info": "Nomen · die, nur Singular · versiegelte Flächen",
+     "en": "soil sealing (covering land with concrete/asphalt)",
+     "tr": "toprağın beton ve asfaltla kaplanması",
+     "ex": "Durch die Flächenversiegelung kann Regenwasser nicht mehr versickern.",
+     "exEn": "Because of soil sealing, rainwater can no longer seep away.",
+     "exTr": "Toprak beton ve asfaltla kaplandığı için yağmur suyu artık toprağa sızamıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Lichtverschmutzung",
+     "info": "Nomen · die, nur Singular",
+     "en": "light pollution",
+     "tr": "ışık kirliliği",
+     "ex": "Lichtverschmutzung stört nachtaktive Insekten und Vögel.",
+     "exEn": "Light pollution disturbs nocturnal insects and birds.",
+     "exTr": "Işık kirliliği gece aktif böcekleri ve kuşları rahatsız eder.",
+     "pic": "img/e/1f303.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Bestäubung",
+     "info": "Nomen · die, nur Singular · etw. bestäuben",
+     "en": "pollination",
+     "tr": "tozlaşma",
+     "ex": "Viele Obstbäume sind auf die Bestäubung durch Bienen angewiesen.",
+     "exEn": "Many fruit trees depend on pollination by bees.",
+     "exTr": "Birçok meyve ağacı arıların tozlaşmasına muhtaç.",
+     "pic": "img/e/1f41d.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. auf etw. (A) zurückführen",
+     "info": "Verb · führte zurück, hat zurückgeführt",
+     "en": "to attribute sth. to sth., to trace sth. back to sth.",
+     "tr": "bir şeyi bir nedene bağlamak",
+     "ex": "Die meisten Fachleute führen den Rückgang auf mehrere Ursachen zurück.",
+     "exEn": "Most experts attribute the decline to several causes.",
+     "exTr": "Uzmanların çoğu azalmayı birden fazla nedene bağlıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. belegen",
+     "info": "Verb · belegte, hat belegt · ≈ beweisen, nachweisen",
+     "en": "to prove, to substantiate",
+     "tr": "kanıtlamak, belgelemek",
+     "ex": "Eine persönliche Erinnerung kann einen Trend nicht belegen.",
+     "exEn": "A personal memory cannot prove a trend.",
+     "exTr": "Kişisel bir anı bir eğilimi kanıtlayamaz."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "alarmierend",
+     "info": "Adjektiv · alarmierende Zahlen",
+     "en": "alarming",
+     "tr": "alarm verici, endişe verici",
+     "ex": "Die neuen Daten sind alarmierend.",
+     "exEn": "The new data are alarming.",
+     "exTr": "Yeni veriler endişe verici.",
+     "pic": "img/e/1f6a8.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "schleichend",
+     "info": "Adjektiv · ein schleichender Prozess",
+     "en": "creeping, gradual",
+     "tr": "sinsi, yavaş yavaş ilerleyen",
+     "ex": "Der Verlust ist schleichend und fällt deshalb lange niemandem auf.",
+     "exEn": "The loss is gradual and therefore goes unnoticed for a long time.",
+     "exTr": "Kayıp yavaş yavaş ilerliyor, bu yüzden uzun süre kimsenin dikkatini çekmiyor.",
+     "pic": "img/e/1f40c.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Gletscher",
+     "info": "Nomen · der, -",
+     "en": "glacier",
+     "tr": "buzul",
+     "ex": "Viele Gletscher in den Alpen schmelzen schneller als erwartet.",
+     "exEn": "Many glaciers in the Alps are melting faster than expected.",
+     "exTr": "Alplerdeki birçok buzul beklenenden hızlı eriyor.",
+     "pic": "img/e/1f3d4-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. rekonstruieren",
+     "info": "Verb · rekonstruierte, hat rekonstruiert",
+     "en": "to reconstruct",
+     "tr": "yeniden kurmak, geçmişi canlandırmak",
+     "ex": "Aus Eisproben lässt sich das Klima der Vergangenheit rekonstruieren.",
+     "exEn": "The climate of the past can be reconstructed from ice samples.",
+     "exTr": "Buz örneklerinden geçmişin iklimi yeniden kurulabilir."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Ablagerung",
+     "info": "Nomen · die, -en · sich ablagern",
+     "en": "deposit, sediment",
+     "tr": "tortu, birikinti",
+     "ex": "Die Ablagerungen am Seegrund verraten, wie warm es vor tausend Jahren war.",
+     "exEn": "The deposits at the bottom of the lake reveal how warm it was a thousand years ago.",
+     "exTr": "Göl dibindeki tortular bin yıl önce havanın ne kadar sıcak olduğunu ele veriyor."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "klimaneutral",
+     "info": "Adjektiv · die Klimaneutralität",
+     "en": "climate-neutral",
+     "tr": "iklim nötr (net sıfır emisyonlu)",
+     "ex": "Die Universität will bis 2030 klimaneutral sein.",
+     "exEn": "The university wants to be climate-neutral by 2030.",
+     "exTr": "Üniversite 2030’a kadar iklim nötr olmak istiyor.",
+     "pic": "img/e/1f30d.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. kompensieren",
+     "info": "Verb · kompensierte, hat kompensiert · die Kompensation",
+     "en": "to offset, to compensate for",
+     "tr": "telafi etmek, dengelemek",
+     "ex": "Unvermeidbare Emissionen sollen durch Klimaprojekte kompensiert werden.",
+     "exEn": "Unavoidable emissions are to be offset by climate projects.",
+     "exTr": "Kaçınılmaz emisyonlar iklim projeleriyle telafi edilecek."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Dienstreise",
+     "info": "Nomen · die, -n",
+     "en": "business trip",
+     "tr": "iş seyahati, görev seyahati",
+     "ex": "Dienstreisen verursachen an vielen Hochschulen einen großen Teil der Emissionen.",
+     "exEn": "Business trips cause a large share of emissions at many universities.",
+     "exTr": "Birçok üniversitede emisyonların büyük kısmına iş seyahatleri yol açıyor.",
+     "pic": "img/e/1f9f3.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "etw. auf den Prüfstand stellen",
+     "info": "Ausdruck · stellte, hat gestellt · ≈ kritisch überprüfen",
+     "en": "to put sth. to the test, to review sth. critically",
+     "tr": "bir şeyi masaya yatırmak, eleştirel gözle gözden geçirmek",
+     "ex": "Die Hochschule stellt alle Dienstreisen auf den Prüfstand.",
+     "exEn": "The university is reviewing all business trips critically.",
+     "exTr": "Üniversite bütün iş seyahatlerini masaya yatırıyor."
+    }
+   ]
+  },
+  {
+   "id": "day12",
+   "no": 12,
+   "week": 3,
+   "date": "15.12.2026",
+   "title": "Hörverstehen 1–3 und Leseverstehen 2: Klima und Forschung",
+   "short": "Hören 1–3 + Lesen 2",
+   "focus": "Hörverstehen 1 · 2 · 3 · Leseverstehen 2",
+   "file": "data/day12.js",
+   "v": "3",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Moor",
+     "info": "Nomen · das, -e · ein Moor trockenlegen / wiedervernässen",
+     "en": "bog, peatland",
+     "tr": "turbalık, bataklık",
+     "ex": "Intakte Moore speichern enorme Mengen Kohlenstoff.",
+     "exEn": "Intact peatlands store enormous amounts of carbon.",
+     "exTr": "Bozulmamış turbalıklar çok büyük miktarda karbon depolar."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. trockenlegen",
+     "info": "Verb · legte trocken, hat trockengelegt",
+     "en": "to drain (land)",
+     "tr": "kurutmak (bataklık, arazi)",
+     "ex": "Viele Moore wurden für die Landwirtschaft trockengelegt.",
+     "exEn": "Many bogs were drained for agriculture.",
+     "exTr": "Birçok turbalık tarım için kurutuldu."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. wiedervernässen",
+     "info": "Verb · vernässte wieder, hat wiedervernässt · die Wiedervernässung",
+     "en": "to rewet",
+     "tr": "yeniden sulak hâle getirmek",
+     "ex": "Trockengelegte Moore sollen wiedervernässt werden, damit sie kein CO₂ mehr abgeben.",
+     "exEn": "Drained bogs are to be rewetted so that they no longer emit CO₂.",
+     "exTr": "Kurutulmuş turbalıklar artık CO₂ salmasınlar diye yeniden sulak hâle getirilecek.",
+     "pic": "img/e/1f4a7.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Kohlenstoffspeicher",
+     "info": "Nomen · der, - · der Kohlenstoff + der Speicher",
+     "en": "carbon store, carbon sink",
+     "tr": "karbon deposu",
+     "ex": "Moore sind die wirksamsten Kohlenstoffspeicher an Land.",
+     "exEn": "Peatlands are the most effective carbon stores on land.",
+     "exTr": "Turbalıklar karadaki en etkili karbon depolarıdır."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. freisetzen",
+     "info": "Verb · setzte frei, hat freigesetzt · CO₂ / Energie freisetzen",
+     "en": "to release",
+     "tr": "salmak, açığa çıkarmak",
+     "ex": "Trockene Moorböden setzen jedes Jahr große Mengen CO₂ frei.",
+     "exEn": "Dry peat soils release large amounts of CO₂ every year.",
+     "exTr": "Kuru turba toprakları her yıl büyük miktarda CO₂ salar."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Extremwetter",
+     "info": "Nomen · das, nur Singular · das Extremwetterereignis, -se",
+     "en": "extreme weather",
+     "tr": "aşırı hava olayları",
+     "ex": "Extremwetter wie Hitzewellen und Starkregen nehmen in Europa zu.",
+     "exEn": "Extreme weather such as heatwaves and heavy rain is increasing in Europe.",
+     "exTr": "Sıcak hava dalgaları ve şiddetli yağış gibi aşırı hava olayları Avrupa’da artıyor.",
+     "pic": "img/e/26c8-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Starkregen",
+     "info": "Nomen · der, nur Singular",
+     "en": "heavy rain, torrential rain",
+     "tr": "şiddetli yağış, sağanak",
+     "ex": "Nach dem Starkregen standen viele Keller unter Wasser.",
+     "exEn": "After the heavy rain, many cellars were flooded.",
+     "exTr": "Şiddetli yağıştan sonra birçok bodrumu su bastı.",
+     "pic": "img/e/1f327-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Dürre",
+     "info": "Nomen · die, -n · ≈ lange Trockenheit",
+     "en": "drought",
+     "tr": "kuraklık",
+     "ex": "Die Dürre im Sommer hat die Ernte stark beeinträchtigt.",
+     "exEn": "The summer drought severely affected the harvest.",
+     "exTr": "Yaz kuraklığı hasadı ciddi biçimde etkiledi.",
+     "pic": "img/e/1f3dc-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. (D) zuordnen",
+     "info": "Verb · ordnete zu, hat zugeordnet · etw. einer Sache zuordnen",
+     "en": "to attribute sth. to, to assign",
+     "tr": "bir şeyi bir şeye bağlamak, atfetmek",
+     "ex": "Lässt sich eine einzelne Hitzewelle dem Klimawandel zuordnen?",
+     "exEn": "Can a single heatwave be attributed to climate change?",
+     "exTr": "Tek bir sıcak hava dalgası iklim değişikliğine bağlanabilir mi?"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Wahrscheinlichkeit",
+     "info": "Nomen · die, -en · mit hoher Wahrscheinlichkeit",
+     "en": "probability, likelihood",
+     "tr": "olasılık",
+     "ex": "Mit hoher Wahrscheinlichkeit wird der Sommer wieder sehr trocken.",
+     "exEn": "In all likelihood the summer will be very dry again.",
+     "exTr": "Yüksek olasılıkla yaz yine çok kurak geçecek.",
+     "pic": "img/e/1f3b2.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Modellrechnung",
+     "info": "Nomen · die, -en · ≈ Simulation am Computer",
+     "en": "model calculation, simulation",
+     "tr": "model hesaplaması, benzetim",
+     "ex": "Nach den Modellrechnungen steigt der Meeresspiegel bis 2100 deutlich.",
+     "exEn": "According to the model calculations, sea level will rise considerably by 2100.",
+     "exTr": "Model hesaplamalarına göre deniz seviyesi 2100’e kadar belirgin biçimde yükselecek.",
+     "pic": "img/e/1f4bb.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Verzicht",
+     "info": "Nomen · der, nur Singular · der Verzicht auf + A · verzichten",
+     "en": "renunciation, doing without",
+     "tr": "vazgeçme, feragat",
+     "ex": "Klimaschutz bedeutet nicht nur Verzicht, sondern auch neue Möglichkeiten.",
+     "exEn": "Climate protection does not only mean going without, but also new opportunities.",
+     "exTr": "İklim koruma yalnızca vazgeçmek değil, yeni olanaklar da demek."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Doppelmoral",
+     "info": "Nomen · die, nur Singular",
+     "en": "double standards",
+     "tr": "çifte standart",
+     "ex": "Wer Wasser predigt und Wein trinkt, dem wirft man Doppelmoral vor.",
+     "exEn": "Those who preach water and drink wine are accused of double standards.",
+     "exTr": "Başkasına su içmeyi öğütleyip kendisi şarap içene çifte standart suçlaması yapılır."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Vorreiter",
+     "info": "Nomen · der, - · die Vorreiterin · Vorreiter sein bei + D",
+     "en": "pioneer, trailblazer",
+     "tr": "öncü",
+     "ex": "Die Universität will beim Klimaschutz ein Vorreiter sein.",
+     "exEn": "The university wants to be a pioneer in climate protection.",
+     "exTr": "Üniversite iklim korumada öncü olmak istiyor.",
+     "pic": "img/e/1f6a9.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "mit gutem Beispiel vorangehen",
+     "info": "Ausdruck · ging voran, ist vorangegangen",
+     "en": "to lead by example",
+     "tr": "iyi örnek olmak, örnek teşkil etmek",
+     "ex": "Wer von anderen Verzicht verlangt, sollte mit gutem Beispiel vorangehen.",
+     "exEn": "Anyone who asks others to do without should lead by example.",
+     "exTr": "Başkalarından fedakârlık isteyen, kendisi örnek olmalı."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der ökologische Fußabdruck",
+     "info": "Nomen · der, -drücke · den Fußabdruck berechnen",
+     "en": "ecological footprint",
+     "tr": "ekolojik ayak izi",
+     "ex": "Mit einem Online-Rechner kann man seinen ökologischen Fußabdruck bestimmen.",
+     "exEn": "You can determine your ecological footprint with an online calculator.",
+     "exTr": "Çevrim içi bir hesaplayıcıyla ekolojik ayak izini belirleyebilirsin.",
+     "pic": "img/e/1f463.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. anprangern",
+     "info": "Verb · prangerte an, hat angeprangert · ≈ öffentlich scharf kritisieren",
+     "en": "to denounce, to pillory",
+     "tr": "kınamak, teşhir etmek",
+     "ex": "Die Autorin prangert an, dass Flugreisen in der Wissenschaft belohnt werden.",
+     "exEn": "The author denounces the fact that air travel is rewarded in academia.",
+     "exTr": "Yazar, bilim dünyasında uçak yolculuklarının ödüllendirilmesini kınıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. hochrechnen",
+     "info": "Verb · rechnete hoch, hat hochgerechnet · die Hochrechnung",
+     "en": "to extrapolate, to project",
+     "tr": "genelleyerek hesaplamak, projeksiyon yapmak",
+     "ex": "Aus den Messungen eines Jahres kann man nicht einfach auf hundert Jahre hochrechnen.",
+     "exEn": "You cannot simply extrapolate from one year of measurements to a hundred years.",
+     "exTr": "Bir yılın ölçümlerinden yüz yıla öylece genelleme yapılamaz.",
+     "pic": "img/e/1f4c8.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Messreihe",
+     "info": "Nomen · die, -n · lange Messreihen",
+     "en": "series of measurements, time series",
+     "tr": "ölçüm serisi",
+     "ex": "In vielen Regionen fehlen lange Messreihen.",
+     "exEn": "In many regions there are no long series of measurements.",
+     "exTr": "Birçok bölgede uzun ölçüm serileri yok.",
+     "pic": "img/e/1f4ca.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "sich an etw. (D) orientieren",
+     "info": "Verb · orientierte sich, hat sich orientiert · + an + Dativ",
+     "en": "to be guided by, to take as a model",
+     "tr": "bir şeyi esas almak, ölçü almak",
+     "ex": "Viele Studierende orientieren sich am Verhalten ihrer Lehrenden.",
+     "exEn": "Many students take their lecturers’ behaviour as a model.",
+     "exTr": "Birçok öğrenci öğretim elemanlarının davranışını örnek alıyor.",
+     "pic": "img/e/1f9ed.webp"
+    }
+   ]
+  },
+  {
+   "id": "day13",
+   "no": 13,
+   "week": 3,
+   "date": "17.12.2026",
+   "title": "Schriftlicher Ausdruck: Nachhaltigkeit und Technik",
+   "short": "Schreiben (70 Min.)",
+   "focus": "Schriftlicher Ausdruck",
+   "file": "data/day13.js",
+   "v": "2",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. vorschreiben",
+     "info": "Verb · schrieb vor, hat vorgeschrieben · die Vorschrift",
+     "en": "to prescribe, to make sth. compulsory",
+     "tr": "şart koşmak, zorunlu kılmak",
+     "ex": "Die Hochschule schreibt allen Studierenden einen Kurs zur Nachhaltigkeit vor.",
+     "exEn": "The university makes a course on sustainability compulsory for all students.",
+     "exTr": "Üniversite bütün öğrencilere sürdürülebilirlik üzerine bir dersi zorunlu kılıyor.",
+     "pic": "img/e/1f4dc.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Tragweite",
+     "info": "Nomen · die, nur Singular · von großer Tragweite",
+     "en": "significance, scope, (far-reaching) consequences",
+     "tr": "önem, etki alanı, sonuçlarının büyüklüğü",
+     "ex": "Viele unterschätzen die Tragweite dieser Entscheidung.",
+     "exEn": "Many underestimate the consequences of this decision.",
+     "exTr": "Birçoğu bu kararın ne kadar büyük sonuçları olduğunu hafife alıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "fahrlässig",
+     "info": "Adjektiv · die Fahrlässigkeit",
+     "en": "negligent, reckless",
+     "tr": "dikkatsiz, ihmalkâr",
+     "ex": "Es wäre fahrlässig, die Warnungen der Forschung zu ignorieren.",
+     "exEn": "It would be negligent to ignore the warnings from research.",
+     "exTr": "Araştırmaların uyarılarını görmezden gelmek ihmalkârlık olur."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "verbindlich",
+     "info": "Adjektiv · ↔ freiwillig · eine verbindliche Regel",
+     "en": "binding, compulsory",
+     "tr": "bağlayıcı, zorunlu",
+     "ex": "Erst verbindliche Ziele zwingen die Unternehmen zum Handeln.",
+     "exEn": "Only binding targets force companies to act.",
+     "exTr": "Şirketleri harekete geçmeye ancak bağlayıcı hedefler zorlar.",
+     "pic": "img/e/1f91d.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Rahmenbedingungen",
+     "info": "Nomen · Plural · die Rahmenbedingungen schaffen",
+     "en": "framework conditions, general conditions",
+     "tr": "genel koşullar, çerçeve koşullar",
+     "ex": "Die Politik muss die Rahmenbedingungen für den Klimaschutz schaffen.",
+     "exEn": "Politics must create the framework conditions for climate protection.",
+     "exTr": "Siyaset iklim koruması için gerekli koşulları oluşturmalı."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "auf Kosten + Gen.",
+     "info": "Ausdruck · auf Kosten der Umwelt · auf Kosten von etw. gehen",
+     "en": "at the expense of",
+     "tr": "…in pahasına, …in zararına",
+     "ex": "Billige Flüge gehen auf Kosten der Umwelt.",
+     "exEn": "Cheap flights come at the expense of the environment.",
+     "exTr": "Ucuz uçuşlar çevrenin zararına oluyor.",
+     "pic": "img/e/1f4b8.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "verhältnismäßig",
+     "info": "Adjektiv · ≈ angemessen · die Verhältnismäßigkeit",
+     "en": "proportionate, reasonable; relatively",
+     "tr": "orantılı, makul; nispeten",
+     "ex": "Der Aufwand ist im Vergleich zum Nutzen verhältnismäßig gering.",
+     "exEn": "The effort is relatively small compared with the benefit.",
+     "exTr": "Emek, faydasına kıyasla nispeten az.",
+     "pic": "img/e/2696-fe0f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "jdn. in die Pflicht nehmen",
+     "info": "Ausdruck · nahm, hat genommen",
+     "en": "to hold sb. responsible, to make sb. accountable",
+     "tr": "birini sorumlu tutmak, yükümlülük yüklemek",
+     "ex": "Auch die Hochschulen sollten beim Klimaschutz in die Pflicht genommen werden.",
+     "exEn": "Universities too should be held responsible for climate protection.",
+     "exTr": "İklim korumasında üniversiteler de sorumlu tutulmalı."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Umdenken",
+     "info": "Nomen · das, nur Singular · umdenken",
+     "en": "rethinking, change of thinking",
+     "tr": "zihniyet değişikliği, yeniden düşünme",
+     "ex": "Ohne ein gesellschaftliches Umdenken wird es nicht gehen.",
+     "exEn": "It will not work without a change of thinking in society.",
+     "exTr": "Toplumsal bir zihniyet değişikliği olmadan olmayacak.",
+     "pic": "img/e/1f504.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. bewirken",
+     "info": "Verb · bewirkte, hat bewirkt · ≈ verursachen, erreichen",
+     "en": "to bring about, to achieve",
+     "tr": "sağlamak, (bir etki) yaratmak",
+     "ex": "Günstige Solarenergie hat mehr bewirkt als viele Appelle.",
+     "exEn": "Cheap solar energy has achieved more than many appeals.",
+     "exTr": "Ucuz güneş enerjisi birçok çağrıdan daha fazla etki yarattı."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Erfindergeist",
+     "info": "Nomen · der, nur Singular · die Erfindung",
+     "en": "inventiveness, ingenuity",
+     "tr": "icat yeteneği, yaratıcılık",
+     "ex": "Manche glauben, dass uns allein der Erfindergeist retten wird.",
+     "exEn": "Some believe that inventiveness alone will save us.",
+     "exTr": "Bazıları bizi yalnızca icat yeteneğinin kurtaracağına inanıyor.",
+     "pic": "img/e/1f4a1.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Anreiz",
+     "info": "Nomen · der, -e · einen Anreiz schaffen / setzen",
+     "en": "incentive",
+     "tr": "teşvik, özendirici",
+     "ex": "Ein günstiges Semesterticket ist ein starker Anreiz, das Auto stehen zu lassen.",
+     "exEn": "A cheap semester ticket is a strong incentive to leave the car at home.",
+     "exTr": "Ucuz bir dönem bileti arabayı bırakmak için güçlü bir teşvik.",
+     "pic": "img/e/1f3af.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "unumgänglich",
+     "info": "Adjektiv · ≈ unvermeidlich, notwendig",
+     "en": "unavoidable, essential",
+     "tr": "kaçınılmaz, zorunlu",
+     "ex": "Eine Sanierung der alten Gebäude ist unumgänglich.",
+     "exEn": "A renovation of the old buildings is unavoidable.",
+     "exTr": "Eski binaların yenilenmesi kaçınılmaz."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. aufzehren",
+     "info": "Verb · zehrte auf, hat aufgezehrt",
+     "en": "to use up, to eat up, to cancel out",
+     "tr": "tüketmek, (kazancı) yiyip bitirmek",
+     "ex": "Die Einsparungen werden durch den höheren Konsum wieder aufgezehrt.",
+     "exEn": "The savings are eaten up again by higher consumption.",
+     "exTr": "Tasarruflar artan tüketimle yeniden yok oluyor."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Bruchteil",
+     "info": "Nomen · der, -e · ein Bruchteil der Kosten",
+     "en": "fraction",
+     "tr": "küçük bir kısım",
+     "ex": "Die Anlage entfernt nur einen Bruchteil der weltweiten Emissionen.",
+     "exEn": "The plant removes only a fraction of global emissions.",
+     "exTr": "Tesis küresel emisyonların yalnızca küçük bir kısmını yok ediyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. auf jdn. abschieben",
+     "info": "Verb · schob ab, hat abgeschoben · die Verantwortung abschieben",
+     "en": "to shift sth. onto sb., to pass the buck",
+     "tr": "(sorumluluğu) birinin üstüne atmak",
+     "ex": "Wir dürfen die Verantwortung nicht auf die nächste Generation abschieben.",
+     "exEn": "We must not shift the responsibility onto the next generation.",
+     "exTr": "Sorumluluğu bir sonraki kuşağın üstüne atmamalıyız."
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "unverzichtbar",
+     "info": "Adjektiv · ≈ unbedingt nötig · verzichten auf",
+     "en": "indispensable",
+     "tr": "vazgeçilmez",
+     "ex": "Technischer Fortschritt ist für den Klimaschutz unverzichtbar.",
+     "exEn": "Technical progress is indispensable for climate protection.",
+     "exTr": "Teknik ilerleme iklim koruması için vazgeçilmez."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "jdm. etw. zugestehen",
+     "info": "Verb · gestand zu, hat zugestanden · ≈ einräumen",
+     "en": "to concede sth. to sb., to grant",
+     "tr": "birine bir konuda hak vermek, kabul etmek",
+     "ex": "Man muss den Kritikern zugestehen, dass der Kurs Zeit kostet.",
+     "exEn": "One has to concede to the critics that the course takes time.",
+     "exTr": "Eleştirmenlere dersin zaman aldığı konusunda hak vermek gerek."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "in großem Maßstab",
+     "info": "Ausdruck · der Maßstab, -stäbe",
+     "en": "on a large scale",
+     "tr": "büyük ölçekte",
+     "ex": "Die Technik wird bisher nicht in großem Maßstab eingesetzt.",
+     "exEn": "The technology has not yet been used on a large scale.",
+     "exTr": "Teknoloji şimdiye kadar büyük ölçekte kullanılmıyor.",
+     "pic": "img/e/1f4cf.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Effizienz",
+     "info": "Nomen · die, nur Singular · effizient",
+     "en": "efficiency",
+     "tr": "verimlilik",
+     "ex": "Moderne Motoren arbeiten mit deutlich höherer Effizienz.",
+     "exEn": "Modern engines work with much higher efficiency.",
+     "exTr": "Modern motorlar çok daha yüksek verimlilikle çalışıyor.",
+     "pic": "img/e/2699-fe0f.webp"
+    }
+   ]
+  },
+  {
+   "id": "day14",
+   "no": 14,
+   "week": 3,
+   "date": "18.12.2026",
+   "title": "Mündlicher Ausdruck und Sprachbausteine: Stadt, Klima, Generationen",
+   "short": "Sprechen + SB",
+   "focus": "Mündlicher Ausdruck · Sprachbausteine",
+   "file": "data/day14.js",
+   "v": "2",
+   "words": [
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Schwammstadt",
+     "info": "Nomen · die, -städte · der Schwamm",
+     "en": "sponge city",
+     "tr": "sünger kent (yağmur suyunu tutan kent)",
+     "ex": "In einer Schwammstadt wird Regenwasser gespeichert statt abgeleitet.",
+     "exEn": "In a sponge city, rainwater is stored instead of drained away.",
+     "exTr": "Sünger kentte yağmur suyu uzaklaştırılmak yerine depolanır.",
+     "pic": "img/e/1f9fd.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "versickern",
+     "info": "Verb · versickerte, ist versickert",
+     "en": "to seep away (into the ground)",
+     "tr": "(suyun) toprağa sızması",
+     "ex": "Auf Asphalt kann Regenwasser nicht versickern.",
+     "exEn": "Rainwater cannot seep away on asphalt.",
+     "exTr": "Asfaltta yağmur suyu toprağa sızamaz.",
+     "pic": "img/e/1f4a7.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. überlasten",
+     "info": "Verb · überlastete, hat überlastet · die Überlastung",
+     "en": "to overload sth.",
+     "tr": "aşırı yüklemek",
+     "ex": "Bei Starkregen ist die Kanalisation schnell überlastet.",
+     "exEn": "In heavy rain the sewer system is quickly overloaded.",
+     "exTr": "Şiddetli yağmurda kanalizasyon çabucak aşırı yükleniyor."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Hitzewelle",
+     "info": "Nomen · die, -n",
+     "en": "heatwave",
+     "tr": "sıcak hava dalgası",
+     "ex": "Während der letzten Hitzewelle stiegen die Temperaturen auf fast 40 Grad.",
+     "exEn": "During the last heatwave temperatures rose to almost 40 degrees.",
+     "exTr": "Son sıcak hava dalgasında sıcaklıklar neredeyse 40 dereceye çıktı.",
+     "pic": "img/e/1f975.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. begrünen",
+     "info": "Verb · begrünte, hat begrünt · die Begrünung",
+     "en": "to green sth., to plant sth. with greenery",
+     "tr": "yeşillendirmek",
+     "ex": "Begrünte Dächer halten Regenwasser zurück.",
+     "exEn": "Green roofs hold back rainwater.",
+     "exTr": "Yeşil çatılar yağmur suyunu tutar.",
+     "pic": "img/e/1f33f.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Verdunstung",
+     "info": "Nomen · die, nur Singular · verdunsten",
+     "en": "evaporation",
+     "tr": "buharlaşma",
+     "ex": "Durch die Verdunstung kühlen Pflanzen ihre Umgebung.",
+     "exEn": "Through evaporation, plants cool their surroundings.",
+     "exTr": "Bitkiler buharlaşma yoluyla çevrelerini serinletir."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Klimaanpassung",
+     "info": "Nomen · die, nur Singular · sich anpassen an",
+     "en": "climate adaptation",
+     "tr": "iklime uyum",
+     "ex": "Neben dem Klimaschutz wird die Klimaanpassung immer wichtiger.",
+     "exEn": "Alongside climate protection, climate adaptation is becoming more and more important.",
+     "exTr": "İklim korumasının yanında iklime uyum giderek önem kazanıyor."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. (D) vorbeugen",
+     "info": "Verb · beugte vor, hat vorgebeugt · + Dativ · die Vorbeugung",
+     "en": "to prevent sth.",
+     "tr": "bir şeyin önüne geçmek, önlemek",
+     "ex": "Mit Mulden und Teichen lässt sich Überschwemmungen vorbeugen.",
+     "exEn": "Overflow basins and ponds can help prevent flooding.",
+     "exTr": "Çukurlar ve göletlerle su baskınlarının önüne geçilebilir."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "das Grundwasser",
+     "info": "Nomen · das, nur Singular",
+     "en": "groundwater",
+     "tr": "yeraltı suyu",
+     "ex": "Versickerndes Regenwasser füllt das Grundwasser wieder auf.",
+     "exEn": "Rainwater seeping away refills the groundwater.",
+     "exTr": "Toprağa sızan yağmur suyu yeraltı suyunu yeniden doldurur."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Überschwemmung",
+     "info": "Nomen · die, -en · überschwemmen",
+     "en": "flood, flooding",
+     "tr": "su baskını, sel",
+     "ex": "Nach dem Unwetter kam es in mehreren Stadtteilen zu Überschwemmungen.",
+     "exEn": "After the storm there was flooding in several districts.",
+     "exTr": "Fırtınadan sonra birkaç semtte su baskınları yaşandı.",
+     "pic": "img/e/1f30a.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. abmildern",
+     "info": "Verb · milderte ab, hat abgemildert · ≈ abschwächen",
+     "en": "to mitigate, to soften",
+     "tr": "hafifletmek, yumuşatmak",
+     "ex": "Bäume können die Folgen von Hitzewellen abmildern.",
+     "exEn": "Trees can mitigate the consequences of heatwaves.",
+     "exTr": "Ağaçlar sıcak hava dalgalarının etkilerini hafifletebilir."
+    },
+    {
+     "dom": "G",
+     "pos": "kalip",
+     "de": "auf lange Sicht",
+     "info": "Ausdruck · ≈ langfristig",
+     "en": "in the long run",
+     "tr": "uzun vadede",
+     "ex": "Auf lange Sicht ist Vorsorge billiger als die Beseitigung von Schäden.",
+     "exEn": "In the long run prevention is cheaper than repairing damage.",
+     "exTr": "Uzun vadede önlem almak hasarı gidermekten daha ucuz."
+    },
+    {
+     "dom": "G",
+     "pos": "v",
+     "de": "etw. entsiegeln",
+     "info": "Verb · entsiegelte, hat entsiegelt · ↔ versiegeln",
+     "en": "to unseal (remove asphalt/concrete from) sth.",
+     "tr": "(beton ya da asfaltı kaldırıp) toprağı açmak",
+     "ex": "Die Stadt will Schulhöfe entsiegeln und begrünen.",
+     "exEn": "The city wants to unseal and green school playgrounds.",
+     "exTr": "Belediye okul bahçelerindeki asfaltı kaldırıp yeşillendirmek istiyor."
+    },
+    {
+     "dom": "G",
+     "pos": "rm",
+     "de": "Ich gebe zu bedenken, dass …",
+     "info": "Redemittel · Einwand höflich einbringen",
+     "en": "I would point out that … / Bear in mind that …",
+     "tr": "… olduğunu da düşünmek gerek (kibar itiraz)",
+     "ex": "Ich gebe zu bedenken, dass viele Menschen auf ihr Auto angewiesen sind.",
+     "exEn": "I would point out that many people depend on their car.",
+     "exTr": "Birçok insanın arabasına muhtaç olduğunu da düşünmek gerek."
+    },
+    {
+     "dom": "G",
+     "pos": "rm",
+     "de": "Da muss ich widersprechen: …",
+     "info": "Redemittel · widersprechen + D",
+     "en": "I have to disagree there: …",
+     "tr": "Burada itiraz etmem gerek: …",
+     "ex": "Da muss ich widersprechen: Jede Generation trägt Verantwortung für die nächste.",
+     "exEn": "I have to disagree there: every generation bears responsibility for the next.",
+     "exTr": "Burada itiraz etmem gerek: Her kuşak bir sonrakinden sorumludur."
+    },
+    {
+     "dom": "G",
+     "pos": "rm",
+     "de": "Ein Kompromiss könnte so aussehen: …",
+     "info": "Redemittel · der Kompromiss, -e",
+     "en": "A compromise could look like this: …",
+     "tr": "Bir uzlaşma şöyle olabilir: …",
+     "ex": "Ein Kompromiss könnte so aussehen: Parkplätze bleiben, werden aber begrünt.",
+     "exEn": "A compromise could look like this: car parks stay but are planted with greenery.",
+     "exTr": "Bir uzlaşma şöyle olabilir: Otoparklar kalır ama yeşillendirilir."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Generationengerechtigkeit",
+     "info": "Nomen · die, nur Singular",
+     "en": "intergenerational justice",
+     "tr": "kuşaklar arası adalet",
+     "ex": "Beim Klimaschutz geht es auch um Generationengerechtigkeit.",
+     "exEn": "Climate protection is also about intergenerational justice.",
+     "exTr": "İklim koruması aynı zamanda kuşaklar arası adaletle ilgili."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "die Nachkommen",
+     "info": "Nomen · Plural · der Nachkomme, -n (n-Deklination)",
+     "en": "descendants",
+     "tr": "gelecek nesiller, torunlar",
+     "ex": "Wir sollten die Erde so hinterlassen, dass auch unsere Nachkommen gut leben können.",
+     "exEn": "We should leave the earth in such a way that our descendants can also live well.",
+     "exTr": "Dünyayı torunlarımızın da iyi yaşayabileceği şekilde bırakmalıyız.",
+     "pic": "img/e/1f468-200d-1f469-200d-1f467.webp"
+    },
+    {
+     "dom": "G",
+     "pos": "adj",
+     "de": "kurzsichtig",
+     "info": "Adjektiv · übertragen: nur an heute denken",
+     "en": "short-sighted",
+     "tr": "kısa görüşlü, ileriyi görmeyen",
+     "ex": "Es ist kurzsichtig, nur auf die Kosten von heute zu schauen.",
+     "exEn": "It is short-sighted to look only at today’s costs.",
+     "exTr": "Yalnızca bugünün maliyetlerine bakmak kısa görüşlülük."
+    },
+    {
+     "dom": "G",
+     "pos": "n",
+     "de": "der Zielkonflikt",
+     "info": "Nomen · der, -e",
+     "en": "conflict of objectives, trade-off",
+     "tr": "hedef çatışması",
+     "ex": "Zwischen mehr Grün und mehr Wohnraum gibt es einen Zielkonflikt.",
+     "exEn": "There is a conflict of objectives between more green space and more housing.",
+     "exTr": "Daha fazla yeşil alan ile daha fazla konut arasında bir hedef çatışması var."
+    }
+   ]
   }
  ],
- "kalipV": "k7",
+ "kalipV": "k8",
  "speechV": "335204bf"
 };

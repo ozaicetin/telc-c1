@@ -365,12 +365,24 @@ LINKS = {
         'comeback_cb_9': 'rel-denen', 'korrektur_k1': 'ws-v2', 'korrektur_k3': 'vf-passiv-modal', 'korrektur_k4': 'ws-v2',
     },
     'day10': {
-        'comeback_cb_1': 'nvv-verfuegung', 'comeback_cb_2': 'kon-obwohl', 'comeback_cb_3': 'vf-passiv-praet', 'comeback_cb_4': 'vf-werden',
-        'comeback_cb_5': 'vf-passiv-perf', 'comeback_cb_6': 'kon-weil', 'comeback_cb_7': 'nap-kontrolle', 'comeback_cb_8': 'nvv-verfuegung',
-        'comeback_k1': 'ws-v2', 'comeback_k2': 'ws-v2',
+        # 11.12.2026: Comeback aus Tag 10 entfernt (neue Methode; Tag-9-Fehler → Fehlertag Tag 15)
         'sprachbausteine_sb_1': 'rel-denen', 'sprachbausteine_sb_2': 'kon-obwohl', 'sprachbausteine_sb_4': 'vf-passiv-praet', 'sprachbausteine_sb_6': 'vp-beschaeftigen',
         'sprachbausteine_sb_9': 'vp-verlassen', 'sprachbausteine_sb_13': 'vp-kommen-zu', 'sprachbausteine_sb_16': 'nvv-verfuegung', 'sprachbausteine_sb_17': 'rel-nom-akk',
         'sprachbausteine_sb_18': 'kon-je', 'sprachbausteine_sb_19': 'kon-je', 'sprachbausteine_sb_20': 'ws-ns', 'sprachbausteine_sb_21': 'vf-k2', 'sprachbausteine_sb_22': 'nvv-rolle',
+    },
+    'day11': {
+        'sprachbausteine_sb_1': 'kon-zumal', 'sprachbausteine_sb_2': 'rel-dessen', 'sprachbausteine_sb_3': 'vf-passiv-praet', 'sprachbausteine_sb_4': 'vf-lassen',
+        'sprachbausteine_sb_6': 'rel-nom-akk', 'sprachbausteine_sb_7': 'nvv-massnahmen', 'sprachbausteine_sb_8': 'kon-falls', 'sprachbausteine_sb_9': 'nvv-verfuegung',
+        'sprachbausteine_sb_10': 'vf-passiv-modal', 'sprachbausteine_sb_11': 'prep-gen', 'sprachbausteine_sb_13': 'kon-zwar', 'sprachbausteine_sb_14': 'vp-gewoehnen',
+        'sprachbausteine_sb_15': 'pa-dass', 'sprachbausteine_sb_16': 'vf-k2', 'sprachbausteine_sb_17': 'vp-abhaengen', 'sprachbausteine_sb_18': 'kon-je',
+        'sprachbausteine_sb_19': 'vf-passiv-perf', 'sprachbausteine_sb_20': 'nvv-rolle', 'sprachbausteine_sb_22': 'ws-ns',
+    },
+    'day14': {
+        'sprachbausteine_sb_2': 'kon-weil', 'sprachbausteine_sb_3': 'kon-deshalb', 'sprachbausteine_sb_4': 'prep-gen2', 'sprachbausteine_sb_6': 'kon-sowohl',
+        'sprachbausteine_sb_8': 'kon-weder', 'sprachbausteine_sb_9': 'kon-waehrend', 'sprachbausteine_sb_10': 'rel-denen', 'sprachbausteine_sb_11': 'kon-trotzdem',
+        'sprachbausteine_sb_12': 'vp-auswirken', 'sprachbausteine_sb_13': 'vp-beitragen', 'sprachbausteine_sb_14': 'prep-gen', 'sprachbausteine_sb_15': 'nap-angewiesen',
+        'sprachbausteine_sb_16': 'vf-passiv-praet', 'sprachbausteine_sb_17': 'vf-passiv-perf', 'sprachbausteine_sb_18': 'vf-k2', 'sprachbausteine_sb_19': 'nvv-abhilfe',
+        'sprachbausteine_sb_20': 'kon-je', 'sprachbausteine_sb_21': 'nvv-kauf', 'sprachbausteine_sb_22': 'ws-v2',
     },
 }
 for d, m in LINKS.items():

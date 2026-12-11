@@ -1584,6 +1584,10 @@ html.bkall .savestate.ok{color:#2c6e3f}
 .qrv-m{margin:2px 0 4px;font-size:15px;color:#333}
 .qrv-ex{font-style:italic;color:#555;margin-top:2px;font-size:14px}
 .qrv-line .spk,.qrv-x{flex:none}
+/* Hören 3 açık not */
+input.gap.gfree{font:inherit;min-width:9.5em;max-width:100%;padding:2px 6px;border:0;border-bottom:1.5px solid var(--ink);background:#fffbe6;border-radius:2px}
+input.gap.gfree.set{background:#eef6ff}
+.gapdone.half{color:#8a5a00;background:#fff4d6;padding:0 3px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -1723,8 +1727,11 @@ function migrateDay(id) {
 }
 function pickStartDay() {
   const ids = liveIds(), cur = MAN().current && LD(MAN().current) ? MAN().current : ids[ids.length - 1];
-  try { const s = JSON.parse(localStorage.getItem(KEY + ':day') || 'null'); if (s && s.cur === cur && LD(s.day)) return s.day; } catch (e) {}
-  return cur;
+  // 11.12.2026: günler önceden yayınlanıyor → bitmemiş ilk güne aç (son bitirilen günden sonraki)
+  let last = -1; ids.forEach((id, i) => { if (state.days[id] && state.days[id].closed) last = i; });
+  const start = ids[Math.min(last + 1, ids.length - 1)] || cur;
+  try { const s = JSON.parse(localStorage.getItem(KEY + ':day') || 'null'); if (s && LD(s.day) && !(state.days[s.day] && state.days[s.day].closed) && ids.indexOf(s.day) >= ids.indexOf(start)) return s.day; } catch (e) {}
+  return start;
 }
 function rememberDay(id) { try { localStorage.setItem(KEY + ':day', JSON.stringify({ day: id, cur: MAN().current })); } catch (e) {} }
 function openDay(id, view) {
@@ -1790,7 +1797,7 @@ function itemsOf(sec) {
   (sec.blocks || []).forEach(b => {
     if (b.type === 'mc') out.push({ id: sec.id + '_' + b.id, kind: 'mc', b, a: b.a, opts: b.opts, tag: b.tag, dom: b.dom || (sec.dom !== 'SG' ? sec.dom : null), exp: b.exp, q: b.q, letters: !!b.letters });
     else if (b.type === 'cloze') b.gaps.forEach((g, i) => {
-      out.push({ id: sec.id + '_' + b.id + '_' + (i + 1), kind: 'gap', b, gi: i, a: g.a, opts: g.opts || b.sentences, tag: g.tag, dom: sec.dom !== 'SG' ? sec.dom : null, exp: g.exp, q: 'Lücke ' + (i + 1) + ': ' + clozeContext(b.text, i + 1), sentences: !!b.sentences });
+      out.push({ id: sec.id + '_' + b.id + '_' + (i + 1), kind: 'gap', b, gi: i, free: !!g.free, g, a: g.a, opts: g.opts || b.sentences, tag: g.tag, dom: sec.dom !== 'SG' ? sec.dom : null, exp: g.exp, q: 'Lücke ' + (i + 1) + ': ' + clozeContext(b.text, i + 1), sentences: !!b.sentences });
     });
   });
   return out;
@@ -1820,10 +1827,21 @@ function secStatus(sec) {
   if (secDone(sec)) { const s = d.secs[sec.id]; if (sec.kind === 'review') { const q = srsQueue(curDay().no), kq = kQueue(curDay().no), kd = d.kdrill || {}, t = q.length + kq.length; return { st: 'done', txt: t ? (q.filter(it => d.rev[it.k] === 'know').length + kq.filter(x => kd[x.pid] && kd[x.pid].ok).length) + '/' + t : '✓' }; } return { st: 'done', txt: sec.kind === 'quiz' && s ? s.ok + '/' + s.total : '✓' }; }
   const p = secPart(sec); return { st: p ? 'part' : 'none', txt: p };
 }
+/* Hören 3 açık not (Handzettel): öğrenci 1–3 kelime yazar; tam doğru 2 P, kısmen doğru 1 P (telc). Küçük yazım hataları ve artikel sayılmaz. */
+function normFree(x) { return String(x || '').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 3) return 9; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function gradeFree(g, raw) {
+  const t = normFree(raw); if (!t) return { ok: 0, half: 0 };
+  const near = (x, a) => x === a || (a.length >= 5 && lev(x, a) <= (a.length >= 10 ? 2 : 1));
+  const acc = (g.acc || g.opts || []).map(normFree).filter(Boolean), part = (g.part || []).map(normFree).filter(Boolean);
+  if (acc.some(a => near(t, a) || (t.split(' ').length <= a.split(' ').length + 2 && (' ' + t + ' ').includes(' ' + a + ' ')))) return { ok: 1, half: 0 };
+  if (part.some(a => near(t, a) || (' ' + t + ' ').includes(' ' + a + ' '))) return { ok: 0, half: 1 };
+  return { ok: 0, half: 0 };
+}
 function finalizeSec(sec) {
   const d = D(), items = itemsOf(sec), had = !!d.secs[sec.id];
   if (items.length && items.every(it => d.res[it.id])) {
-    const ok = items.filter(it => d.res[it.id].ok).length; d.secs[sec.id] = { ok, total: items.length, ts: Date.now() };
+    const ok = items.filter(it => d.res[it.id].ok).length, half = items.filter(it => d.res[it.id].half).length; d.secs[sec.id] = { ok, half, total: items.length, ts: Date.now() };
     if (!had) { const xp = secXP(sec, d.secs[sec.id]); setTimeout(() => celebrate(ok === items.length ? 'Fehlerfrei!' : sec.mock ? 'Abgegeben!' : 'Geschafft!', '+' + xp + ' XP · ' + ok + '/' + items.length + ' richtig'), 80); }
   }
 }
@@ -1887,7 +1905,7 @@ function abLabels(it) {
   return LET.slice(0, it.opts.length).split('');
 }
 function abMine(sec) { const d = D(); return sheetOn(sec) ? d.draft : d.sel; }
-function mockPts(sec) { const d = D(), s = d.secs[sec.id], p = sec.mock.pts || 1, n = itemsOf(sec).length; return { ok: s ? s.ok : 0, n, pts: s ? s.ok * p : 0, max: n * p, t: d.mockT[sec.id] || 0, done: !!s }; }
+function mockPts(sec) { const d = D(), s = d.secs[sec.id], p = sec.mock.pts || 1, n = itemsOf(sec).length; return { ok: s ? s.ok : 0, n, pts: s ? s.ok * p + (s.half || 0) * p / 2 : 0, max: n * p, t: d.mockT[sec.id] || 0, done: !!s }; }
 function hasSector(day) { return day.sections.some(s => s.dom === 'S' || (s.dom === 'SG' && s.kind !== 'cards' && s.kind !== 'review' && s.kind !== 'wrap')) || day.sections.some(s => s.kind === 'cards' && s.words.some(w => w.dom === 'S')); }
 function minsOf(day, pred) { return day.sections.reduce((a, s) => a + (pred(s) ? s.min : 0), 0); }
 function splitMins(day) {
@@ -1909,7 +1927,7 @@ function summary(id) {
       const items = itemsOf(sec);
       const s = d.secs[sec.id];
       if (!s) { out.open.push(sec.id); }
-      if (sec.mock) { const p = sec.mock.pts || 1; out.mock[sec.id] = { label: sec.mock.label, ok: s ? s.ok : null, n: items.length, pts: s ? s.ok * p : null, max: items.length * p, t: Math.round((d.mockT[sec.id] || 0) / 6) / 10, plan: sec.min,
+      if (sec.mock) { const p = sec.mock.pts || 1; out.mock[sec.id] = { label: sec.mock.label, ok: s ? s.ok : null, n: items.length, pts: s ? s.ok * p + (s.half || 0) * p / 2 : null, max: items.length * p, t: Math.round((d.mockT[sec.id] || 0) / 6) / 10, plan: sec.min,
         sheet: (d.ab || {})[sec.id] === 'on', blank: items.filter(it => (d.res[it.id] || {}).c === -1).length, untransferred: items.filter(it => (d.res[it.id] || {}).c === -1 && (d.draft || {})[it.id] !== undefined).length }; }
       out.scores[sec.id] = s ? [s.ok, s.total] : null;
       items.forEach(it => {
@@ -1918,7 +1936,7 @@ function summary(id) {
         const ex = out.byExam[sec.exam] = out.byExam[sec.exam] || [0, 0]; ex[1]++; if (r.ok) ex[0]++;
         if (it.dom && out.byDom[it.dom]) { out.byDom[it.dom][1]++; if (r.ok) out.byDom[it.dom][0]++; }
         if (!r.ok) {
-          out.wrong.push({ id: it.id, sec: sec.id, exam: sec.exam, dom: it.dom, q: String(it.q).slice(0, 170), chosen: r.c >= 0 ? (it.letters ? it.opts[r.c] : (it.sentences ? LET[r.c] + ') ' + it.opts[r.c] : it.opts[r.c])) : null, correct: it.sentences ? LET[it.a] + ') ' + it.opts[it.a] : it.opts[it.a], tag: it.tag });
+          out.wrong.push({ id: it.id, sec: sec.id, exam: sec.exam, dom: it.dom, q: String(it.q).slice(0, 170), chosen: it.free ? (r.t ? r.t + (r.half ? ' (kısmen doğru, 1 P)' : '') : null) : r.c >= 0 ? (it.letters ? it.opts[r.c] : (it.sentences ? LET[r.c] + ') ' + it.opts[r.c] : it.opts[r.c])) : null, correct: it.sentences ? LET[it.a] + ') ' + it.opts[it.a] : it.opts[it.a], tag: it.tag });
           out.tags[it.tag] = (out.tags[it.tag] || 0) + 1;
         }
       });
@@ -2047,11 +2065,17 @@ function clozeHTML(sec, b) {
   const day = curDay(), d = D();
   const ids = b.gaps.map((g, i) => sec.id + '_' + b.id + '_' + (i + 1));
   const checked = ids.every(id => d.res[id]);
+  const accOf = g => (g.acc || g.opts || []);
   const parts = b.text.split(/\{(\d+)\}/); let html = '';
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 0) { html += esc(parts[i]); continue; }
     const n = +parts[i], g = b.gaps[n - 1], id = ids[n - 1], opts = g.opts || b.sentences, sel = abMine(sec)[id], res = d.res[id];
     const gn = examPaper(sec) ? bkNr(sec, id) : n;
+    if (g.free) {
+      if (checked) html += res.ok ? `<span class="gapdone ok"><sup>${gn}</sup>${esc(res.t)}</span>` : res.half ? `<span class="gapdone half"><sup>${gn}</sup>${esc(res.t)} → <b>${esc(opts[g.a])}</b> <small>1 P</small></span>` : `<span class="gapdone bad"><sup>${gn}</sup>${res.t ? '<s>' + esc(res.t) + '</s> ' : ''}<b>${esc(opts[g.a])}</b></span>`;
+      else html += `<input class="gap gfree${sel ? ' set' : ''}${sheetOn(sec) ? ' pencil' : ''}" type="text" data-id="${id}" value="${esc(sel || '')}" placeholder="${gn}" aria-label="Notiz ${gn}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de">`;
+      continue;
+    }
     if (checked) {
       if (b.sentences) {
         if (res.ok) html += `<span class="gapdone ok"><sup>${n}·${LET[g.a]}</sup>${esc(opts[g.a])}</span>`;
@@ -2075,12 +2099,14 @@ function clozeHTML(sec, b) {
   else {
     const bad = b.gaps.map((g, i) => ({ g, i, r: d.res[ids[i]] })).filter(x => !x.r.ok);
     const lab = (g, k) => b.sentences ? LET[k] + ')' : '';
-    foot = (bad.length ? `<ul class="eval">${bad.map(x => `<li><b>Lücke ${x.i + 1}: ${b.sentences ? LET[x.g.a] + ') ' : ''}${esc((x.g.opts || b.sentences)[x.g.a])}</b> <span class="chip tagc">${esc(tagLabel(day, x.g.tag))}</span>${expHTML(day.id, sec.id + '_' + b.id + '_' + (x.i + 1), x.g.exp)}</li>`).join('')}</ul>` : `<p class="allok">Tüm boşluklar doğru.</p>`)
-      + `<details class="alls"${bad.length ? '' : ' open'}><summary>Tüm boşluklar için açıklamalar (${b.gaps.length})</summary><ol>${b.gaps.map((g, i) => `<li><b lang="de">${b.sentences ? LET[g.a] + ') ' : ''}${esc((g.opts || b.sentences)[g.a])}</b><br>${esc(g.exp)}${g.opts ? `<div class="optline">${g.opts.map((o, k) => `<span class="${k === g.a ? 'okw' : ''}">${LET[k]}) ${esc(o)} = ${esc(g.optTr[k])}</span>`).join('')}</div>` : ''}</li>`).join('')}</ol></details>`;
+    const freeLine = (g, r) => g.free ? ` <span class="hint">· Senin notun: ${r && r.t ? '<s>' + esc(r.t) + '</s>' : '(boş)'}${r && r.half ? ' – kısmen doğru, 1 P' : ''}</span>` : '';
+    const freeAcc = g => g.free ? `<div class="optline"><span class="okw">Kabul: ${esc(accOf(g).join(' · '))}</span>${g.part && g.part.length ? `<span>Kısmen (1 P): ${esc(g.part.join(' · '))}</span>` : ''}</div>` : '';
+    foot = (bad.length ? `<ul class="eval">${bad.map(x => `<li><b>Lücke ${x.i + 1}: ${b.sentences ? LET[x.g.a] + ') ' : ''}${esc(x.g.free ? accOf(x.g)[0] : (x.g.opts || b.sentences)[x.g.a])}</b>${freeLine(x.g, x.r)} <span class="chip tagc">${esc(tagLabel(day, x.g.tag))}</span>${expHTML(day.id, sec.id + '_' + b.id + '_' + (x.i + 1), x.g.exp)}</li>`).join('')}</ul>` : `<p class="allok">Tüm boşluklar doğru.</p>`)
+      + `<details class="alls"${bad.length ? '' : ' open'}><summary>Tüm boşluklar için açıklamalar (${b.gaps.length})</summary><ol>${b.gaps.map((g, i) => `<li><b lang="de">${b.sentences ? LET[g.a] + ') ' : ''}${esc(g.free ? accOf(g)[0] : (g.opts || b.sentences)[g.a])}</b><br>${esc(g.exp)}${freeAcc(g)}${g.opts && g.optTr && !g.free ? `<div class="optline">${g.opts.map((o, k) => `<span class="${k === g.a ? 'okw' : ''}">${LET[k]}) ${esc(o)} = ${esc(g.optTr[k])}</span>`).join('')}</div>` : ''}</li>`).join('')}</ol></details>`;
   }
   const enOn = checked && ui.en || ui.eno[sec.id + '_' + b.id];
   const enSent = b.sentencesEn ? `<span class="collab" lang="en">Sentences to choose from</span><div class="bank">${b.sentencesEn.map((x, k) => `<div class="bs"><i>${LET[k]}</i><span lang="en">${esc(x)}</span></div>`).join('')}</div>` : '';
-  const enAns = checked ? `<div class="enx"><span class="collab" lang="en">Answers and explanations</span><ol>${b.gaps.map((g, i) => { const corr = b.sentences ? LET[g.a] + ') ' + (b.sentencesEn ? b.sentencesEn[g.a] : '') : (g.optsEn ? g.optsEn[g.a] + ' (' + g.opts[g.a] + ')' : ''); return `<li><b lang="en">${i + 1}. ${esc(corr)}</b><br><span lang="en">${esc(g.expEn || '')}</span>${g.optsEn ? `<div class="optline">${g.optsEn.map((o, k) => `<span class="${k === g.a ? 'okw' : ''}">${LET[k]}) ${esc(o)}</span>`).join('')}</div>` : ''}</li>`; }).join('')}</ol></div>` : '';
+  const enAns = checked ? `<div class="enx"><span class="collab" lang="en">Answers and explanations</span><ol>${b.gaps.map((g, i) => { const corr = b.sentences ? LET[g.a] + ') ' + (b.sentencesEn ? b.sentencesEn[g.a] : '') : (g.free ? accOf(g)[0] : g.optsEn ? g.optsEn[g.a] + ' (' + g.opts[g.a] + ')' : ''); return `<li><b lang="en">${i + 1}. ${esc(corr)}</b><br><span lang="en">${esc(g.expEn || '')}</span>${g.optsEn && !g.free ? `<div class="optline">${g.optsEn.map((o, k) => `<span class="${k === g.a ? 'okw' : ''}">${LET[k]}) ${esc(o)}</span>`).join('')}</div>` : ''}</li>`; }).join('')}</ol></div>` : '';
   const enBlock = `<div class="bi${enOn ? ' en-on' : ''}" data-bi="${sec.id}_${b.id}"><div class="col en">${enSent}<span class="collab" lang="en" style="margin-top:8px">English version (complete text)</span><div class="pbody pl" lang="en">${esc(b.en)}</div>${enAns}</div></div>`;
   return `<div class="cloze"><div class="pt"><span lang="de">${esc(b.title)}</span><span class="acts">${spkBtn(b.text.replace(/\{\d+\}/g, '…'))}<button class="spk" type="button" data-act="enbtn" data-key="${sec.id}_${b.id}">EN</button></span></div>${bank}<div class="cl-body" lang="de">${html}</div>${bkOpts}${foot}${enBlock}${trBox(esc(b.tr), sec.id + '_' + b.id + '_tr', checked ? 'Türkçesi (tam metin)' : 'Türkçesi (cevapları gösterebilir)')}</div>`;
 }
@@ -2138,12 +2164,13 @@ function blockHTML(sec, b, idx, single) {
 }
 function resultHTML(sec) {
   const d = D(), s = d.secs[sec.id]; if (!s) return '';
-  const p = Math.round(100 * s.ok / s.total);
+  const mp = sec.mock ? mockPts(sec) : null;
+  const p = mp ? Math.round(100 * mp.pts / mp.max) : Math.round(100 * s.ok / s.total);
   const items = itemsOf(sec), day = curDay();
   const missed = {}; items.forEach(it => { if (!d.res[it.id].ok) missed[it.tag] = (missed[it.tag] || 0) + 1; });
   const tags = Object.entries(missed).sort((a, b) => b[1] - a[1]);
   const msg = p >= 85 ? 'Çok iyi.' : p >= 70 ? 'İyi.' : p >= 55 ? 'Orta; yanlışlara bak.' : 'Bu bölümü yarın yeniden çalışacağız.';
-  return `<div class="result" id="result"><div class="big">${s.ok} / ${s.total} <span style="font-size:15px;color:var(--ink2)">(${p}%) · ${msg}</span></div><div class="bar${barClass(p)}"><i style="width:${p}%"></i></div>${tags.length ? `<div class="chips">${tags.map(([t, c]) => `<span class="chip tagc">${esc(tagLabel(day, t))} · ${c}</span>`).join('')}</div>` : ''}</div>`;
+  return `<div class="result" id="result"><div class="big">${mp ? mp.pts + ' / ' + mp.max + ' P' : s.ok + ' / ' + s.total} <span style="font-size:15px;color:var(--ink2)">(${p}%)${mp ? ' · ' + s.ok + '/' + s.total + ' doğru' + (s.half ? ', ' + s.half + ' kısmen' : '') : ''} · ${msg}</span></div><div class="bar${barClass(p)}"><i style="width:${p}%"></i></div>${tags.length ? `<div class="chips">${tags.map(([t, c]) => `<span class="chip tagc">${esc(tagLabel(day, t))} · ${c}</span>`).join('')}</div>` : ''}</div>`;
 }
 function reviewHTML(sec) {
   const d = D(), day = curDay();
@@ -2237,7 +2264,7 @@ function mockSubmit() {
   if (mockLock(sec) > 0) { ui.mlock = sec.id; rerender(); nudge('.mockfoot'); return; }
   if (left && ui.mconfirm !== sec.id) { ui.mconfirm = sec.id; rerender(); nudge('.mockfoot'); return; }
   ui.mconfirm = null; ui.mlock = null; if (sheetOn(sec)) d.ab[sec.id] = 'on';
-  items.forEach(it => { const s = d.sel[it.id]; d.res[it.id] = { c: s === undefined ? -1 : s, ok: s === it.a ? 1 : 0 }; });
+  items.forEach(it => { const s = d.sel[it.id]; if (it.free) { const g = gradeFree(it.g, s); d.res[it.id] = { c: -1, t: s || '', ok: g.ok, half: g.half }; return; } d.res[it.id] = { c: s === undefined ? -1 : s, ok: s === it.a ? 1 : 0 }; });
   finalizeSec(sec); queueSave(); render(); const r = $('#result'); if (r) r.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
 }
 function mockProg() { const sec = curSec(); if (!mockLive(sec)) return; const el = $('#mockprog'); if (el) el.textContent = mockAnswered(sec) + '/' + itemsOf(sec).length + ' beantwortet'; const w = $('.mockwarn:not(.early)'); if (w && !itemsOf(sec).some(it => D().sel[it.id] === undefined)) w.remove();
@@ -3242,6 +3269,12 @@ app.addEventListener('click', e => {
       return;
     }
   }
+});
+app.addEventListener('input', e => {
+  const t = e.target; if (!t.matches || !t.matches('input.gfree')) return;
+  const sec = curSec(), store = abMine(sec), v = t.value.trim();
+  if (v) store[t.dataset.id] = t.value; else delete store[t.dataset.id];
+  t.classList.toggle('set', !!v); queueSave(); if (sec && sec.mock) mockProg();
 });
 app.addEventListener('change', e => {
   const t = e.target;
