@@ -1,6 +1,6 @@
 window.MANIFEST = {
  "current": "day10",
- "planV": "s6",
+ "planV": "s7",
  "updated": "2026-11-29",
  "days": [
   {

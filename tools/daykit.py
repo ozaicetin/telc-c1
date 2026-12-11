@@ -107,6 +107,13 @@ def save_day(day, words, date, short, v=None):
         if s.get('kind') == 'cards' and s.get('words'): bad += annotate(s['words'])
     for g in day.get('glossary', []): bad += annotate(g['items'], g.get('id', ''))
     if bad: raise SystemExit('NOT SAVED: word type unclear, pass pos=… for: ' + ', '.join(map(str, bad)))
+    # 11.12.2026 (öğrenci): Etap 3'ten (Tag 11) hızlı tekrar listesi; yeni günlerde en çok 12 kelime + 2 kalıp,
+    # Fehlertag'de (day['fehlertag'] = True) sınır yok. Yeni günlerde Comeback ve kelime testi yok (yalnızca Fehlertag'de).
+    if day.get('no', 0) >= 11:
+        for s in day['sections']:
+            if s.get('kind') == 'review':
+                s.setdefault('quick', True)
+                if not day.get('fehlertag'): s.setdefault('cap', 12); s.setdefault('kcap', 2)
     man = load_manifest()
     err = validate(day, words, man)
     if err: raise SystemExit('NOT SAVED:\n- ' + '\n- '.join(err))

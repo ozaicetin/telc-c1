@@ -51,13 +51,13 @@ for _r in P['rules']:
         _r['d'] = ('Tag 4’ten itibaren sektör/lojistik çalışmaları bırakıldı; Tag 6’dan (30.11.2026) hedef telc Deutsch C1 Hochschule. Sınavın yapısı telc C1 ile aynı; '
                    'metinler, dinlemeler ve konuşma konuları üniversite ve bilim dünyasından (Studium, Forschung, Studien, Vorlesung). Kelimelerde bilim dili de var (Studie, Stichprobe, belegen). '
                    'İş dünyası ve lojistik ancak bir sınav konusu olarak arada geçer.')
-P['method'] = ['Haftada 4 gün çalışırsın; her gün aynı yerde başlarsın: kelime kartları, 1-3-7-14 tekrarı, kelime testi ve Fehler-Comeback, sonra günün sınav bölümü.'] + P['method'][1:]
+P['method'] = ['Haftada 4 gün çalışırsın. Etap 3’ten itibaren (11.12.2026, öğrencinin kararı) etabın 1.–4. günü yalnızca yeni konu ve sınav alıştırması: 20 yeni kelime, 3–4 dakikalık hızlı kelime tekrarı (yalnızca bilmediğine dokunursun), sonra gerçek boyutta sınav bölümleri; günler eskisinden yoğun (beş günün sınav işi dört güne). 5. gün Fehlertag: o etapta yaptığın bütün yanlışlar ve bilmediğin kelimeler yeni metinlerde, sınav formatında; sonunda mini test ve etap raporu.'] + P['method'][1:]
 P['weekdays'] = [
-    {'d': '1. gün', 'f': 'Leseverstehen + Sprachbausteine', 'n': 'Isınma ~30 dk (20 kelime, tekrar, Comeback) + gerçek boyutta iki ya da üç görev (40–60 dk): L1 + SB, L2 + L3 ya da L1 + L2 + SB.'},
-    {'d': '2. gün', 'f': 'Hörverstehen', 'n': 'Isınma ~30 dk + Hören 1–3 gerçek uzunlukta (~45 dk, okuma süreleriyle); sınav modunda her ses bir kez. Hören 3’te (Gastvortrag) notları kendin yazarsın.'},
-    {'d': '3. gün', 'f': 'Schriftlicher Ausdruck', 'n': 'Kısa ısınma ~15 dk (kartlar, tekrar) + iki konudan biri (her konuda iki alıntı), kendi görüşünü argümanlarla anlatan en az 350 kelimelik metin (Faz 1’de 40–50 dk, Etap 7’den itibaren her seferinde tam 70 dk); metnin düzeltilmiş cümleleri ertesi günün Comeback’ine girer.'},
-    {'d': '4. gün', 'f': 'Mündlicher Ausdruck', 'n': 'Isınma ~25 dk + 20 dk hazırlık + 1A (iki akademik konudan biri), 1B (özet + soru), 2 (bir alıntı üzerine tartışma), ~16 dk Sprechpartner ile + telc ölçütlerine göre değerlendirme.'},
-    {'d': '5. gün', 'f': 'Boss: Probeprüfung', 'n': 'Isınma ~20 dk + etabın en zayıf iki bölümü gerçek boyutta ve sınav modunda (~60 dk) + etap raporu.'},
+    {'d': '1. gün', 'f': 'Leseverstehen + Sprachbausteine', 'n': 'Kartlar ~8 dk + hızlı tekrar ~4 dk + gerçek boyutta iki okuma görevi ve Sprachbausteine (~70 dk).'},
+    {'d': '2. gün', 'f': 'Hörverstehen + Lesen', 'n': 'Kartlar + hızlı tekrar ~12 dk + Hören 1–3 gerçek uzunlukta (~40 dk, her ses bir kez; Hören 3 notlarını kendin yazarsın) + bir okuma görevi (15–30 dk).'},
+    {'d': '3. gün', 'f': 'Schriftlicher Ausdruck', 'n': 'Kartlar + hızlı tekrar ~12 dk + iki konudan biri, en az 350 kelimelik argümantatif metin (tam 70 dk) + model metin.'},
+    {'d': '4. gün', 'f': 'Mündlicher Ausdruck + Sprachbausteine', 'n': 'Kartlar + hızlı tekrar ~12 dk + 20 dk hazırlık, 1A/1B/2 (~16 dk) + değerlendirme + Sprachbausteine sınav modunda (25 dk).'},
+    {'d': '5. gün', 'f': 'Fehlertag', 'n': 'Yeni kelime yok. Etabın bütün yanlışları ve bilmediğin kelimeler yeni metinlerde, sınav formatında; kalıp kartlarının hepsi; sonunda mini test (düzeldi mi?) + etap raporu (~60–75 dk).'},
 ]
 ours = {
     'Lesen 1': 'Tag 4’te ilk deneme; etapların 1. gününde dönüşümlü; büyük denemelerde (Etap 6, 11, 16, 20) tam',
@@ -411,6 +411,16 @@ P['milestones'] = [
 ]
 for x in W:
     if x['title'] == 'Studium & Hochschule': assert win(x['w'])[0] < _dt.date(2026, 12, 24) < win(x['w'])[1], 'christmas note'
+# 11.12.2026: Etap 3'ten itibaren 5. gün = Fehlertag; Boss'un sınav işi 2. ve 4. güne dağıldı (öğrenci: beş günü dört güne sığdır)
+for x in W:
+    if x['w'] < 3 or any(d.get('big') or d.get('bil') for d in x['days']): continue
+    dd = x['days']
+    if 'okuma görevi' not in dd[1]['s']: dd[1]['s'] += ' + bir okuma görevi (Lesen 1, 2 ya da 3) sınav modunda'
+    if 'Sprachbausteine sınav modunda' not in dd[3]['s']: dd[3]['s'] += ' + Sprachbausteine sınav modunda (25 dk)'
+    dd[4] = {'focus': 'Fehlertag: Fehler und Wortschatz der Etappe', 'g': 'Senin hata listen',
+             's': 'Etabın 1.–4. günündeki bütün yanlışlar yeni metinlerde (Sprachbausteine düzeni, r/f/x, Hören-Umschreibung, kendi cümlelerin) + bilmediğin kelimeler + kalıp kartlarının hepsi',
+             'detail': 'Yeni kelime yok. Önce hızlı kelime listesi, sonra hata metinleri, sonunda aynı hata türlerinden kısa mini test: düzelip düzelmediğini görürsün. Etap raporu.',
+             'boss': False, 'rev': True}
 for x in W:
     assert len(x['days']) == 5, x['w']
 P['weeks'] = W

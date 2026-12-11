@@ -845,3 +845,15 @@ html.bkall .savestate.ok{color:#2c6e3f}
 .bk-fragen{margin:4px 0 0 20px;padding:0;font:400 15px/1.5 Arial,Helvetica,sans-serif}
 .bk-fragen li{margin:2px 0}
 .bk-kand .bk-quotes .by{font-style:italic;color:#444;margin-left:6px}
+/* Hızlı tekrar (Etap 3'ten): tek liste, yalnızca bilinmeyene ✗ */
+.qrev .qrv-list{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:6px}
+.qrv-row{border:1.5px solid #cfd6e4;border-radius:8px;background:#fff;padding:6px 10px}
+.qrv-row.again{border-color:var(--red)}
+.qrv-row.know{opacity:.72}
+.qrv-line{display:flex;align-items:center;gap:8px}
+.qrv-w{flex:1;min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;text-align:left;background:none;border:0;font:700 18px/1.25 var(--f-ui);color:var(--ink);padding:6px 0;cursor:pointer}
+.qrv-x{border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:6px;font:700 14px/1 var(--f-ui);padding:9px 11px;min-width:44px;min-height:40px;cursor:pointer}
+.qrv-x[aria-pressed="true"]{background:var(--red);color:#fff}
+.qrv-m{margin:2px 0 4px;font-size:15px;color:#333}
+.qrv-ex{font-style:italic;color:#555;margin-top:2px;font-size:14px}
+.qrv-line .spk,.qrv-x{flex:none}

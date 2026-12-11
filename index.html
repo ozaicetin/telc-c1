@@ -1572,6 +1572,18 @@ html.bkall .savestate.ok{color:#2c6e3f}
 .bk-fragen{margin:4px 0 0 20px;padding:0;font:400 15px/1.5 Arial,Helvetica,sans-serif}
 .bk-fragen li{margin:2px 0}
 .bk-kand .bk-quotes .by{font-style:italic;color:#444;margin-left:6px}
+/* Hızlı tekrar (Etap 3'ten): tek liste, yalnızca bilinmeyene ✗ */
+.qrev .qrv-list{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:6px}
+.qrv-row{border:1.5px solid #cfd6e4;border-radius:8px;background:#fff;padding:6px 10px}
+.qrv-row.again{border-color:var(--red)}
+.qrv-row.know{opacity:.72}
+.qrv-line{display:flex;align-items:center;gap:8px}
+.qrv-w{flex:1;min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;text-align:left;background:none;border:0;font:700 18px/1.25 var(--f-ui);color:var(--ink);padding:6px 0;cursor:pointer}
+.qrv-x{border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:6px;font:700 14px/1 var(--f-ui);padding:9px 11px;min-width:44px;min-height:40px;cursor:pointer}
+.qrv-x[aria-pressed="true"]{background:var(--red);color:#fff}
+.qrv-m{margin:2px 0 4px;font-size:15px;color:#333}
+.qrv-ex{font-style:italic;color:#555;margin-top:2px;font-size:14px}
+.qrv-line .spk,.qrv-x{flex:none}
 </style>
 </head>
 <body>
@@ -1751,9 +1763,11 @@ function srsBuild(uptoNo) {
   });
   return items;
 }
+function revSecOf(no) { const d = Object.values(DAYS).find(x => x && x.no === no); return d ? d.sections.find(s => s.kind === 'review') : null; }
 function srsQueue(no) {
+  const rs = revSecOf(no), cap = rs && rs.cap ? rs.cap : SRS_CAP; // cap: Etap 3'ten yeni günlerde az kelime (öğrenci: daha az yorsun)
   return Object.values(srsBuild(no - 1)).filter(it => !it.done && it.due <= no)
-    .sort((a, b) => a.due - b.due || a.origin - b.origin || a.k.localeCompare(b.k, undefined, { numeric: true })).slice(0, SRS_CAP);
+    .sort((a, b) => a.due - b.due || a.origin - b.origin || a.k.localeCompare(b.k, undefined, { numeric: true })).slice(0, cap);
 }
 function srsStats(no) {
   const all = Object.values(srsBuild(no));
@@ -2343,8 +2357,9 @@ function kSrs(uptoNo) {
 }
 function kQueue(no) {
   if (!window.KALIP) return [];
-  const S = kSrs(no - 1);
-  return Object.entries(S).filter(([pid, s]) => !s.done && s.due <= no && kById(pid) && kById(pid).drill).map(([pid, s]) => ({ pid, s, it: kById(pid) })).sort((a, b) => a.s.due - b.s.due || a.pid.localeCompare(b.pid));
+  const S = kSrs(no - 1), rs = revSecOf(no);
+  const all = Object.entries(S).filter(([pid, s]) => !s.done && s.due <= no && kById(pid) && kById(pid).drill).map(([pid, s]) => ({ pid, s, it: kById(pid) })).sort((a, b) => a.s.due - b.s.due || a.pid.localeCompare(b.pid));
+  return rs && rs.kcap ? all.slice(0, rs.kcap) : all;
 }
 function hashStr(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function kDrillBody(day, kq) {
@@ -2377,6 +2392,7 @@ function reviewWordsBody(sec) {
     const st = srsStats(day.no - 1);
     return `<div class="result"><div class="big">Bugün tekrar sırası gelen kelime yok.</div><p>Kartlarda “Neu für mich” işaretlediğin kelimeler 1., 3., 7. ve 14. çalışma gününde buraya gelir. ${st.active ? 'Şu an tekrar sırasında ' + st.active + ' kelime var; sıraları sonraki günlerde.' : 'Henüz tekrar sırasında kelime yok.'}</p></div>`;
   }
+  if (sec.quick) return quickWordsBody(sec);
   let pos = ui.rpos;
   if (pos === undefined) { pos = q.findIndex(it => !d.rev[it.k]); if (pos < 0) pos = q.length; }
   pos = Math.max(0, Math.min(pos, q.length));
@@ -2402,6 +2418,20 @@ function reviewWordsBody(sec) {
     <div class="fc ${w.dom}"><div class="fc-front"><div class="fc-de" lang="de">${esc(w.de)}</div><div class="fc-info">${esc(w.info || '')}</div>${spkBtn(w.de)}
     ${ui.flip ? '' : `<button class="btn primary big" type="button" data-act="flip">Aufdecken</button><span class="hint">Önce anlamını hatırlamaya çalış. Boşluk tuşu açar; ← biliyordum, → henüz değil.</span>`}</div>${back}</div>
     <div class="qnav"><button class="btn ghost" type="button" data-act="rgo" data-i="${pos - 1}" ${pos === 0 ? 'disabled' : ''}>← Önceki</button><button class="btn ghost" type="button" data-act="rgo" data-i="${pos + 1}">Atla →</button>${m ? `<span class="chip ${m === 'know' ? 'S' : 'tagc'}">${m === 'know' ? 'bildin' : 'tekrar gelecek'}</span>` : ''}</div></div>`;
+}
+/* Hızlı tekrar (Etap 3'ten, öğrenci 11.12.2026: „daha az uğraştıran, daha az yoran, daha az basmamı gerektiren“):
+   tek liste; bilinen kelimeye hiç dokunulmaz, yalnızca bilinmeyene ✗, sonunda tek „Fertig“. Kelimeye dokununca anlamı açılır. */
+function quickWordsBody(sec) {
+  const day = curDay(), d = D(), q = srsQueue(day.no), open = ui.qopen || (ui.qopen = {});
+  const fin = q.every(it => d.rev[it.k]), nAg = q.filter(it => d.rev[it.k] === 'again').length;
+  const rows = q.map(it => {
+    const w = it.w, m = d.rev[it.k], op = open[it.k] || m === 'again';
+    return `<li class="qrv-row${m === 'again' ? ' again' : m === 'know' ? ' know' : ''}"><div class="qrv-line"><button class="qrv-w" type="button" data-act="qshow" data-k="${esc(it.k)}" aria-expanded="${op ? 'true' : 'false'}" lang="de">${esc(w.de)}</button>${spkBtn(w.de)}<button class="qrv-x" type="button" data-act="qtog" data-k="${esc(it.k)}" aria-pressed="${m === 'again'}" aria-label="Bilmedim">✗</button></div>${op ? `<div class="qrv-m"><span lang="en">${esc(w.en || '')}</span> · <span>${esc(w.tr || '')}</span>${w.ex ? `<div class="qrv-ex" lang="de">${esc(w.ex)}</div>` : ''}</div>` : ''}</li>`;
+  }).join('');
+  const head = `<p class="hint">Kelimeyi oku, anlamını içinden söyle. Emin değilsen kelimeye dokun, anlamı açılır. Yalnızca bilmediklerine ✗ bas, sonra „Fertig“: gerisi „biliyordum“ sayılır.</p>`;
+  const foot = fin ? `<div class="result"><div class="big">${q.length - nAg} bildin · ${nAg} tekrar gelecek</div><p>Bilmediklerin yarın yine gelir, bildiklerin bir sonraki aralığa geçti (1 → 3 → 7 → 14. gün). Yanlış işaretlediysen ✗'e yeniden dokun.</p></div>`
+    : `<div class="qnav"><button class="btn primary" type="button" data-act="qdone">Fertig · ${q.length - nAg} gewusst, ${nAg} nicht</button></div>`;
+  return `<div class="qrev">${head}<ul class="qrv-list">${rows}</ul>${foot}</div>`;
 }
 function reviewBody(sec) {
   const day = curDay(), d = D(), q = srsQueue(day.no), kq = kQueue(day.no);
@@ -2739,10 +2769,10 @@ function progressHTML() {
     const cells = [];
     for (let k = 1; k <= 5; k++) {
       const n = (w - 1) * 5 + k, id = 'day' + n, d = state.days[id], m = LD(id), pd = (W[w - 1].days || [])[k - 1] || {};
-      const bigD = !!pd.big, bil = !!pd.bil, boss = !bigD && !bil && (pd.boss !== undefined ? !!pd.boss : (n === 4 || (n >= 10 && n % 5 === 0) && !PLAN.phases));
+      const bigD = !!pd.big, bil = !!pd.bil, rvD = !!pd.rev, boss = !bigD && !bil && !rvD && (pd.boss !== undefined ? !!pd.boss : (n === 4 || (n >= 10 && n % 5 === 0) && !PLAN.phases));
       const cls = d && d.closed ? 'done' : n === cur ? 'cur' : m ? 'ready' : 'future';
       const sm = d ? (DAYS[id] ? summary(id) : d.sum) : null, sc = sm && sm.total && sm.total[1] ? Math.round(100 * sm.total[0] / sm.total[1]) + '%' : '';
-      const tag = bigD ? '<span class="bz big">Deneme</span>' : bil ? '<span class="bz bil">Bilanz</span>' : boss ? '<span class="bz">Boss</span>' : '';
+      const tag = bigD ? '<span class="bz big">Deneme</span>' : bil ? '<span class="bz bil">Bilanz</span>' : rvD ? '<span class="bz bil">Fehlertag</span>' : boss ? '<span class="bz">Boss</span>' : '';
       const inner = `<span class="dn">${n}</span>${tag}${d && d.closed ? `<span class="ok">✓</span><span class="sc">${sc}</span>` : ''}`;
       const xc = (boss ? ' isboss' : '') + (bigD ? ' isbig' : '');
       cells.push(m ? `<button class="md ${cls}${xc}" type="button" data-act="openday" data-id="${id}" aria-label="Tag ${n} aç">${inner}</button>` : `<span class="md ${cls}${xc}" title="${esc(pd.focus || '')}">${inner}</span>`);
@@ -2750,7 +2780,7 @@ function progressHTML() {
     weeks.push(`<div class="mw"><span class="wl" title="${esc(W[w - 1].title)}${W[w - 1].dates ? ' · ' + esc(W[w - 1].dates) : ''}">Etap ${w}</span><div class="wc">${cells.join('')}</div></div>`);
   }
   const buf = PLAN.buffer ? `<p class="mbuf"><b>Tampon</b> ${esc(PLAN.buffer.dates)} · ${esc(PLAN.buffer.t)}</p>` : '';
-  return `<div class="card map"><h2>Harita: ${TOTAL_DAYS} gün, sonunda sınav</h2><p class="hint">Hazır günlere dokunarak açabilirsin. Her etabın sonunda bir „Boss“; her fazın sonunda dört günlük büyük deneme sınavı.</p><div class="mws">${weeks.join('')}${buf}<div class="goal-flag">Prüfung${PLAN.examShort ? `<small>${esc(PLAN.examShort)}</small>` : ''}</div></div>
+  return `<div class="card map"><h2>Harita: ${TOTAL_DAYS} gün, sonunda sınav</h2><p class="hint">Hazır günlere dokunarak açabilirsin. Etap 3’ten itibaren her etabın 5. günü „Fehlertag“ (o etabın yanlışları ve bilmediğin kelimeler); her fazın sonunda dört günlük büyük deneme sınavı.</p><div class="mws">${weeks.join('')}${buf}<div class="goal-flag">Prüfung${PLAN.examShort ? `<small>${esc(PLAN.examShort)}</small>` : ''}</div></div>
     <div class="srsrow"><span><b>${st.active}</b> kelime tekrar sırasında</span><span><b>${st.next}</b> kelime bir sonraki gün gelecek</span><span><b>${st.learned}</b> kelime öğrenildi (14. gün tekrarı geçti)</span></div></div>`;
 }
 function backupHTML() {
@@ -3164,6 +3194,9 @@ app.addEventListener('click', e => {
     case 'mark': markCard(t.dataset.m); return;
     case 'hins': { const ta = $('#wr_text'); if (!ta) return; const ph = HINS[+t.dataset.h] || ''; const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a; const pre = ta.value.slice(0, a), sep = pre && !/\s$/.test(pre) ? ' ' : ''; ta.value = pre + sep + ph + ' ' + ta.value.slice(b); const pos = (pre + sep + ph + ' ').length; ta.focus(); try { ta.setSelectionRange(pos, pos); } catch (er) {} ta.dispatchEvent(new Event('input', { bubbles: true })); return; }
     case 'rmark': markReview(t.dataset.m); return;
+    case 'qshow': { ui.qopen = ui.qopen || {}; ui.qopen[t.dataset.k] = !ui.qopen[t.dataset.k]; rerender(); return; }
+    case 'qtog': { const d = D(), k = t.dataset.k, q = srsQueue(curDay().no), others = q.filter(x => x.k !== k).every(x => d.rev[x.k]); if (d.rev[k] === 'again') { if (others) d.rev[k] = 'know'; else delete d.rev[k]; } else d.rev[k] = 'again'; queueSave(); rerender(); return; }
+    case 'qdone': { const d = D(); srsQueue(curDay().no).forEach(it => { if (!d.rev[it.k]) d.rev[it.k] = 'know'; }); queueSave(); rerender(); return; }
     case 'rgo': { const q = srsQueue(curDay().no); ui.rpos = Math.max(0, Math.min(+t.dataset.i, q.length)); ui.flip = false; ui.trCard = false; rerender(); return; }
     case 'rreset': { const d = D(); srsQueue(curDay().no).forEach(it => { delete d.rev[it.k]; }); ui.rpos = 0; ui.flip = false; queueSave(); rerender(); return; }
     case 'openday': openDay(t.dataset.id); return;
