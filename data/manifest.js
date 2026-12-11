@@ -3610,5 +3610,5 @@ window.MANIFEST = {
   }
  ],
  "kalipV": "k8",
- "speechV": "010f0bb8"
+ "speechV": "38d1c827"
 };
